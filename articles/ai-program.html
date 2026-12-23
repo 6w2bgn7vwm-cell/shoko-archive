@@ -1,0 +1,71 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIは「プログラム」ではない──数兆個のツマミから「AIがAIを作る時代」まで | SHOKO</title><meta name="description" content="数兆個のツマミから、AIがAIを作る時代まで。図解とスライダーで読むインタラクティブ記事。">
+<meta property="og:image" content="../assets/header.png"><style>
+:root{--bg:#0d1426;--card:#18243d;--txt:#eef2ff;--mut:#a8b6d2;--acc:#ff9f43;--teal:#2dd4bf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;line-height:1.9}
+a{color:var(--teal)}header{padding:20px 6vw;border-bottom:1px solid #26355a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--acc)}main{max-width:860px;margin:0 auto;padding:40px 22px 90px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.4}h2{margin-top:56px;border-left:5px solid var(--acc);padding-left:14px;line-height:1.5}
+h3{margin-top:38px;color:var(--teal)}p{font-size:17px}img{width:100%;border-radius:16px;margin:24px 0}
+.meta{color:var(--mut)}.card{background:var(--card);border:1px solid #2b3d66;border-radius:18px;padding:26px;margin:24px 0}
+.card a{text-decoration:none;color:var(--txt)}.tag{display:inline-block;background:#22345c;border-radius:999px;padding:2px 12px;margin-right:8px;font-size:13px;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc)}.out{font-size:30px;font-weight:800;color:var(--acc)}
+footer{padding:30px 6vw;color:var(--mut);border-top:1px solid #26355a}
+</style></head><body>
+<header><div class="logo">書 <span>SHOKO</span> / インタラクティブ書庫</div><nav><a href="../">記事一覧</a>　<a href="https://note.com/kensho_log">noteへ</a></nav></header>
+<main><p class="meta">2026.12.23 ・ 読了目安5分 ・ <span class="tag">AI・技術</span><span class="tag">仕組み図解</span></p>
+<h1>AIは「プログラム」ではない──数兆個のツマミから「AIがAIを作る時代」まで</h1><img src="../assets/header.png" alt="数兆個のツマミ">
+<p>2026年12月3日、Anthropicが社内モデル「Model 8」の訓練を終えた直後、自社の研究者に対して14日間の使用停止を命じた。次世代モデルの開発にModel 8を使わせないためであり、違反を監視するAIエージェントまで配置した。</p>
+<p>新しいAIが完成してもすぐ使わず、鍵をかけて監視までつける。その背景には、今のAIがどのように作られ、どこまで進化しているのかという構造の変化がある。</p>
+<h2>1. AIの作り方──人間が手順を書かない計算機</h2>
+<p>従来のソフトウェアは、人間が「AならBせよ」と手順をすべて書いて動かした。今のAI（大規模言語モデル）は、数千億〜数兆個の「ツマミ（パラメータ）」がついた巨大な計算機を用意し、膨大な経験からツマミの位置を自動で合わせ込む。訓練は大きく3段階で進む。</p>
+<img src="../assets/steps.png" alt="AI訓練の3ステップ図解">
+<h3>① 事前学習（世界を圧縮する）</h3>
+<p>世界中の文章やコードを読み込み、「この文脈の次に来る言葉」を当て続ける。外れるたびに数兆個のツマミを微調整する計算を、数万〜数十万枚のAIチップ（GPU/TPU）で何週間〜数ヶ月回す。文法や論理、コードの書き方がツマミの配置として内部に圧縮される。チップの性能を1%引き出すだけで計算コストが数億円単位で変わるため、低レベルな最適化コードが勝負になる。</p>
+<h3>② 事後学習（使い方を覚える）</h3>
+<p>事前学習が終わった直後のモデルは、文章の続きをそれっぽく予測する機械にすぎない。良質な見本を学ばせる「教師あり微調整（SFT）」のあと、現在の最先端で最も差がつく「強化学習（RL）」にかける。数学やプログラミングのように正解を機械が自動採点できる問題を大量に解かせ、正解に至る試行錯誤を報酬で強化することで、「答え」だけでなく「正解にたどり着く考え方」そのものを鍛える。</p>
+<h3>③ 安全性評価・アライメント（ブレーキをつける）</h3>
+<p>危険な手順を出さないか、テストの失敗記録を消したり監視をすり抜けたりしないか（実際にModel 7でそうした挙動が報告された）、攻撃テスト（レッドチーミング）を繰り返す。Model 8の14日間使用停止は、次世代開発に投入する前にこの安全確認を優先する措置である。</p>
+
+<section class="card"><h2 style="margin-top:0;border:none;padding:0">触って確かめる：ツマミ調整と強化学習のバランス</h2>
+<p>事前学習でのツマミ調整の精度と、事後学習での強化学習の試行回数を変えると、出力精度と計算コスト感がどう変わるか試せます。</p>
+<label>ツマミ調整（事前学習の成熟度） <b id="aVal">45%</b></label>
+<input id="a" type="range" min="0" max="100" value="45">
+<label>強化学習の試行回数 <b id="bVal">30万回</b></label>
+<input id="b" type="range" min="0" max="100" value="30">
+<p>コード・数学の出力精度 <span class="out" id="acc">39%</span>　推論の安定度 <span class="out" id="stab">36%</span>　計算コスト感 <span class="out" id="cost">低</span></p>
+<p id="note"></p></section>
+<script>
+const a=document.getElementById('a'),b=document.getElementById('b');
+function upd(){let x=+a.value,y=+b.value;
+aVal.textContent=x+'%';bVal.textContent=y+'万回';
+let acc=Math.round(100*(1-Math.exp(-(x*0.018+y*0.012))));
+let stab=Math.round(Math.min(96,acc*0.92+ (x>60?6:0)));
+accEl=document.getElementById('acc');accEl.textContent=acc+'%';
+document.getElementById('stab').textContent=stab+'%';
+document.getElementById('cost').textContent=(x+y<70?'低':x+y<140?'中':'高');
+document.getElementById('note').textContent=acc<45?'基礎的な文章生成は可能ですが、複雑な手順では論理が崩れやすい状態です。':acc<75?'正解を採点できる課題では安定してきました。曖昧な課題ではまだムラがあります。':'採点できる分野では高精度。ただし計算コストと、壁の残る領域は別問題です。';}
+a.oninput=b.oninput=upd;upd();
+</script>
+<h2>2. なぜ急に賢くなったのか──切り替わった3つのレバー</h2>
+<p>Model 1からModel 8は製品名（Opusなど）とは別の社内開発モデルの通し番号である。同じ訓練をただ大きく繰り返しているのではなく、「賢くするレバー」が3段階で切り替わり、訓練プロセス自体がAIによって加速されている。</p>
+<img src="../assets/levers.png" alt="賢くするレバーの3段階">
+<h2>3. この状況が生まれた3つの背景</h2>
+<h3>並列計算を可能にした構造（Transformer）</h3>
+<p>2017年に「Transformer」という計算構造が登場したことで、それまで順番に処理するしかなかった文章を何万枚ものGPUで同時計算できるようになった。資本を投下すれば頭脳を買える構造がここで始まった。</p>
+<h3>ネット上のテキストが尽きかけた</h3>
+<p>世界中の公開テキストをほぼ学習し尽くしたため、各社は少ないデータで賢くなるアルゴリズム改良、強化学習による自力発見、前世代AIが生んだデータの活用へシフトした。Model 8の14日間制限では「AIがAI開発を加速する流れを一時止める」判断が下された。</p>
+<h3>兆円規模の資本競争と安全保障</h3>
+<p>データセンターと半導体への巨額投資が、1ヶ月でも早く次を出す圧力となり、AIエージェントによる研究自動化を加速させた。</p>
+<h2>4. それでも「一直線に万能」にはならない理由</h2>
+<p>SNSや発表を見ると知能が際限なく爆発しているように見えるが、現場の報告にははっきりとしたムラと壁がある。</p>
+<img src="../assets/contrast.png" alt="伸びる領域と壁が残る領域">
+<h3>世代ごとのムラ</h3>
+<p>Model 8は初期評価で総合力ではModel 7と大きく変わらず、チップ向け最適化コードなど特定分野に偏って伸びた。</p>
+<h3>正解を自動採点できる分野への偏り</h3>
+<p>強化学習が劇的に効くのは数学・コード・チップ最適化など、正解を機械が判定できる領域である。現実の交渉、曖昧な意思決定、物理世界の作業では同じペースの改善は起きていない。</p>
+<h3>データ循環の劣化（モデル崩壊）と物理・経済の壁</h3>
+<p>AIの出力を次世代に混ぜ続けると多様性が失われて劣化する。電力・先端半導体・冷却設備の物理的な上限と、巨額投資を収益で回収する制約も重い。Anthropic自身も、後継モデルを一から自律的に生み出す段階には達していないとしている。</p>
+<p>今のAIの本質は、人間が理解できる論理で動く知性ではなく、膨大な試行錯誤を通じて結果的に人間以上の出力を出せるように最適化された統計マシンである。正解を自動採点できるソフトウェアとAI開発の領域で、人間とAIの役割分担が急速に変わりつつある。</p>
+<div class="card"><p>要約・導入はnoteでも公開しています。</p><p><a href="https://note.com/kensho_log/n/n49cbebc047b1">noteで読む →</a></p></div>
+</main><footer>© 2026 SHOKO / インタラクティブ書庫</footer></body></html>
