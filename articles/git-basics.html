@@ -1,0 +1,82 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHubを開いて英語のタブで固まった人のための、IT基礎の見取り図 | SHOKO</title><meta name="description" content="ローカル、サーバー、URL、Git、デプロイ——AIでHTMLを公開するまでにぶつかる言葉を、フォルダとセーブデータでつなぎ直す"><meta property="og:image" content="../assets/git-header.png"><style>
+:root{--bg:#0d1426;--card:#18243d;--txt:#eef2ff;--mut:#a8b6d2;--acc:#ff9f43;--teal:#2dd4bf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;line-height:1.9}
+a{color:var(--teal)}header{padding:20px 6vw;border-bottom:1px solid #26355a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--acc)}main{max-width:860px;margin:0 auto;padding:40px 22px 90px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.4}h2{margin-top:56px;border-left:5px solid var(--acc);padding-left:14px;line-height:1.5}
+h3{margin-top:38px;color:var(--teal)}p{font-size:17px}img{width:100%;border-radius:16px;margin:24px 0}
+.meta{color:var(--mut)}.card{background:var(--card);border:1px solid #2b3d66;border-radius:18px;padding:26px;margin:24px 0}
+.card a{text-decoration:none;color:var(--txt)}.tag{display:inline-block;background:#22345c;border-radius:999px;padding:2px 12px;margin-right:8px;font-size:13px;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc)}.out{font-size:30px;font-weight:800;color:var(--acc)}
+footer{padding:30px 6vw;color:var(--mut);border-top:1px solid #26355a}
+input,select,button{font-size:16px;padding:8px;border-radius:8px}pre{white-space:pre-wrap;background:#0d1426;padding:16px;border-radius:12px}</style></head><body>
+<header><div class="logo">書 <span>SHOKO</span> / インタラクティブ書庫</div><nav><a href="../">記事一覧</a>　<a href="https://note.com/kensho_log">noteへ</a></nav></header>
+<main><p class="meta">2026.12.23 ・ 読了目安6分 ・ <span class="tag">IT基礎</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">仕組み図解</span></p>
+<h1>GitHubを開いて英語のタブで固まった人のための、IT基礎の見取り図</h1><p class="meta">ローカル、サーバー、URL、Git、デプロイ——AIでHTMLを公開するまでにぶつかる言葉を、フォルダとセーブデータでつなぎ直す</p><img src="../assets/git-header.png" alt="ローカルから公開サイトまでの4ステップ">
+<p>AIに作ってもらったHTMLファイルを公開しようとGitHubを開いた瞬間、画面の上部に main 、 Issues 、 Pull requests 、 Actions 、 Commit と知らない英語が並んで手が止まる。さっきアップロードしたはずのファイルがどこに入ったのかも見失う。</p>
+<p>これらの言葉はバラバラの難解な技術ではない。「ファイルをどこに置くか」「変更履歴をどう残すか」「他人にどう見せるか」という3つの仕組みに分けて見れば、構造は単純になる。</p>
+<h2>1. そもそもWebサイトが見える仕組み（ローカル・サーバー・URL・ドメイン）</h2>
+<p>Webサイトを公開するとき、最初に出てくるのが ローカル と サーバー の区別だ。</p>
+<p>ローカル：いま手元にある自分のPCやスマホの中。ここにHTMLファイルを置いても、他の人のブラウザからは見えない。</p>
+<p>サーバー：インターネットにつながり、24時間電源が入っている公開用のコンピュータ。ここにファイルを置くと、世界中のブラウザから読みに行ける。</p>
+<p>そして URL の正体は、「どのサーバー（ ドメイン ）の、どのフォルダの、どのファイルか」を示す住所そのものになっている。</p>
+<section class="card"><h3>インタラクティブ体験① URL ⇔ フォルダ構造</h3>
+<label>リポジトリ名 <input id="repo" value="shoko-archive"></label>
+<label>置くフォルダ <select id="folder"><option value="">ルート直下</option><option value="articles/" selected>articles/</option><option value="images/">images/</option></select></label>
+<label>ファイル名 <input id="file" value="git-basics.html"></label>
+<p><button onclick="setFile('index.html')">index.html</button> <button onclick="setFile('git-basics.html')">git-basics.html</button> <button onclick="setFile('hero.png')">hero.png</button></p>
+<pre id="tree"></pre><p>公開されるURL<br><b id="url" style="color:var(--acc)"></b></p><p id="noteUrl" class="meta"></p></section>
+<script>function setFile(f){document.getElementById('file').value=f;updUrl()}
+function updUrl(){let r=repo.value||'repo',fo=folder.value,fi=file.value||'index.html';
+tree.textContent='📁 '+r+'/\n├── 📄 index.html\n├── 📁 articles/\n│   └── 📄 '+(fo=='articles/'?fi:'…')+'\n└── 📁 images/'+(fo=='images/'?'\n    └── 📄 '+fi:'');
+url.textContent='https://user.github.io/'+r+'/'+fo+fi;
+noteUrl.textContent=fi=='index.html'?'※ index.html は代表ファイルのため末尾を省略しても同じページが開きます： https://user.github.io/'+r+'/'+fo:''}
+repo.oninput=folder.onchange=file.oninput=updUrl;updUrl();</script>
+<h2>2. GitとGitHubは別物（仕組みと置き場の違い）</h2>
+<p>多くの人がつまずく原因は、 Git と GitHub を同じものとして扱ってしまうことにある。</p>
+<p>Wordや書類を編集していると、フォルダの中に 原稿_最終.docx 、 原稿_最終_修正2.docx 、 原稿_本当に最終.docx が並んでどれが最新かわからなくなることがある。プログラムやWebサイトでも同じ問題が起きる。</p>
+<p>Git（ギット）：ファイル名を増やさずに、過去の変更履歴を丸ごと記録していつでも巻き戻せる「セーブ機能（仕組みそのもの）」。</p>
+<p>GitHub（ギットハブ）：Gitで記録したプロジェクトをインターネット上に預けておく「クラウド倉庫（サービス名）」。</p>
+<p>GitHubはGoogleドライブに似ているが、変更履歴の管理とWeb公開機能（GitHub Pages）が最初から組み込まれている点が違う。</p>
+<h2>3. 最低限これだけ覚えれば動ける5つの言葉</h2>
+<p>画面に出てくるカタカナ語は多いが、1人で書庫を運用するなら次の5つを押さえれば足りる。</p>
+<p>リポジトリ（Repository）：プロジェクトごとの一番大きいフォルダ。 shoko-archive そのもの。</p>
+<p>コミット（Commit）：メモ付きのセーブ。いつ何を変えたかの履歴が1つ増える。</p>
+<p>ブランチ（Branch）：本番（ main ）を壊さないための並行作業コピー。下書き用の枝。</p>
+<p>マージ / PR（Merge / Pull Request）：並行作業したブランチの変更を、本番（ main ）へ合流させる手続き。</p>
+<p>プッシュ / プル（Push / Pull）：自分のPC（ローカル）とGitHubの間でデータを送る（Push）／受け取る（Pull）操作。ブラウザから直接アップロードする場合は裏側で自動処理される。</p>
+<img src="../assets/git-words.png" alt="最低限覚える5つの言葉">
+<section class="card"><h3>インタラクティブ体験② ミニGitタイムマシン</h3>
+<p>現在の作業ブランチ：<b id="branch">main（本番）</b></p>
+<div class="card"><h3 id="prevTitle">IT基礎の見取り図</h3><p id="prevBody">最初の公開バージョンです。</p></div>
+<label>見出しを編集 <input id="editTitle" value="IT基礎の見取り図" style="width:100%"></label>
+<label>本文1行目を編集 <input id="editBody" value="最初の公開バージョンです。" style="width:100%"></label>
+<p><button id="commitBtn">コミット（セーブ）する</button> <button id="branchBtn">テスト用ブランチ(draft)を作る</button> <button id="resetBtn">最初に戻す</button></p>
+<p id="gitStatus" class="meta">初期状態です。</p><div id="history"></div></section>
+<script>let hist=[{b:'main',t:'IT基礎の見取り図',body:'最初の公開バージョンです。',label:'初回公開'}],curBranch='main',cur=0;
+function renderHist(){history.innerHTML=hist.map((h,i)=>'<p><button onclick="gotoHist('+i+')">c'+(i+1)+' ['+h.b+'] '+h.label+'（見出し：'+h.t+'）'+(i==cur?' 現在地':'')+'</button></p>').join('')}
+function gotoHist(i){cur=i;prevTitle.textContent=hist[i].t;prevBody.textContent=hist[i].body;editTitle.value=hist[i].t;editBody.value=hist[i].body;gitStatus.textContent='c'+(i+1)+' に巻き戻しました。'}
+commitBtn.onclick=()=>{hist.push({b:curBranch,t:editTitle.value,body:editBody.value,label:'編集をセーブ'});cur=hist.length-1;prevTitle.textContent=editTitle.value;prevBody.textContent=editBody.value;gitStatus.textContent='コミットしました（'+curBranch+'）。';renderHist()};
+branchBtn.onclick=()=>{curBranch=curBranch=='main'?'draft':'main';branch.textContent=curBranch=='main'?'main（本番）':'draft（テスト用）';branchBtn.textContent=curBranch=='main'?'テスト用ブランチ(draft)を作る':'mainに戻る（マージ）';gitStatus.textContent=curBranch=='draft'?'draftブランチで作業中。本番は壊れません。':'mainへ合流しました。'};
+resetBtn.onclick=()=>{hist=[hist[0]];cur=0;curBranch='main';branch.textContent='main（本番）';gotoHist(0);renderHist()};
+renderHist();</script>
+<h2>4. 「公開（デプロイ）」と、静的サイト・動的サイトの違い</h2>
+<p>作ったファイルをサーバーへ配置し、世界中のブラウザからアクセスできる状態にすることを デプロイ と呼ぶ。GitHub PagesやCloudflare Pagesを使っている場合、GitHubへコミットするだけで自動デプロイが走り、数十秒〜数分でURLに反映される。</p>
+<p>Webサイトには大きく「静的サイト」と「動的サイト」の2種類がある。書庫とnoteの違いもここにある。</p>
+<p>静的サイト（今回の書庫）：事前に用意されたHTMLファイルをそのままブラウザへ届ける方式。GitHub Pagesがこれにあたる。サーバー代ほぼゼロで、任意のJS・CSSによる図解やシミュレーターを置ける。ログイン・課金・コメント保存などのサーバー処理はできない。</p>
+<p>動的サイト（noteなど）：アクセスがあるたびにサーバー側で計算し、データベースとやり取りしてページを組み立てる方式。ユーザーログイン、有料記事の課金制御、コメントやスキの保存ができる。プラットフォームの枠内で書くため、任意のJSデモは動かせない。</p>
+<p>noteはログインも課金も動く動的サービスの箱であり、代わりに任意のJavaScriptを自由に動かすことはできない。書庫はHTMLとJavaScriptを自由に動かせる静的サイトであり、維持費ほぼゼロで動く図解を置ける。この2つを役割分担させると無理がない。</p>
+<img src="../assets/git-static.png" alt="静的サイトと動的サイト">
+<h2>5. なぜGitHubの画面はあんなに複雑なのか（無視していい9割）</h2>
+<p>GitHubの画面に英語のタブが並んでいるのは、本来ここが何十人・何百人もの開発者が同時に同じコードを書き換えても衝突させないための現場ツールだからだ。1人で書庫を運用する場合、9割のタブは触る必要がない。</p>
+<p>触るのは Code（ファイル一覧）、Add file（アップロード入口）、たまに Settings（公開設定）くらい。Issues、Pull requests、Actions、Projects、Security、main表示は、1人運用では基本無視していい。</p>
+<section class="card"><h3>インタラクティブ体験③ GitHub画面マップ</h3>
+<p>タブをクリックすると、1人運用での必要度が表示されます。</p><p id="tabs"></p><p id="tabInfo"></p></section>
+<script>const info={Code:'【必須】ファイル一覧。articlesフォルダに入って記事を追加・編集する。','Add file':'【必須】新しいファイルをアップロードする入口。',Settings:'【たまに使う】Pages公開設定や名前変更のときだけ。',Issues:'【無視OK】課題・バグ報告用。', 'Pull requests':'【無視OK】他人にレビューしてもらう提案。',Actions:'【無視OK】自動テスト・自動デプロイ。裏側で動く。',Projects:'【無視OK】カンバン式タスク管理。',Security:'【無視OK】脆弱性の警告。通知が来たときだけ。',main:'【無視OK】現在のブランチ表示。そのまま使う。'};
+tabs.innerHTML=Object.keys(info).map(k=>'<button onclick="tabInfo.textContent=\''+k+'：'+info[k]+'\'">'+k+'</button> ').join('');</script>
+<h2>まとめ</h2>
+<p>専門用語を全部暗記する必要はない。「ローカルとサーバー」「ファイルとURL」「コミット（セーブ）」の3本の軸さえ押さえれば、画面上の知らない英語はほとんど怖くなくなる。</p>
+<p>次に新しい記事を1本置くときは、リポジトリの articles フォルダを開いてファイルをアップロードし、緑のCommitボタンを押すところから始めればいい。</p>
+<div class="card"><p>要約・導入はnoteでも公開しています。</p><p><a href="https://note.com/kensho_log">noteで読む →</a></p></div>
+</main><footer>© 2026 SHOKO / インタラクティブ書庫</footer></body></html>
