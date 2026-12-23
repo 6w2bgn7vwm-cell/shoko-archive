@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自動車と人型ロボットは前座にすぎない。生成AIがイーロン・マスクを「物理世界の徴税所」に変える日 | SHOKO</title><meta name="description" content="自動運転タクシーと人型ロボットの裏側で、電力・蓄電と軌道通信が生成AIインフラの徴税所になっていく構造の整理"><meta property="og:image" content="../assets/elon-header.png">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #F2EFE9;
+      --surface-card: #FFFFFF;
+      --ink: #1B1C1E;
+      --ink-sub: #545861;
+      --ink-muted: #7C808A;
+      --accent: #1C3A5E;
+      --accent-warm: #A85832;
+      --line: #E3DFD7;
+      --line-strong: #C9C3B8;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --measure: 680px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.95;
+      letter-spacing: 0.02em;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: transparent;
+      z-index: 100;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      letter-spacing: 0.03em;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: #142B47;
+      border-color: #142B47;
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    .article-header {
+      margin-bottom: 52px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+    .meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      display: inline-block;
+    }
+    .article-title {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+      font-weight: 600;
+      line-height: 1.42;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .article-lead {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--ink-sub);
+      border-left: 2px solid var(--accent-warm);
+      padding-left: 18px;
+      margin-bottom: 40px;
+    }
+
+    .hero-figure {
+      margin: 36px 0 48px;
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px 20px 18px;
+    }
+    .hero-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-caption {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 22px 26px;
+      margin-bottom: 52px;
+    }
+    .toc-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc-counter;
+    }
+    .toc li {
+      counter-increment: toc-counter;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .toc li:last-child {
+      margin-bottom: 0;
+    }
+    .toc li::before {
+      content: "0" counter(toc-counter);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent-warm);
+      flex-shrink: 0;
+    }
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .toc a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .article-body p {
+      font-size: 1.02rem;
+      margin-bottom: 1.75em;
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    .article-body h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.28rem, 2.6vw, 1.52rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-top: 3.4em;
+      margin-bottom: 1.25em;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .article-body h2 .sec-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--accent-warm);
+      margin-bottom: 6px;
+    }
+
+    .pull-quote {
+      margin: 44px 0;
+      padding: 26px 28px;
+      background: var(--surface-card);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      line-height: 1.8;
+      color: var(--accent);
+    }
+
+    .ornament {
+      text-align: center;
+      margin: 48px 0 40px;
+      color: var(--ink-muted);
+      letter-spacing: 0.6em;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+
+    .appendix {
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .appendix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .appendix-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .appendix-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+    .appendix-intro {
+      font-size: 0.88rem;
+      color: var(--ink-sub);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .ledger-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-card);
+    }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+    table.ledger th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink-sub);
+      background: var(--surface);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.ledger td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.ledger tr:last-child td {
+      border-bottom: none;
+    }
+    .col-domain {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .note-box {
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 20px 22px;
+      font-size: 0.86rem;
+      line-height: 1.85;
+      color: var(--ink-sub);
+    }
+    .note-box-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .article-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 40px 18px 72px;
+      }
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+      .toc {
+        padding: 18px 20px;
+      }
+      .pull-quote {
+        padding: 20px 18px;
+        font-size: 1.04rem;
+      }
+      .article-body p {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      .topbar, .progress-track, .toast {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-tag">SHOKO / インタラクティブ書庫</div>
+      <div class="topbar-actions">
+        <a class="btn" href="../" style="text-decoration:none">記事一覧</a>
+        <a class="btn btn-primary" href="https://note.com/kensho_log" style="text-decoration:none">noteへ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article id="articleRoot">
+      <header class="article-header">
+        <div class="meta-row">
+          <span>2026.12.23</span>
+          <span class="meta-dot"></span>
+          <span>TECHNOLOGY &amp; INFRASTRUCTURE</span>
+          <span class="meta-dot"></span>
+          <span id="readTime">約7分</span>
+        </div>
+
+        <h1 class="article-title" id="docTitle">自動車と人型ロボットは前座にすぎない。生成AIがイーロン・マスクを「物理世界の徴税所」に変える日</h1>
+
+        <p class="article-lead">
+          自動運転タクシーが街を埋め、二足歩行のロボットが家事を代わる。そんなSFの絵葉書を眺めながら、私たちはもっと静かで巨大な変化を見落としている。生成AIが画面の向こうから溢れ出し、電力と回線の天井に頭をぶつけたとき、いちばん高い通行料を取れる場所に立っていたのは誰か。
+        </p>
+
+        <figure class="hero-figure" aria-label="生成AIの競争軸が端末から物理インフラへ移る構造図">
+          <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img">
+            <rect width="640" height="240" fill="#FFFFFF"/>
+            <line x1="20" y1="120" x2="620" y2="120" stroke="#E3DFD7" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="320" y1="20" x2="320" y2="220" stroke="#E3DFD7" stroke-width="1"/>
+
+            <text x="36" y="38" font-family="ui-monospace, monospace" font-size="10" fill="#7C808A" letter-spacing="1.8">SURFACE LAYER / SHOWCASE</text>
+            <text x="36" y="60" font-family="serif" font-size="15" fill="#1B1C1E" font-weight="600">注目が集まる「端末」</text>
+
+            <rect x="36" y="78" width="248" height="44" rx="4" fill="#FAF9F6" stroke="#C9C3B8"/>
+            <text x="50" y="97" font-family="sans-serif" font-size="12" fill="#1B1C1E" font-weight="600">Cybercab（ロボタクシー）</text>
+            <text x="50" y="113" font-family="sans-serif" font-size="10.5" fill="#545861">公道の摩擦・許認可・Waymoの先行</text>
+
+            <rect x="36" y="134" width="248" height="44" rx="4" fill="#FAF9F6" stroke="#C9C3B8"/>
+            <text x="50" y="153" font-family="sans-serif" font-size="12" fill="#1B1C1E" font-weight="600">Optimus（人型ロボット）</text>
+            <text x="50" y="169" font-family="sans-serif" font-size="10.5" fill="#545861">量産の壁・中国勢の価格・産業用途1割未満</text>
+
+            <text x="36" y="205" font-family="sans-serif" font-size="10.5" fill="#A85832">期待と株価を集めるが、物理の制約が重い</text>
+
+            <line x1="296" y1="120" x2="344" y2="120" stroke="#1C3A5E" stroke-width="1.5"/>
+            <polyline points="338,115 344,120 338,125" fill="none" stroke="#1C3A5E" stroke-width="1.5"/>
+
+            <text x="356" y="38" font-family="ui-monospace, monospace" font-size="10" fill="#A85832" letter-spacing="1.8">INFRASTRUCTURE LAYER / TOLLBOOTH</text>
+            <text x="356" y="60" font-family="serif" font-size="15" fill="#1C3A5E" font-weight="600">いま現金を生む「徴税所」</text>
+
+            <rect x="356" y="78" width="248" height="36" rx="4" fill="#F2EFE9" stroke="#1C3A5E" stroke-width="1"/>
+            <text x="370" y="95" font-family="sans-serif" font-size="11.5" fill="#1C3A5E" font-weight="600">電力・蓄電（Megapack）</text>
+            <text x="370" y="108" font-family="sans-serif" font-size="10" fill="#545861">AIデータセンター向け需要で2027年分ほぼ完売</text>
+
+            <rect x="356" y="122" width="248" height="36" rx="4" fill="#F2EFE9" stroke="#1C3A5E" stroke-width="1"/>
+            <text x="370" y="139" font-family="sans-serif" font-size="11.5" fill="#1C3A5E" font-weight="600">軌道通信（Starlink）</text>
+            <text x="370" y="152" font-family="sans-serif" font-size="10" fill="#545861">契約者1,360万人・衛星1万機超の既成事実</text>
+
+            <rect x="356" y="166" width="248" height="36" rx="4" fill="#FFFFFF" stroke="#A85832" stroke-dasharray="4 3"/>
+            <text x="370" y="183" font-family="sans-serif" font-size="11.5" fill="#A85832" font-weight="600">軌道計算（Starship × Starmind）</text>
+            <text x="370" y="196" font-family="sans-serif" font-size="10" fill="#545861">FCC認可と完全回収まで到達、経済性は未実証</text>
+          </svg>
+          <figcaption class="hero-caption">
+            <span>図：世間の視線（左）と、生成AIインフラとしての重心（右）</span>
+            <span>2026年12月時点の公表事実にもとづく整理</span>
+          </figcaption>
+        </figure>
+
+        <nav class="toc" aria-label="目次">
+          <div class="toc-label">Contents</div>
+          <ol>
+            <li><a href="#sec1">みんながロボットを見ているあいだに、電線と衛星が稼ぎはじめた</a></li>
+            <li><a href="#sec2">なぜ彼は、データセンターを宇宙へ逃がそうとしているのか</a></li>
+            <li><a href="#sec3">ガードレール一本と、破談した合併が突きつける物理の壁</a></li>
+            <li><a href="#sec4">イーロン・マスクというレンズ自体が持つ死角</a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <div class="article-body" id="articleBody">
+        <p>2026年12月22日、テキサスの空から落ちてきた二つの金属の塊を、発射塔の巨大なアームがそのまま空中で受け止めた。スペースXの超大型ロケット「スターシップ」による、1段目と2段目の史上初の同時回収である。</p>
+
+        <p>その一週間ほど前、同じテキサス州の公道では、テスラの無人ロボタクシー「サイバーキャブ」が制限速度45マイルの道路でガードレールの端に接触していた。翌日には周辺エリアの運行が一時停止され、速度の高い道路を避ける制限がかかっている。</p>
+
+        <p>この二つの出来事を並べてみると、世間がイーロン・マスクに対して抱いている像と、実際に動いている資本の重心が、きれいに食い違っていることが見えてくる。人々は車とロボットの未来ばかりを論じる。けれど生成AIの時代に彼を本当に押し上げているのは、AIが食いつぶす電気と電波と軌道のほうかもしれない。</p>
+
+        <h2 id="sec1"><span class="sec-num">01</span>みんながロボットを見ているあいだに、電線と衛星が稼ぎはじめた</h2>
+
+        <p>生成AIの競争は、もともと画面の中だけの話だった。より賢いチャットボットを作り、より自然な文章や動画を出した会社が勝つ。そういう競技であるあいだは、オープンAIやグーグル、アンソロピックの独壇場に見えた。</p>
+
+        <p>空気が変わったのは、AIの性能を上げるほど、ソフトウェアの工夫よりも「どれだけの電気と計算機と通信網を物理的に確保できるか」が勝敗を分けはじめてからである。知能の価格が下がりつづける一方で、知能を動かすための現実のインフラだけが、日に日に高く、手に入りにくくなっていく。</p>
+
+        <p>テスラのサイバーキャブや人型ロボットのオプティマスは、少なくとも今後数年については、世界を塗り替える主役というより、巨額の注目と資本を引き寄せるショーウィンドウに近い。その裏側で、生成AIの追い風をいちばん確実に現金と参入障壁へ変えているのは、大型蓄電池のメガパックと、衛星通信のスターリンクである。</p>
+
+        <p>AIデータセンターは電気を大量に食うだけでなく、負荷の波が激しい。送電網が追いつかない地域では、巨大なバッテリーを並べて電力をならすしかなくなる。メガパックは2027年出荷分がすでにほぼ完売しており、同じ陣営の巨大計算基盤コロッサス2だけでも700台以上が運び込まれている。スターリンクも2026年秋時点で契約者1,360万人、軌道上の衛星は1万1,000機を超えた。</p>
+
+        <div class="pull-quote">
+          誰もが「誰が一番賢いAIを作るか」を競っているあいだに、AIが息をするために必要な電気と回線に、静かに徴税所が建ちはじめている。
+        </div>
+
+        <p>もちろん、きれいな右肩上がりばかりではない。蓄電池は市場全体の価格下落が効いており、テスラのエネルギー事業は2026年第3四半期の売上が前年比16パーセント減った。売り切れになるほどの需要があっても、単価が下がれば儲けは薄くなる。通信の側も、アマゾンが軌道展開と買収で追い上げている。それでも、まだ公道で1回の接触事故に揺れるロボタクシーや、工場での本格稼働がこれからという人型ロボットに比べれば、電気と通信はすでに「誰がAI競争に勝っても必要になる基盤」として回りはじめている。</p>
+
+        <h2 id="sec2"><span class="sec-num">02</span>なぜ彼は、データセンターを宇宙へ逃がそうとしているのか</h2>
+
+        <p>2026年の動きのなかで、表向きのニュース以上に意味が重いのは、2月の組織再編だった。スペースXがAI企業のxAIを丸ごと買収して統合し、6月にナスダックへ上場して約750億ドルを調達した。8月には開発者向けツールで勢いのあったカーソルまで傘下に収めている。</p>
+
+        <p>ロケット屋がなぜチャットボットとコードエディタを抱え込むのか。単なる道楽や資金繰りの都合と見ることもできる。ただ、11月末に米連邦通信委員会がスペースXの軌道上AIデータセンター計画「スターマインド」を認可したことで、ばらばらに見えた点が一本の線につながった。</p>
+
+        <p>地上では、データセンターを建てるたびに電力網の順番待ちが起き、冷却水や騒音、排ガスで地元の反対や訴訟が起きる。実際、メンフィスに建てたコロッサス2も、移動式ガスタービンの排出をめぐる訴訟を抱えたままだ。規制も土地も送電線も足りないなら、太陽光が途切れず、周囲に苦情を言う住民もいない宇宙空間に計算機ごと上げてしまえばいい。そして、軌道上で生まれた膨大なデータは、自社がすでに張り巡らせたスターリンクの光通信網で地上へ降ろす。</p>
+
+        <p>12月22日のスターシップ完全回収は、火星移住のロマンというより、この「宇宙へ計算機を打ち上げる物流コスト」をどこまで下げられるかという実務の入口に立った出来事として読むと、急に現実味を帯びてくる。</p>
+
+        <p>ただし、ロマンに酔うのは早い。軌道上のデータセンターが地上の施設より安く、故障に耐えて安定稼働できると証明した企業は、まだ世界に一社もない。宇宙線による半導体の劣化、真空での放熱、壊れた部品を交換できない保守の難しさはどれも重い壁であり、グーグルは実用化を2035年頃と見積もっている。スターシップも「回収に一度成功した」段階であり、飛行機のように低コストで何度も飛ばせるかは未実証だ。壮大な着想が、ようやく認可と試作のスタートラインに並んだにすぎない。</p>
+
+        <h2 id="sec3"><span class="sec-num">03</span>ガードレール一本と、破談した合併が突きつける物理の壁</h2>
+
+        <p>生成AIのモデルがどれほど速く賢くなっても、地上の物理世界はソフトウェアの速度では動いてくれない。</p>
+
+        <p>ロボタクシーでは、カメラ中心の安価な車体で一気に台数を増やす戦略が注目を集める。2026年12月時点でテキサス州の登録台数は2,400台を超え、約7割をサイバーキャブが占めるまでになった。個人向けの販売も3万ドルを切る価格で始まっている。それでも公道は容赦がない。先述のガードレール接触事故のように、1件の衝突で運行エリアや速度にすぐブレーキがかかる。一方、高価なセンサー群を積んで慎重に進んできたウェイモは、すでに全米15都市で週92万回以上の無人乗車をこなしている。コスト構造で逆転する可能性は残るものの、公道での信頼と実績の差は、世間のイメージ以上に大きい。</p>
+
+        <p>人型ロボットのオプティマスも構図は似ている。2025年に自社工場へ数千台を入れるという当初の目標は未達に終わり、2026年初頭には工場で有用な作業をする機体がまだないと認めた。秋になってようやく初期生産が始まり、社外企業への納入目標は2027年末頃とされたが、週2万台の量産にはさらに1年以上かかると見込まれている。</p>
+
+        <p>業界全体を見渡しても、現実の温度はもっと冷静だ。中国のユニツリーはすでに6,000ドルを切る価格帯から人型ロボットを売り出しているが、同社の開示資料によれば、人型ロボット売上のうち産業用途は9パーセント強にとどまる。残りの大半は研究や展示、見学向けである。世界の工場ではすでに500万台以上の既存産業用ロボットが黙々と動いている。二本足で歩くことと、工場や家庭で人件費を安定して代替し、採算の元を取ることのあいだには、まだ深い溝がある。</p>
+
+        <p>そして2026年12月7日、もう一つ象徴的な出来事が起きた。テスラとスペースXの合併協議が、企業価値の評価をめぐる折り合いがつかず破談になったのである。電力、自動車、ロボット、半導体工場計画のテラファブ、宇宙輸送、衛星通信、AIモデル。絵の上では完璧な垂直統合帝国に見えるこの陣営も、現実には別々の上場企業と株主の利害に引き裂かれている。半導体も自社設計チップの量産が遅れ、当面はエヌビディアへの依存から抜け出せない。</p>
+
+        <h2 id="sec4"><span class="sec-num">04</span>イーロン・マスクというレンズ自体が持つ死角</h2>
+
+        <p>生成AIと物理世界の未来を、一人の起業家の勝敗だけで語ろうとすると、どうしても「一人の天才が世界を垂直統合するか、それとも失敗するか」という極端な二択に吸い寄せられる。物語としては読みやすいが、現実の産業構造はもっと分散している。</p>
+
+        <p>公道でいま実際に無人タクシーの事業を回しているのは、派手な演説をしないウェイモである。人型ロボットのハードウェア価格を容赦なく引き下げているのは、中国のサプライチェーンである。AIの計算基盤に毎年何百億ドルもの設備投資を注ぎ込んでいるのは、マイクロソフト、グーグル、アマゾン、メタといった巨大クラウド群であり、その中心で最も確実に利益を吸い上げているのは依然としてエヌビディアだ。</p>
+
+        <p>マスク陣営の特異さは、自動車、蓄電池、ロケット、衛星通信、SNS、AIモデルという、本来なら別々の業界に散らばっている物理資産を、一人の経営者の意思決定圏内に強引に並べてしまった異常なポートフォリオにある。それが連動したときの破壊力にもなれば、合併破談や排出訴訟、規制対応の同時多発という負荷にもなる。</p>
+
+        <div class="ornament">* * *</div>
+
+        <p>画面の中の言葉遊びが一巡したあとに残るのは、電気をためる箱、電波を降ろす衛星、重たい金属を運ぶロケットといった、泥臭い物理の勝負である。生成AIはイーロン・マスクを加速させる。ただ、その加速が最初に効いているのは、私たちが想像するロボットやタクシーの車内よりも、ずっと手前のインフラの側だった。</p>
+
+        <p>2026年12月のテキサスで、空から降りてきたロケットは発射塔の腕に収まり、地上の無人車はガードレールに擦った。AI時代の本当の覇権は、人間の形をした機械がリビングに届く日よりもずっと早く、誰にも見上げられない送電線と低軌道のあいだで決まりはじめている。</p>
+      </div>
+
+      <aside class="appendix" id="appendixRoot">
+        <div class="appendix-header">
+          <h3 class="appendix-title">巻末メモ｜事実・反証・未確認の整理</h3>
+          <span class="appendix-tag">AS OF 2026.12</span>
+        </div>
+        <p class="appendix-intro">
+          本文では読みやすさを優先して数値や固有名詞を絞った。仮説の土台にした確認済み事実と、見立てに対する反証・ボトルネック、未確認事項を以下にまとめる。
+        </p>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>領域</th>
+                <th>確認済みの事実（2026年12月時点）</th>
+                <th>反証・競合・ボトルネック</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-domain">AI・資本体制</td>
+                <td>2026年2月にSpaceXがxAIを買収統合（現SpaceXSI）、6月にNasdaq上場（SPCX・約750億ドル調達）、8月にCursorを傘下入り。Grok月間利用者は約1.17億人（2026年3月末・IPO目論見書）。Grok 4は2025年7月公開、最新旗艦は2026年9月のGrok 4.7。米国防総省と最大2億ドル契約（2025年7月・AI4社枠）。</td>
+                <td>2026年12月7日にTesla・SpaceX合併協議がバリュエーション不一致で破談。Xの月間利用者6億人やGrok 5の学習状況は確かな一次出典が未確認。</td>
+              </tr>
+              <tr>
+                <td class="col-domain">エネルギー</td>
+                <td>AIデータセンター向け蓄電池需要が急増（TrendForce予測で2027年61GWh・前年比+114%）。Megapackは2027年分がほぼ完売。SpaceX向けだけで2026年1〜9月売上6.26億ドル（Colossus 2に720台・約2.8GWh）。</td>
+                <td>価格低下の影響で2026年Q3のTeslaエネルギー売上は28.8億ドル（前年比-16%）と減収。Colossus 2は移動式ガスタービンの排出訴訟が継続（2026年11月に棄却却下）。</td>
+              </tr>
+              <tr>
+                <td class="col-domain">宇宙・軌道計算</td>
+                <td>2026年11月25日、米FCCがSpaceXの軌道上AIデータセンター「Starmind」（最大100万機・NVIDIA共同開発・2027年試作機目標）を認可。12月22日にStarship Flight 16が1・2段目の史上初ダブルキャッチに成功。</td>
+                <td>地上より安価・安定運用できると実証した企業はゼロ。Googleは実用化を2035年頃と見積もり。Starshipも低コスト・高頻度の再飛行は未実証。</td>
+              </tr>
+              <tr>
+                <td class="col-domain">通信</td>
+                <td>Starlinkは2026年9月末で契約者1,360万人、軌道上約1万1,150機（スマホ直結Direct-to-Cell対応650機超）。</td>
+                <td>Amazon Leo（旧Kuiper）が約396機を展開しGlobalstar買収で追走（11月のVulcan失敗で40機喪失し遅延）。スマホ直結ではAST SpaceMobileも競合。</td>
+              </tr>
+              <tr>
+                <td class="col-domain">ロボタクシー</td>
+                <td>2026年12月のテキサス州DMV集計でTesla登録2,446台（Cybercab 1,712台＋Model Y 734台）。12月10日にマイアミ開始、2万9,990ドルで個人販売開始。</td>
+                <td>12月15日にラウンドロックの45mph道路で無人Cybercabがガードレール端部に衝突し、一時停止・45mph以上回避の制限。Waymoは2026年2月に累計2,000万回突破、12月公表で15都市・週92.5万回超・週700万マイル超と実績で先行。</td>
+              </tr>
+              <tr>
+                <td class="col-domain">人型ロボット</td>
+                <td>2026年10月決算でフリーモント工場での初期生産開始を公表。2027年末頃の社外企業向け納入を見込む。販売価格は公式未公表（2万〜3万ドルは長期目標発言）。</td>
+                <td>2025年の自社工場数千台目標は未達。週2万台ペースには少なくとも1年以上。既存産業用ロボットは2025年新規60.3万台・世界稼働508万台（IFR）。中国UnitreeはR1が5,900ドル・G1が1.6万ドルだが、IPO目論見書で産業用途は売上の9.01%。</td>
+              </tr>
+              <tr>
+                <td class="col-domain">半導体・その他</td>
+                <td>TeslaとSpaceXの共同半導体工場「Terafab」（第1期168億ドル・Intel 14A連携計画）を推進。Neuralinkは約20人超への埋込実績。</td>
+                <td>TeslaのAI5チップ量産は約2年遅れの2027年見込みでNVIDIA依存が続く。Neuralinkの視覚回復「Blindsight」は規制承認待ちでヒト臨床未開始。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <div class="note-box-title">前提の点検（バイアスについての注記）</div>
+          本稿は「イーロン・マスク陣営の事業構造」を軸に組み立てているため、AIインフラ全体の地図のなかでは同陣営の比重が実際より大きく見えやすい。現実の資本投下と商用実績では、大手クラウド各社、半導体供給網、Waymo、中国のロボティクス製造基盤が依然として中核を占めている。
+        </div>
+      </aside>
+    </article>
+
+    <footer class="article-footer">
+      <span>SHOKO / インタラクティブ書庫</span>
+      <span>2026.12.23</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">コピーしました</div>
+
+  <script>
+    (function () {
+      const progressBar = document.getElementById('progressBar');
+      const toast = document.getElementById('toast');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+    })();
+  </script>
+</body>
+</html>
