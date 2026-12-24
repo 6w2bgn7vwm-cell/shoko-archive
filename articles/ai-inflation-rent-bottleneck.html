@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIが神になっても、ポテチが減り続けて家賃が下がらない理由 | SHOKO</title>
+<meta name="description" content="AIが暴落させたのは知能の価格であって暮らしの価格ではない。ボーモル病・地代資本化・地位財の軍拡と、エブリシング・ベーグル自由主義の整理。">
+<meta property="og:image" content="../assets/rent-header.png">
+<style>
+  :root {
+    --bg: #faf9f5;
+    --paper: #ffffff;
+    --ink: #1e2024;
+    --muted: #5a606b;
+    --accent: #b8422b;
+    --accent-soft: #f7eae7;
+    --navy: #243b53;
+    --navy-soft: #eef2f6;
+    --line: #e4e1d8;
+    --code-bg: #f3f1eb;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.92;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 100;
+    transition: width 0.08s linear;
+  }
+
+  .wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 44px 20px 88px;
+  }
+
+  header.article-header {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 4.2vw, 2.25rem);
+    line-height: 1.38;
+    font-weight: 800;
+    margin: 0 0 14px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 1.02rem;
+    color: var(--muted);
+    margin: 0 0 22px;
+    line-height: 1.65;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .copy-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background: var(--navy-soft);
+    border-color: var(--navy);
+  }
+
+  article p {
+    margin: 0 0 1.45em;
+    font-size: 1.02rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.45;
+    font-weight: 800;
+    margin: 2.8em 0 1em;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    color: var(--ink);
+  }
+
+  h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 1.9em 0 0.6em;
+    color: var(--navy);
+  }
+
+  strong {
+    font-weight: 700;
+    background: linear-gradient(transparent 68%, rgba(184, 66, 43, 0.16) 68%);
+    padding: 0 2px;
+  }
+
+  .lead-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin: 28px 0 36px;
+    box-shadow: 0 2px 10px rgba(30, 32, 36, 0.03);
+  }
+
+  .lead-box .label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .lead-box p {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.8;
+  }
+
+  blockquote {
+    margin: 1.8em 0;
+    padding: 16px 20px;
+    background: var(--navy-soft);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 6px 6px 0;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+
+  blockquote p:last-child { margin-bottom: 0; }
+
+  .figure-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 18px 16px;
+    margin: 2em 0;
+  }
+
+  .figure-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 12px;
+    text-align: center;
+  }
+
+  .figure-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .figure-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 10px 0 0;
+    text-align: center;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.8em 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #fbfaf7; }
+
+  .counter-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin: 1.6em 0;
+  }
+
+  .counter-box ul {
+    margin: 0;
+    padding-left: 1.25em;
+  }
+
+  .counter-box li {
+    margin-bottom: 0.9em;
+  }
+
+  .counter-box li:last-child { margin-bottom: 0; }
+
+  hr.divider {
+    border: none;
+    height: 1px;
+    background: var(--line);
+    margin: 3em 0;
+  }
+
+  footer.article-footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 28px 16px 64px; }
+    .lead-box, .counter-box { padding: 18px 16px; }
+    h2 { font-size: 1.22rem; }
+  }
+
+  .topbar{position:sticky;top:0;background:rgba(250,249,245,.92);border-bottom:1px solid var(--line);z-index:60;backdrop-filter:blur(6px)}
+  .topbar div{max-width:740px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;gap:12px}
+  .topbar a{color:var(--ink);text-decoration:none;font-weight:700}
+  img.hero{width:100%;border-radius:14px;margin:0 0 36px;display:block}
+  img.diagram{width:100%;border-radius:12px;margin:2em 0;display:block;border:1px solid var(--line)}
+  .sim{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:22px 24px;margin:2em 0}
+  .sim h3{margin-top:0}
+  .sim label{display:block;font-size:.92rem;font-weight:700;margin:18px 0 4px}
+  .sim input[type=range]{width:100%;accent-color:var(--accent)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:.9rem}
+  .bar-row span{width:150px;flex:none}
+  .bar-track{flex:1;background:var(--code-bg);border-radius:999px;height:22px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;transition:width .2s}
+  .sim .total{font-size:1.5rem;font-weight:800;color:var(--accent)}
+  .region-btns{display:flex;flex-wrap:wrap;gap:8px;margin:1.2em 0 .4em}
+  .region-btns button{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 16px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+  .region-btns button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  tr.hl td{background:var(--accent-soft)!important}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="topbar"><div><a href="../index.html">書 SHOKO / インタラクティブ書庫</a><a href="https://note.com/kensho_log">noteへ</a></div></div>
+
+<div class="wrap">
+  <header class="article-header">
+    <span class="kicker">ESSAY / AI・経済・制度</span>
+    <h1>AIが神になっても、ポテチが減り続けて家賃が下がらない理由</h1>
+    <p class="subtitle">──「知能の暴落」が暴き出した、物理のボトルネックと「正しさ」という高価な趣味</p>
+    <div class="meta">
+      <span>2026年12月24日 ・ 読了目安約4分 ・ 操作デモあり</span>
+      <button type="button" class="copy-btn" id="copyBtn">note用に本文をコピー</button>
+    </div>
+  </header>
+  <img class="hero" src="../assets/rent-header.png" alt="AIが神になっても、ポテチが減り続けて家賃が下がらない理由">
+
+  <article id="articleBody">
+    <p>2026年の終わり。AIはとうとう難関数学を解き、論文を量産し、動画の編集まで涼しい顔でこなすようになった。</p>
+
+    <p>タイムラインを覗けば、今日も元気に誰かが叫んでいる。「AIを使いこなせば生産性は自転車からロケットになる！ 今すぐ乗れ！」</p>
+
+    <p>ところが、スーパーの棚に並ぶポテチの袋は、毎年じわじわと「空気の含有率」をアップデートしている。更新のたびに届く家賃の明細も、AIのシンギュラリティなど一切関知していない顔でこちらを見つめてくる。</p>
+
+    <p><strong>「そのロケット、暮らしを運ぶの遅すぎないか？」</strong></p>
+
+    <p>ベーシックインカムちゃんねるが公開した動画『AI、正直つらいです』の違和感は、ここを真っ直ぐに突いていた。AIがどれだけ賢くなっても生活が楽にならない理由。ここまでの議論をぎゅっと圧縮すると、ひとつの身も蓋もない仮説に行き着く。</p>
+
+    <div class="lead-box">
+      <span class="label">HYPOTHESIS / この記事の仮説</span>
+      <p>AIが暴落させたのは「知能の価格」であって、「暮らしの価格」ではない。<br>
+      情報処理がタダ同然になったせいで、家計の正体が「地面・腕力・席取り」という物理と政治のボトルネックだったことが、言い訳できない形で丸裸になっただけである。</p>
+    </div>
+
+    
+    <div class="sim" id="sim">
+      <h3>触って確かめる：家計ボトルネック・シミュレーター</h3>
+      <p style="margin:0">家計を100として、情報処理（翻訳・事務・企画など）が15、物理と席（家賃・食料・人手・教育競争）が85だと置く。スライダーを動かすと、知能が安くなっても暮らしが安くならない理由が見える。</p>
+      <label>AIで情報処理費が下がる割合：<span id="aiVal">50%</span></label>
+      <input type="range" id="aiRange" min="0" max="95" value="50">
+      <label>ボーモル病・地代・軍拡で物理と席が上がる割合：<span id="physVal">10%</span></label>
+      <input type="range" id="physRange" min="0" max="50" value="10">
+      <div class="bar-row"><span>情報処理</span><div class="bar-track"><div class="bar-fill" id="aiBar" style="background:var(--navy)"></div></div><b id="aiCost"></b></div>
+      <div class="bar-row"><span>物理と席</span><div class="bar-track"><div class="bar-fill" id="physBar" style="background:var(--accent)"></div></div><b id="physCost"></b></div>
+      <p style="margin:.6em 0 0">家計の合計は <span class="total" id="simTotal"></span>（元の100に対して）。情報処理をほぼタダにしても、85の側が少し上がるだけで合計は戻ってしまう。</p>
+    </div>
+
+    <h2>1. レシピが無料になっても、カレーは安くならない</h2>
+
+    <p>AIが劇的に安くしたのは、コピーして無限に配れる「情報処理」だ。翻訳も、コードも、企画書も、かつて高給取りの頭脳を借りなければ手に入らなかったものが、いまや月額数千円で湧き出てくる。</p>
+
+    <p>問題は、わたしたちの生活費の大部分が「頭脳」ではなく、<strong>コピーできない物理世界</strong>でできていることだ。</p>
+
+    <blockquote>
+      <p>ミシュラン級のレシピを1秒で1万通り書ける天才シェフを月額3,000円で雇えるようになっても、玉ねぎとガス代とキッチンの家賃がそのままなら、カレーの値段はびくともしない。</p>
+    </blockquote>
+
+    <p>それどころか、経済学にはさらに性格の悪い仕掛けが3つも用意されている。</p>
+
+    <ul>
+      <li><strong>ボーモルのコスト病：</strong>AIで稼ぐ部門の賃金が上がると、省力化しにくい介護・医療・建設現場・対面サービスも、人を引き止めるために人件費を上げざるを得ない。生産性が上がっていないのに価格だけが上がる。</li>
+      <li><strong>地代への資本化：</strong>ソフトウェアは無限に増やせても、駅近の地面は1平米も増えない。AIで所得が増えた層が好立地を奪い合えば、増えた稼ぎはそのまま家賃と地価になって大家のポケットへ吸い込まれる。</li>
+      <li><strong>地位財の軍拡競争：</strong>全員がAIで武装して生産性を2倍にしても、「人気エリアの戸数」や「上位10%のイス」は増えない。楽になるどころか、教育投資やキャリア競争の軍拡コストが膨らむだけだ。</li>
+    </ul>
+
+    <img class="diagram" src="../assets/rent-mechanisms.png" alt="性格の悪い仕掛けは3つある">
+    <div class="figure-card">
+      <p class="figure-title">図解：AIが価格を叩き潰す領域 vs びくともしない領域</p>
+      <svg viewBox="0 0 680 250" role="img" aria-label="AIのコスト低下圧力と物理ボトルネックの対比図">
+        <rect x="0" y="0" width="680" height="250" fill="#ffffff"/>
+        <!-- Left Box -->
+        <rect x="20" y="24" width="285" height="202" rx="10" fill="#eef2f6" stroke="#243b53" stroke-width="1.5"/>
+        <text x="162" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#243b53">AIが価格を暴落させる領域</text>
+        <text x="162" y="76" text-anchor="middle" font-size="11.5" fill="#5a606b">複製可能・限界費用ほぼゼロ</text>
+        <line x1="44" y1="90" x2="280" y2="90" stroke="#c8d3df" stroke-width="1"/>
+        <text x="46" y="118" font-size="12.5" fill="#1e2024">・翻訳・調査・文章作成</text>
+        <text x="46" y="144" font-size="12.5" fill="#1e2024">・コード・画像・動画編集</text>
+        <text x="46" y="170" font-size="12.5" fill="#1e2024">・定型的な事務・分析</text>
+        <rect x="46" y="186" width="232" height="26" rx="4" fill="#243b53"/>
+        <text x="162" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">体感は革命的／家計の比率は小さい</text>
+
+        <!-- Center Arrow -->
+        <path d="M316 125 L360 125" stroke="#b8422b" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <polygon points="364,125 355,119 355,131" fill="#b8422b"/>
+        <text x="340" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b8422b">果実が</text>
+        <text x="340" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b8422b">吸収される</text>
+
+        <!-- Right Box -->
+        <rect x="375" y="24" width="285" height="202" rx="10" fill="#f7eae7" stroke="#b8422b" stroke-width="1.5"/>
+        <text x="517" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#b8422b">家計を殴り続ける領域</text>
+        <text x="517" y="76" text-anchor="middle" font-size="11.5" fill="#5a606b">物理制約・人手・希少な席</text>
+        <line x1="399" y1="90" x2="635" y2="90" stroke="#e4c6bf" stroke-width="1"/>
+        <text x="401" y="118" font-size="12.5" fill="#1e2024">・好立地の土地・家賃（増やせない）</text>
+        <text x="401" y="144" font-size="12.5" fill="#1e2024">・食料・電気・物流（資源と天候）</text>
+        <text x="401" y="170" font-size="12.5" fill="#1e2024">・医療・介護・建設（現場の人手）</text>
+        <rect x="401" y="186" width="232" height="26" rx="4" fill="#b8422b"/>
+        <text x="517" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ボトルネックに価格が張り付く</text>
+      </svg>
+      <p class="figure-caption">情報コストがゼロに近づくほど、残った「物理と席」の値段が相対的に存在感を増す。</p>
+    </div>
+
+    <p>ポテチの値段を決めているのはAIの知能ではなく、天候と油と運ぶトラックの運転手だ。知能がタダに近づくほど、残った物理の壁がやけに高く見えてくるのである。</p>
+
+    <h2>2. 欧米の「建てられない地獄」と、日本の「遅行する給料地獄」</h2>
+
+    <p>さらに面白いのは、「AIが進化しても苦しい」という現象が、欧米と日本では<strong>まったく別のエンジン</strong>で起きていることだ。</p>
+
+    <div class="region-btns" id="regionBtns">
+      <button type="button" data-r="0">欧米主要都市</button><button type="button" data-r="1">東京</button><button type="button" data-r="2">名古屋</button><button type="button" data-r="3">日本の地方</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>エリア</th>
+            <th>暮らしを締め上げる主犯</th>
+            <th>ひとことで言うと</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>欧米主要都市</strong><br>（NY・SF・ロンドン等）</td>
+            <td>厳格な建築規制（NIMBY）＋人口増＋テック高所得層による入札競争</td>
+            <td><strong>「建てられない席取り地獄」</strong><br>稼ぐ人が増えるほど家賃が爆発</td>
+          </tr>
+          <tr>
+            <td><strong>東京</strong></td>
+            <td>規制は緩いが、資材高・職人不足・投資マネー・単身需要の集中</td>
+            <td><strong>「建築コスト転嫁＋過密地獄」</strong><br>高値警戒感で一服する波もある</td>
+          </tr>
+          <tr>
+            <td><strong>名古屋</strong></td>
+            <td>資材・物価高は受けるが、平地が広く立地の「逃げ道」がある</td>
+            <td><strong>「バッファが効く製造業モデル」</strong><br>住居費の天井は東京より低め</td>
+          </tr>
+          <tr>
+            <td><strong>日本の地方</strong></td>
+            <td>家賃より食料・ガソリン・車維持費の全国インフレ＋インフラ縮小</td>
+            <td><strong>「家は余るのに生活費が高い地獄」</strong><br>AIは賃上げより人手不足の穴埋め</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>欧米は「金持ちが増えたのに家を建てさせないから家賃が爆発する」病であり、日本は「家は建てられるのに、資材高と人手不足と輸入物価に給料が追いつかない」病だ。つまり、AIは犯人というより、<strong>各地域がもともと隠し持っていた構造病を照らし出す、やたら明るいLEDライト</strong>に近い。</p>
+
+    <h2>3. 「正しさ」を突き詰めると、世の中はだんだん住みにくくなる</h2>
+
+    <p>動画がもうひとつ突きつけた鋭い論点が、<strong>「細分化の競技」と「豊かさと正しさの相反」</strong>だった。</p>
+
+    <p>たとえば現代の学術研究は、「論文数」というスコアで競うゲームになりやすい。大きな社会課題を解くより、1本の線分を顕微鏡で切り刻んで「特定条件のもとではわずかな差がある」と報告するほうが確実に点数になる。福祉の世界でも同じだ。「本当に困っている人だけに、不正なく、きめ細かく配る」という<strong>完璧な正しさ</strong>を追求するほど、審査は分厚くなり、申請する側が「自分の弱さを証明し合う競技」に巻き込まれる。</p>
+
+    <p>欧米では最近、こういう状態が<strong>「エブリシング・ベーグル自由主義」</strong>と皮肉られている。住宅を1棟建てるのに、環境審査も、景観配慮も、地域合意も、多様性要件も全部トッピングした結果、ベーグルは立派だが高すぎて誰も食べられず、結局1棟も建たない──という笑い話である。</p>
+
+    <img class="diagram" src="../assets/rent-bagel.png" alt="正しさを全部乗せると1棟も建たない">
+    <p>動画が提案した「無審査・日払い・単一規格のベーシックハウス」は、この「精緻な正しさの沼」を、ビジネスホテルやT型フォードのような<strong>乱暴な同質性</strong>で力任せに突破する思考実験として、たしかに急所を突いている。</p>
+
+    <h2>4. ただし、ここで冷や水も3杯ほど浴びておこう</h2>
+
+    <p>景気よく斬ると気持ちがいいが、単純な二極化に酔うと途端に解像度が落ちる。ここまでの仮説に対する<strong>手痛い反証と例外</strong>も、ちゃんとテーブルに並べておく。</p>
+
+    <div class="counter-box">
+      <ul>
+        <li><strong>反証①：そもそもマクロ経済では、まだ「生産性爆増」が起きていない。</strong><br>
+        個人のPC画面で感じる革命と、国全体の経済統計には長いタイムラグ（生産性Jカーブ）がある。電力が工場の構造を変えて暮らしを安くするまで数十年かかった。2026年のポテチの量でAIを断罪するのは、蒸気機関を見て「馬車の方が早いじゃないか」と言うのに少し似ている。</li>
+        <li><strong>反証②：「学術は細分化の競技」と斬り捨てると、今使っているAIすら消える。</strong><br>
+        半導体も、mRNAワクチンも、Transformerも、元を辿れば細分化された基礎研究の積み上げだ。少子化や住宅問題が解決しない理由の多くは「研究が足りないから」ではなく、「解決策を実行すると既得権益が怒るから（政治の壁）」である。</li>
+        <li><strong>反証③：「正しさ」を捨てた同質性は、3日で荒れ果てる。</strong><br>
+        ビジネスホテルやネットカフェが無審査でも快適なのは、裏側で「料金を払えること」「迷惑客の出禁ルール」「清掃と耐震基準」という<strong>ゴリゴリの正しさ（ルールと排除）</strong>が稼働しているからだ。また、規制緩和で家賃を下げた米オースティンや、公営住宅ストックで抑えるウィーンなど、制度設計次第で結果が変わる例外もある。</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <h2>結び：AIが奪ったのは「言い訳」だった</h2>
+
+    <p>結局、本当に対立しているのは「AI vs 人間」でも、「豊かさ vs 正しさ」でもない。</p>
+
+    <p>対立しているのは、<strong>「目的を忘れて自己目的化した細分化・審査ゲーム」</strong>と、<strong>「暮らしの土台を底上げするための標準化・供給力」</strong>だ。</p>
+
+    <p>AIは、知能の値段を限りなくゼロに近づけてくれた。そのおかげで、人類はそろそろ「頭が足りないから解決できない」「データが足りないから検証中だ」という上品な言い訳が使えなくなりつつある。</p>
+
+    <p>最後に残ったボトルネックは、モデルのパラメータ数ではなく、土地とルールと分配という、ひどく人間臭くて泥臭い政治の領分だ。AIがどれだけ神に近づいても、ポテチの袋をパンパンに戻し、家賃の明細を優しくする仕事は──残念ながら、あるいは幸いなことに──まだ人間の手に残されている。</p>
+  </article>
+
+  <footer class="article-footer">
+    <div>着想の起点：ベーシックインカムちゃんねる『AI、正直つらいです』（2026年12月23日公開）および、ボーモル病・地代資本化・都市間比較・アバンダンス論をめぐる整理より。</div>
+  <div style="margin-top:12px"><a href="../index.html">← SHOKO書庫へ戻る</a></div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    const bar = document.getElementById('progressBar');
+    window.addEventListener('scroll', function() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
+    const btn = document.getElementById('copyBtn');
+    const body = document.getElementById('articleBody');
+    btn.addEventListener('click', function() {
+      const title = document.querySelector('h1').innerText.trim();
+      const subtitle = document.querySelector('.subtitle').innerText.trim();
+      const blocks = [];
+      blocks.push(title + '\n' + subtitle);
+      body.querySelectorAll('h2, h3, p, li, blockquote').forEach(function(el) {
+        if (el.closest('.figure-card') || el.closest('table')) return;
+        if (el.tagName === 'P' && el.closest('blockquote')) return;
+        const txt = el.innerText.trim();
+        if (!txt) return;
+        if (el.tagName === 'H2') blocks.push('\n■ ' + txt);
+        else if (el.tagName === 'LI') blocks.push('・' + txt);
+        else if (el.tagName === 'BLOCKQUOTE') blocks.push('> ' + txt);
+        else blocks.push(txt);
+      });
+      const out = blocks.join('\n\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out).then(function() {
+          btn.textContent = 'コピーしました';
+          setTimeout(function() { btn.textContent = 'note用に本文をコピー'; }, 1800);
+        });
+      }
+    });
+
+    const aiR=document.getElementById('aiRange'), phR=document.getElementById('physRange');
+    function simUpdate(){
+      const a=+aiR.value, p=+phR.value;
+      document.getElementById('aiVal').textContent=a+'%';
+      document.getElementById('physVal').textContent=p+'%';
+      const ai=15*(1-a/100), ph=85*(1+p/100);
+      document.getElementById('aiCost').textContent=ai.toFixed(1);
+      document.getElementById('physCost').textContent=ph.toFixed(1);
+      document.getElementById('aiBar').style.width=(ai)+'%';
+      document.getElementById('physBar').style.width=Math.min(ph,100)+'%';
+      document.getElementById('simTotal').textContent=(ai+ph).toFixed(1);
+    }
+    aiR.addEventListener('input',simUpdate); phR.addEventListener('input',simUpdate); simUpdate();
+    const rows=document.querySelectorAll('.table-wrap tbody tr');
+    document.querySelectorAll('#regionBtns button').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('#regionBtns button').forEach(function(x){x.classList.remove('on')});
+        b.classList.add('on');
+        rows.forEach(function(r,i){r.classList.toggle('hl',i===+b.dataset.r)});
+      });
+    });
+  })();
+</script>
+</body>
+</html>
