@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>「俺にもできるかも」は月980円で売られている。noteで年2,000万円の人を分解した | SHOKO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="noteで年2,000万円を売り上げる書き手の売り物は、「俺にもできるかも」という気分。できた人は看板に、できなかった人は次の商品になる仕組みと、自分がやる場合の人数の計算">
+<meta property="og:title" content="「俺にもできるかも」は月980円で売られている。noteで年2,000万円の人を分解した">
+<meta property="og:image" content="../assets/maybe-header.png">
+<style>
+:root{--bg:#fffaf0;--paper:#fff;--ink:#1d1a16;--mut:#6b6256;--red:#cf2a1e;--yel:#ffd93b;--line:#e6dcc8;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:9}
+.topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:14px 20px;background:var(--yel);font-size:14px}
+.topbar a{color:var(--ink);font-weight:700;text-decoration:none}.topbar a:hover{text-decoration:underline}
+main{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 10px}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:0 12px;margin:0 6px 6px 0;font-size:13px}
+h1{font-size:clamp(27px,5.2vw,40px);line-height:1.42;margin:8px 0 14px;font-weight:900}
+.lead{color:var(--mut);margin:0 0 24px}
+h2{font-size:clamp(21px,3.8vw,26px);line-height:1.5;margin:60px 0 18px;font-weight:900;padding-left:16px;border-left:8px solid var(--red)}
+h3{font-size:20px;margin:0 0 6px}p{margin:0 0 1.4em}
+img.hero,img.fig{display:block;width:100%;height:auto;border-radius:12px;margin:24px 0 32px;border:1px solid var(--line)}
+.sim{background:var(--paper);border:4px solid var(--red);border-radius:14px;padding:22px;margin:0 0 36px}
+.hint{color:var(--mut);font-size:14px;line-height:1.7;margin:0 0 14px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;line-height:1.5}
+.ctl output{color:var(--red);font-weight:900;white-space:nowrap}
+.ctl input{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.res div{background:var(--bg);border-radius:10px;padding:12px 14px}.res .big{grid-column:1/-1;background:var(--yel)}
+.res span{display:block;font-size:14px;line-height:1.5}.res b{font-size:26px;line-height:1.4;font-weight:900}.res .big b{font-size:clamp(30px,8vw,44px)}
+#dots{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 6px}#dots i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+#verdict{font-weight:900;font-size:19px;line-height:1.6;margin:4px 0 14px}
+.src{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;color:var(--mut);line-height:1.8}
+.src a{color:var(--mut)}.src li{margin-bottom:6px}.src summary{cursor:pointer;font-weight:700}
+footer{background:var(--yel);text-align:center;padding:22px;font-size:14px}footer a{color:var(--ink);font-weight:700}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="topbar"><a href="../index.html">← 書庫へ戻る</a><a href="https://note.com/kensho_log">note 検証ログ →</a></div>
+<main>
+<p class="meta">2026年12月25日 ・ 読了目安5分 ・ 自分の数字で計算できます</p>
+<h1>「俺にもできるかも」は月980円で売られている。noteで年2,000万円の人を分解した</h1>
+<p class="meta"><span class="tag">note</span><span class="tag">会員制ビジネス</span><span class="tag">副業</span><span class="tag">言説批評</span></p>
+<img class="hero" src="../assets/maybe-header.png" alt="スーパーの値札。本日のおすすめ、俺にもできるかも、月額980円" width="1600" height="900">
+<p>いらっしゃいませ。</p>
+<p>今年、noteだけで2,000万円くらい売り上げた人がいる。名前はやまだくにあきさん。弁護士を辞め、noteにエッセイを書いて暮らしていると名乗る人だ。</p>
+<p>この話を聞いて「すごいな」で終わった人は、店の前を通り過ぎただけである。「俺にもできんのかな」と思った人は、もう店の中にいる。</p>
+<h2 id="s1">月980円で、2,126人は何を買っているのか</h2>
+<p>売り上げのほとんどは、月980円の会員制から来ている。12月25日の会員数は2,126人。掛け算をすれば月に200万円ほどで、割引の会員や手数料があるので、実際はもう少し下がる。この掛け算は本人がすすめている。売上画面はいくらでも加工できるが、会員数は自分ではいじれないから、という理由だ。検算を頼んでくる店は珍しい。</p>
+<p>では、2,126人は何を買っているのか。エッセイは「絶対に読まれません」と、エッセイで暮らす本人が書いている。会員の案内を見ると、先頭に並ぶのはnoteの伸ばし方とお金にする方法で、働き方や人間関係の話はその後ろに続く。</p>
+<p>ただ、方法なら一度読めば用が済む。毎月払うのは、毎月なくなるものを買っているからだと思う。「俺にもできるかも」という気分である。日曜の夜に読むと満タンになり、水曜の会議でだいたい空になる。米や洗剤と同じ棚に置ける、立派な消耗品だ。</p>
+<img class="fig" src="../assets/maybe-label.png" alt="「俺にもできるかも」という商品の、裏側の食品表示。賞味期限は早い方で1か月" width="1600" height="900" loading="lazy">
+<p>なお、この記事は無料で読める所だけで書いた。客というより、試食コーナーを三周している人である。</p>
+<h2 id="s2">賞味期限は、早い人でひと月</h2>
+<p>生ものなので、足が早い。会員が千人だったころは毎月2割、200人以上がやめていった。入ったその月にやめる人が多い、とも本人は書いている。</p>
+<p>200人消えるなら、200人連れてくるしかない。しかも毎月だ。まずXで当て、Xからの客が減るとYouTubeを始めて、そちらでも当てた。やめる人の割合は、その後すこしずつ下がったという。それでも、4月に2,245人いた会員は、8か月走り続けて、いま2,126人である。2,000万円は羨ましいが、この仕入れまで代わりたい人はあまりいないだろう。</p>
+<h2 id="s3">できた人は看板に、できなかった人は次の商品になる</h2>
+<p>この店でいちばんよくできているのは、買った人のその後である。</p>
+<p>去年の春、やまださんはXとnoteの伸ばし方を2本の記事にまとめた。これだけで十分、絶対に伸びる、断言してもいい。ところが同じころ、首もかしげている。「会員が500人になりました」という人が、さっぱり現れない。教材も疑ってはみた。だが、それだけではなさそうだ。伸びない人は、自分がいまどこにいるのか分かっていない。これが本人の見立てである。</p>
+<p>それを直す「解約ゼミ」が始まり、数か月後、本人が謝って閉じた。翌年は、本人の文章を100万字詰めこんだAIが12,800円で並ぶ。案内のページには、自分以上に成功した読者がたくさん出てきた、とある。疲れきってやめていく人も本当にたくさん見てきた、とある。前のほうは看板で、後ろのほうは、このAIが要る理由だ。一枚のページの中で、成功者と脱落者が並んで接客をしている。</p>
+<p>秋には、1日10投稿を30日やりきれば22,222円を全額返す企画が出た。来年2月には『noteで100円売って1年で年収1000万円稼いだ話』という本が出る。できた人がいても、いなくても、棚は埋まる。狙ってやっているのかは知らない。</p>
+<img class="fig" src="../assets/maybe-loop.png" alt="できた人は看板になり、できなかった人は次の商品が要る理由になる流れ図" width="1600" height="900" loading="lazy">
+<h2 id="s4">で、俺にもできんのか</h2>
+<p>できる。ただし、金額による。</p>
+<p>売り始めのころ、やまださんの記事は1,000回見られて1本売れるくらいだったという。記事の売れ方を入会にも当てはめる乱暴な計算をしてみる。会費は同じ980円で、手数料を引いた手取りは838円。毎月2割がやめる。これは千人のころの数字だ。</p>
+<p>月5万円なら、会員は60人。毎月12人を連れてくるために、1万2,000回見てもらう。月100万円なら、会員はおよそ1,200人。毎月240人ほどで、24万回になる。</p>
+<img class="fig" src="../assets/maybe-reach.png" alt="月5万円には毎月1万2,000回、月100万円には毎月24万回見てもらう必要があるという点の図" width="1600" height="900" loading="lazy">
+<section class="sim" aria-labelledby="simh">
+<h3 id="simh">俺の場合を計算する</h3>
+<p class="hint">つまみを動かすと、毎月どれだけの人に見つけてもらう必要があるかが変わる。</p>
+<div class="ctl">
+<label for="goal">ほしい月収<output id="goalO"></output></label><input type="range" id="goal" min="0" max="7" step="1" value="2">
+<label for="fee">月の会費<output id="feeO"></output></label><input type="range" id="fee" min="100" max="3000" step="20" value="980">
+<label for="churn">毎月やめる割合<output id="churnO"></output></label><input type="range" id="churn" min="3" max="50" step="1" value="20">
+<label for="conv">1人入るまでに見られる回数<output id="convO"></output></label><input type="range" id="conv" min="0" max="6" step="1" value="3">
+</div>
+<div class="res" aria-live="polite">
+<div><span>会員</span><b id="rM"></b></div><div><span>毎月の補充</span><b id="rA"></b></div><div class="big"><span>毎月、見てもらう回数</span><b id="rV"></b></div>
+</div>
+<div id="dots" role="img"></div>
+<p id="cap" class="hint"></p>
+<p id="verdict"></p>
+<p class="hint">手取りは会費からカード決済の5%と、残りの10%を引いて計算。会員数が一定に落ち着いたあとの人数で、そこへたどり着くまでの時間は入っていない。</p>
+</section>
+<p>月5万円は、しんどい副業である。月100万円になると、本業は客を呼ぶことで、文章はその合間に書くものになる。</p>
+<p>おまけに、店の表の札には「4か月で月100万円」とあるが、裏の原材料名は長い。約600本の記事、6年8か月、元弁護士、上場の経験。月に10万字書いて0円、と本人が書いた年もある。ストップウォッチは、稼ぐと決めた日に押された。そこまで走ってきた距離は、計られていない。</p>
+<p>やり方のほうは真似できる。外で目に留まり、noteで読まれ、会員になってもらう。順番も失敗も、本人が無料の記事に書いている。真似しにくいのは、助走のほうだ。</p>
+<h2 id="s5">稼ぎ方を売らない席なら、まだ空いている</h2>
+<p>いちばんまずいのは、稼ぐ前に稼ぎ方を売ることである。泳げない人の水泳教室になる。しかもその席には、もう2,000万円の人が座っている。</p>
+<p>空いている席もある。noteの2025年11月までの集計では、育児の会員制で売り上げ上位の10人のうち、7人が始めて1年以内の人だった。稼ぎ方の行列に並ぶより、自分がとっくに何年も助走してきた話を持っていくほうが早い。</p>
+<p>会員が残る理由も、そちらにありそうだ。ひと月を越えて残る人は、単発の記事より自分の書くものに興味を持ってくれているようだ、とやまださんは書いている。「俺にもできるかも」で入ってきて、それを忘れたころ、ただの読者になった人たちである。2,000万円の中で、いちばん真似しにくいのはこの人たちだろう。</p>
+<p>「俺にもできるかも」は、買えばひと月もつ。自分で最初の12人を探しはじめると、ひと月もたたずに「できた」か「無理」に変わる。こちらは会費がかからない。</p>
+<p>ここまで読んで、会員になりたくなった人へ。この記事は広告ではない。広告なら、もらうものをもらっている。</p>
+
+<div class="src"><p>※2026年12月25日に、本人の公開記事とnote株式会社の発表を確認して書いた。有料の部分は読んでいない。売り上げと解約の数字は本人の公表による。会員数は表示されていた人数、約600本は2024年末までのnoteの記事を月別に数えたもの。何が売れているのかという見立てと、月5万円・月100万円の計算は、この記事によるもの。</p>
+<details><summary>確認した記事と発表</summary><ul>
+<li><a href="https://note.com/kun1aki/n/na2cda903fd2b">やまだくにあき「1年でnoteが100円から1000万円になったので、その時やってたことを淡々と書く。（詳細版）」2026年6月6日</a></li><li><a href="https://note.com/kun1aki/n/n5dd8d1803c65">同「エッセイで年1000万円手に入れる具体的な戦略」2026年12月2日（無料部分）</a></li><li><a href="https://note.com/kun1aki/n/n0ae5451877e1">同「noteを多くの人に読んでもらって、お金にもする方法（2027年最新版）」2026年11月13日（無料部分）</a></li><li><a href="https://kun1aki.substack.com/p/note1000">同「noteだけで1000万円手に入れてわかったこと。」2026年4月22日</a></li><li><a href="https://note.com/kun1aki/n/nd870a02742f7">同「最速解約を目指す「解約ゼミ」はじめたよ！」2025年4月14日</a></li><li><a href="https://note.com/kun1aki/n/n1e5631e8ccfe">同「「孤独な執筆」を終わらせる。24時間365日相談できるAIを公開します。」2026年3月18日（無料部分）</a></li><li><a href="https://note.com/kun1aki/n/nda746eb25ed0">同「1日10投稿できたら、全額返金します。」2026年10月1日（無料部分）</a></li><li><a href="https://kun1aki.substack.com/p/657">同「「文章を書く」ということが今の時代一番稼げるんじゃないかってお話。」（2024年のエッセイの再配信）</a></li><li><a href="https://prtimes.jp/main/html/rd/p/000000360.000017890.html">note株式会社「note、約30万件の有料記事を分析。」2026年1月7日</a></li><li><a href="https://www.help-note.com/hc/ja/articles/360011358873">noteヘルプセンター「コンテンツを販売する際に引かれる手数料」</a></li>
+</ul></details></div>
+</main>
+<footer><a href="../index.html">← 書庫「SHOKO」へ戻る</a><br>© 2026 SHOKO / インタラクティブ書庫</footer>
+<script>
+{const $=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('ja-JP');
+const man=x=>{const m=Math.floor(x/10000),r=x%10000;return m?n(m)+'万'+(r?n(r):''):n(r)};
+const goals=[5000,10000,50000,100000,200000,300000,500000,1000000],convs=[100,200,500,1000,2000,5000,10000];
+const draw=()=>{const g=goals[+$('goal').value],f=+$('fee').value,c=+$('churn').value,v=convs[+$('conv').value];
+const net=f*.95*.9,m=Math.ceil(g/net),a=Math.max(1,Math.ceil(m*c/100)),w=a*v;
+$('goalO').textContent=man(g)+'円';$('feeO').textContent=n(f)+'円';$('churnO').textContent=c+'%';$('convO').textContent=n(v)+'回';
+$('rM').textContent=n(m)+'人';$('rA').textContent=n(a)+'人';$('rV').textContent=man(w)+'回';
+let u=w<5000?100:1000;while(w/u>300)u*=10;const k=Math.max(1,Math.round(w/u));
+$('dots').innerHTML='<i></i>'.repeat(k);$('dots').setAttribute('aria-label',man(w)+'回を'+k+'個の点で表した図');
+$('cap').textContent='点1つが約'+man(u)+'回。';
+$('verdict').textContent=w<3000?'今月は知り合いに頼めば届く。来月、同じ人には頼めない。':w<30000?'しんどい副業。文章を書く時間は、まだ残っている。':w<300000?'本業は客を呼ぶこと。文章は合間に書く。':'毎月これだけ呼べる人は、もう何を売っても売れる。';};
+for(const i of['goal','fee','churn','conv'])$(i).addEventListener('input',draw);draw();
+const bar=$('prog'),sc=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'};
+addEventListener('scroll',sc,{passive:true});sc();}
+</script>
+</body>
+</html>
