@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマホより狂う金属に、なぜ100万円を払うのか</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #5a5a58;
+    --line: #e4e2dc;
+    --accent: #1f3a52;
+    --accent-soft: #eef3f7;
+    --note-bg: #f4f2ec;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.9;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 100;
+    transition: width 0.08s linear;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 88px;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button.btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button.btn:hover {
+    background: var(--note-bg);
+    border-color: #c8c4b8;
+  }
+  .cover {
+    margin-bottom: 32px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .cover svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  header.article-head {
+    margin-bottom: 36px;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  h1 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    font-size: clamp(24px, 4.4vw, 31px);
+    line-height: 1.4;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  article h2 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 48px 0 18px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    font-weight: 700;
+  }
+  article p {
+    margin: 0 0 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 26px 0;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin: 0 0 12px;
+  }
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  table.clean th, table.clean td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.clean th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+    width: 28%;
+  }
+  table.clean tr:last-child th,
+  table.clean tr:last-child td {
+    border-bottom: none;
+  }
+  .diagram {
+    margin: 26px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .diagram-cap {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-align: center;
+  }
+  .aside-box {
+    background: var(--note-bg);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+  .aside-box strong {
+    color: var(--accent);
+  }
+  hr.sep {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 44px 0;
+  }
+  footer.article-foot {
+    margin-top: 52px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  body.fs-lg { font-size: 18px; }
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 64px; }
+    table.clean th { width: 34%; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="wrap">
+  <div class="toolbar">
+    <span>読了目安：約3分</span>
+    <div class="toolbar-actions">
+      <button class="btn" id="toggleFont" type="button">文字サイズ切替</button>
+      <button class="btn" id="copyNote" type="button">note用に本文をコピー</button>
+    </div>
+  </div>
+
+  <p><a href="../index.html">← 書庫へ戻る</a>　<a href="https://note.com/kensho_log">note「検証ログ」</a></p><img src="../assets/watch-header.jpg" alt="" style="width:100%;border-radius:10px;margin-bottom:24px"><div class="cover" aria-hidden="true">
+    <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+      <rect width="680" height="220" fill="#182736"/>
+      <g stroke="#2d4459" stroke-width="1">
+        <line x1="0" y1="55" x2="680" y2="55"/>
+        <line x1="0" y1="110" x2="680" y2="110"/>
+        <line x1="0" y1="165" x2="680" y2="165"/>
+        <line x1="170" y1="0" x2="170" y2="220"/>
+        <line x1="340" y1="0" x2="340" y2="220"/>
+        <line x1="510" y1="0" x2="510" y2="220"/>
+      </g>
+      <circle cx="340" cy="110" r="66" fill="none" stroke="#d9c6a3" stroke-width="2"/>
+      <circle cx="340" cy="110" r="56" fill="none" stroke="#8fa6bc" stroke-width="1" stroke-dasharray="3 5"/>
+      <line x1="340" y1="110" x2="340" y2="68" stroke="#f5f3ee" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="340" y1="110" x2="374" y2="128" stroke="#d9c6a3" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="340" cy="110" r="4" fill="#d9c6a3"/>
+      <text x="40" y="196" fill="#9fb3c6" font-size="12" font-family="sans-serif" letter-spacing="2">UTILITY ENDED, SYMBOL BEGAN</text>
+      <text x="640" y="196" text-anchor="end" fill="#d9c6a3" font-size="12" font-family="sans-serif">±5 sec / day</text>
+    </svg>
+  </div>
+
+  <header class="article-head">
+    <span class="kicker">ESSAY / 構造メモ</span>
+    <h1>スマホより狂う金属に、なぜ100万円を払うのか</h1>
+    <p class="lead">高級時計とブランド小物の正体を、心理・歴史・法制度・脳科学から短く解剖する。</p>
+  </header>
+
+  <article id="articleBody">
+    <p>手首の上で毎日数秒ずつ時刻がずれ、数年おきに数万円の分解掃除を要求する機械式時計がある。ポケットに入っているスマホのほうが、時刻は正確で、維持費もかからない。革財布も同じだ。軽さと収納力だけなら、量販店のナイロン製にかなわない。</p>
+
+    <p>実用で完敗したモノに、なぜこれほど大金が動くのか。答えを「見栄」の一語で片づけると、半分しか見えない。</p>
+
+    <h2>1. 同じショーケースの前に立つ、5人の別人格</h2>
+
+    <p>家や車は、商談の会議室にも飲食店のカウンターにも持ち込めない。腕時計と財布は、初対面の相手の視界にそのまま置ける。口で「仕事が順調だ」と言うのはタダだが、手首の金属や革小物は偽装コストが高い。高額な小物は、相手が信用を値踏みする時間を短縮する携帯型の証明書として機能する。</p>
+
+    <p>一方で、ショーケースを覗く客の動機は一色ではない。</p>
+
+    <div class="card">
+      <div class="card-title">同じ100万円の時計を買う、5通りの頭の中</div>
+      <table class="clean">
+        <tr>
+          <th>営業の鎧</th>
+          <td>商談で舐められないための経費。誰もが知る定番ロゴを選ぶ。</td>
+        </tr>
+        <tr>
+          <th>正解の外部委託</th>
+          <td>場違いを避けたい。「これなら外さない」という安心を金で買う。</td>
+        </tr>
+        <tr>
+          <th>人生の記念碑</th>
+          <td>昇進や独立の区切りを、消えない物体に固定して手元に置く。</td>
+        </tr>
+        <tr>
+          <th>工芸・メカ好き</th>
+          <td>歯車の仕上げや革の経年変化そのものが快楽。他人の認知度は二の次。</td>
+        </tr>
+        <tr>
+          <th>換金性重視</th>
+          <td>飽きたら売れるという前提で、相場が崩れにくい極一部のモデルだけを狙う。</td>
+        </tr>
+      </table>
+    </div>
+
+    <img src="../assets/watch-five-buyers.jpg" alt="" style="width:100%;border-radius:10px;margin:24px 0"><p>「ブランド好きは見栄っ張り」と括ると、誰にも見せない独立時計師の作品に金を払う層や、自宅だけで革小物を育てる層が抜け落ちる。逆に「高級時計は資産になる」という語りも危うい。購入価格を上回り続けるのはごく一部の人気モデルに限られ、大半は箱を開けた瞬間に値が落ちる消費財だ。</p>
+
+    <h2>2. 実用で負けて、聖域に昇格した歴史</h2>
+
+    <p>高価な小さなモノに権威を宿らせる仕組みは、現代のマーケティングが発明したものではない。銀行も身分証もない時代、貴金属や宝石は戦乱時に持ち逃げできる資産であり、部族や身分の証明だった。中世ヨーロッパや江戸時代の日本には、身分ごとに身なりを法で縛る奢侈禁止令があった。身分制が消えたあと、階層を可視化する役目を市場価格とブランド記号が引き継いだ。とくに装飾の余地が狭い男性のフォーマル領域では、表現先が腕時計と革小物に集中した。</p>
+
+    <p>決定的な転換点は1970年代に起きた。安価で圧倒的に正確なクォーツ時計が登場し、スイスの機械式時計産業は存亡の危機に陥る。そこで業界は「正確な時間を知る道具」であることを諦め、工芸・歴史・ステータスの象徴へ意味を書き換えて復活した。進化生物学でいうクジャクの羽と同じ構造である。実用上のムダが大きく、維持コストが高いからこそ、「それを抱えられる余力がある」という偽装しにくい信号になる。</p>
+
+    <div class="diagram" aria-label="価値の移行図">
+      <svg viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="20" width="176" height="86" rx="8" fill="#f4f2ec" stroke="#d4d0c5"/>
+        <text x="96" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">前近代〜戦場</text>
+        <text x="96" y="70" text-anchor="middle" font-size="12" fill="#5a5a58">携帯資産・身分表示</text>
+        <text x="96" y="88" text-anchor="middle" font-size="12" fill="#5a5a58">正確な計時ツール</text>
+
+        <path d="M194 63 L222 63" stroke="#1f3a52" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="232" y="20" width="176" height="86" rx="8" fill="#eef3f7" stroke="#b9c9d8"/>
+        <text x="320" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a52">1970年代以降</text>
+        <text x="320" y="70" text-anchor="middle" font-size="12" fill="#3a4c5c">クォーツ・スマホに</text>
+        <text x="320" y="88" text-anchor="middle" font-size="12" fill="#3a4c5c">実用面で完全敗北</text>
+
+        <path d="M418 63 L446 63" stroke="#1f3a52" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="456" y="20" width="176" height="86" rx="8" fill="#182736"/>
+        <text x="544" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f3ee">現在</text>
+        <text x="544" y="70" text-anchor="middle" font-size="12" fill="#d9c6a3">工芸・希少性・物語</text>
+        <text x="544" y="88" text-anchor="middle" font-size="12" fill="#d9c6a3">純粋な象徴財へ昇格</text>
+
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="#1f3a52"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="diagram-cap">実用ツールとしての役割を終えたからこそ、価格の上限が外れた。</div>
+    </div>
+
+    <img src="../assets/watch-timeline.jpg" alt="" style="width:100%;border-radius:10px;margin:24px 0"><h2>3. 値札の裏にある「法制度」と「脳のクセ」</h2>
+
+    <p>ハイブランドの収益を支える財布やキーケースは、衣類のようなサイズ制約が少なく、原価率を抑えやすい。「服は買えないが世界観には入りたい層」のための入場券として設計されている。値下げをせず定期的に値上げを続けることで、高いからこそ欲しくなる力学を維持する。</p>
+
+    <p>この高価格を支えているのは、職人の手仕事だけではない。商標権や意匠権、不正競争防止法といった法制度が「記号の独占」を強制執行してくれるからこそ、値札は崩れない。さらに神経科学の実験が示すとおり、人間は「高価だ」という事前情報だけで脳の報酬系の反応が変わり、実際の満足度まで上がる。高いから良く感じるのは、単なる強がりではなく知覚の現象でもある。</p>
+
+    <div class="aside-box">
+      <strong>所有したあとに起きる逆転：</strong>購入時の高揚感は快楽順応によって数週間で薄れる。次に、時計に釣り合う服や靴や店へと周辺支出が連鎖的に引き上げられる（ディドロ効果）。そこに定期メンテナンス代と「傷つけたくない」という気遣いが重なり、モノを所有したつもりが、モノに管理され始める。
+    </div>
+
+    <img src="../assets/watch-peacock.jpg" alt="" style="width:100%;border-radius:10px;margin:24px 0"><h2>4. ロゴを消した者たちの、もっとも高度な見栄</h2>
+
+    <p>分かりやすいロゴが街にあふれると、一部の層は「無地」「無名工房」「実用時計」へと移る。クワイエット・ラグジュアリーや脱物質化と呼ばれる動きだ。模造品やレンタルが普及した現在、ステータスの主戦場は、健康・体型・自由時間・審美眼といった「金だけでは一晩で買えない状態」へ広がりつつある。</p>
+
+    <p>ただし、それで階層ゲームが終わるわけではない。ロゴを消す行為は「分かる人間同士にしか通じない、より参入障壁の高い記号」へ乗り換えただけにすぎない。一方で世界市場全体を見れば、新興富裕層の拡大を背景に、分かりやすい高級品への需要も依然として底堅い。AIによって画像やデザインが無限に生成される時代ほど、物理的な制約と手仕事の歴史を持つモノは、かえって輪郭を保ちやすい側面もある。</p>
+
+    <hr class="sep">
+
+    <h2>5. もっとも奇妙なのは、コスパで測る側かもしれない</h2>
+
+    <p>ここまで「実用を超えた無駄に大金を払う人間」を解剖してきたが、最後に物差しを裏返す必要がある。</p>
+
+    <p>「時刻を正確に知ることが本質で、美意識・儀式・物語は余剰だ」と切り分ける考え方自体、近代の工業社会が生んだ特殊な価値観である。人類史の大部分において、道具の実用と装飾・象徴は最初から切り離されていなかった。機能とコストパフォーマンスだけでモノを採点する態度のほうが、歴史的にはむしろ珍しい例外に近い。</p>
+
+    <p>高級時計を買う人も、それを「非合理的だ」と冷笑する人も、実は同じ盤面の上にいる。前者は手首の金属で余裕や美意識を示し、後者は「見栄の仕組みを見抜いている知性」という見えないバッジを胸につけている。</p>
+
+    <p>ショーケースの前を通り過ぎるとき、値札の奥に数万年分の人間のクセがうっすら見えたら、買う側も買わない側も少しだけ滑稽で、少しだけ切実に見えてくる。</p>
+  </article>
+
+  <footer class="article-foot">
+    <span>2026年12月26日・読了目安約3分</span>
+    <span><a href="../index.html">書庫へ戻る</a></span>
+  </footer>
+</main>
+<div class="toast" id="toast">本文をコピーしました</div>
+
+<script>
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = max > 0 ? (h.scrollTop / max * 100) + '%' : '0%';
+  }, { passive: true });
+
+  document.getElementById('toggleFont').addEventListener('click', () => {
+    document.body.classList.toggle('fs-lg');
+  });
+
+  document.getElementById('copyNote').addEventListener('click', async () => {
+    const title = document.querySelector('h1').innerText.trim();
+    const parts = [title, ''];
+    document.querySelectorAll('#articleBody > p, #articleBody > h2, #articleBody .aside-box').forEach(el => {
+      if (el.tagName === 'H2') {
+        parts.push('■ ' + el.innerText.trim(), '');
+      } else {
+        parts.push(el.innerText.trim(), '');
+      }
+    });
+    const text = parts.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  });
+</script>
+</body>
+</html>
