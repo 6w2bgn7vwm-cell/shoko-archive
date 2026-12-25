@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「本は読んだ方がいいのか問題」に終止符を打つ——ソクラテスから生成AIまで、スッキリ整理してみた</title>
+<style>
+  :root {
+    --bg: #FFFDF7;
+    --card: #FFFFFF;
+    --ink: #1E293B;
+    --muted: #526075;
+    --coral: #FF6B4A;
+    --coral-soft: #FFF0EC;
+    --teal: #1D8A99;
+    --teal-soft: #E8F6F8;
+    --mustard: #F4B942;
+    --mustard-soft: #FEF8E6;
+    --lavender-soft: #F3F0FF;
+    --border: 2.5px solid #1E293B;
+    --shadow: 5px 5px 0 #1E293B;
+    --shadow-sm: 3px 3px 0 #1E293B;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(#E8E0CE 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 253, 247, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--ink);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .brand-pill {
+    background: var(--coral);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    font-size: 12px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    appearance: none;
+    background: var(--mustard);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 800;
+    font-size: 12.5px;
+    
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .btn-secondary {
+    background: #FFFFFF;
+  }
+
+  .btn.copied {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--card);
+    border: var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 32px 28px 28px;
+    margin-bottom: 34px;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+  }
+
+  .badge-coral { background: var(--coral-soft); color: #C93D1E; }
+  .badge-teal { background: var(--teal-soft); color: #11626D; }
+  .badge-mustard { background: var(--mustard-soft); color: #8A5D00; }
+
+  h1 {
+    font-size: clamp(23px, 4.2vw, 33px);
+    line-height: 1.38;
+    margin: 0 0 14px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .title-accent {
+    background: linear-gradient(transparent 62%, #FFE082 62%);
+    padding: 0 4px;
+  }
+
+  .lead {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-weight: 500;
+  }
+
+  .tldr-box {
+    background: var(--mustard-soft);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 20px;
+  }
+
+  .tldr-title {
+    font-weight: 900;
+    font-size: 14px;
+    color: #8A5D00;
+    margin: 0 0 6px;
+  }
+
+  .tldr-box p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Visual Slot (SVG by default, replaceable by user image via click/drop) */
+  .pop-figure {
+    margin: 22px 0;
+  }
+
+  .visual-frame {
+    position: relative;
+    border: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: #FAF4E6;
+    
+    transition: transform 0.15s ease;
+  }
+
+  .visual-frame:hover {
+    transform: translateY(-2px);
+  }
+
+  .visual-frame.dragover {
+    outline: 4px dashed var(--coral);
+    outline-offset: -6px;
+  }
+
+  .visual-frame svg,
+  .visual-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .swap-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(30, 41, 59, 0.84);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    pointer-events: none;
+  }
+
+  .visual-frame:hover .swap-hint {
+    opacity: 1;
+  }
+
+  .pop-figure figcaption {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  /* Sections */
+  section.card {
+    background: var(--card);
+    border: var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 30px 28px;
+    margin-bottom: 30px;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .sec-num {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 2.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: #fff;
+  }
+
+  .num-coral { background: var(--coral); }
+  .num-teal { background: var(--teal); }
+  .num-mustard { background: var(--mustard); color: var(--ink); }
+  .num-navy { background: var(--ink); }
+
+  h2 {
+    font-size: clamp(19px, 3vw, 24px);
+    line-height: 1.35;
+    margin: 0;
+    font-weight: 900;
+  }
+
+  p { margin: 0 0 15px; }
+  strong { font-weight: 800; }
+
+  .hl-coral {
+    background: linear-gradient(transparent 66%, #FFD0C5 66%);
+    font-weight: 800;
+    padding: 0 2px;
+  }
+
+  .hl-teal {
+    background: linear-gradient(transparent 66%, #BCEAF0 66%);
+    font-weight: 800;
+    padding: 0 2px;
+  }
+
+  /* Callout */
+  .callout {
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+
+  .callout-teal { background: var(--teal-soft); }
+  .callout-coral { background: var(--coral-soft); }
+  .callout-mustard { background: var(--mustard-soft); }
+  .callout-lav { background: var(--lavender-soft); }
+
+  .callout-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    background: var(--ink);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 26px;
+    margin: 22px 0 6px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 4px;
+    background: var(--ink);
+    border-radius: 4px;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 14px;
+    background: #FFFDF9;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 3px 3px 0 #E5DEC9;
+  }
+
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 17px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--coral);
+    border: 2.5px solid var(--ink);
+  }
+
+  .tl-item:nth-child(2)::before { background: var(--mustard); }
+  .tl-item:nth-child(3)::before { background: var(--teal); }
+  .tl-item:nth-child(4)::before { background: var(--coral); }
+  .tl-item:nth-child(5)::before { background: var(--mustard); }
+
+  .tl-era {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--ink);
+    padding: 1px 9px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  .tl-title {
+    font-weight: 900;
+    font-size: 15px;
+    margin: 0 0 3px;
+  }
+
+  .tl-desc {
+    font-size: 13.8px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Compare Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.2px;
+    background: #fff;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1.5px solid #D9D4C5;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  td:first-child {
+    font-weight: 800;
+    background: #FAF6EC;
+    white-space: nowrap;
+  }
+
+  /* 3 Cards */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  @media (max-width: 640px) {
+    .mini-grid { grid-template-columns: 1fr; }
+    .hero, section.card { padding: 22px 18px; }
+  }
+
+  .mini-card {
+    background: #FFFDF9;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .mini-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .mini-card h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 900;
+  }
+
+  .mini-card p {
+    margin: 0;
+    font-size: 13.3px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Closing Card */
+  .closing {
+    background: var(--ink);
+    color: #FFFDF7;
+    border: var(--border);
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--coral);
+    padding: 30px 28px;
+    margin-top: 32px;
+  }
+
+  .closing h2 {
+    color: var(--mustard);
+    margin-bottom: 14px;
+  }
+
+  .closing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+  }
+
+  .closing-list li {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--coral);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .closing-list li:nth-child(2) { border-left-color: var(--mustard); }
+  .closing-list li:nth-child(3) { border-left-color: var(--teal); }
+
+  .closing-punch {
+    font-size: 15.5px;
+    line-height: 1.8;
+    margin: 0;
+    color: #E2E8F0;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+
+  input.hidden-file { display: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand"><span class="brand-pill">SHOKO</span><span>インタラクティブ書庫</span></div>
+  <div class="topbar-actions"><a class="btn btn-secondary" href="../index.html" style="text-decoration:none">← 書庫へ戻る</a><a class="btn" href="https://note.com/kensho_log" style="text-decoration:none">note「検証ログ」へ</a></div>
+</div>
+<main class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badges">
+      <span class="badge badge-coral">📚 読書論</span>
+      <span class="badge badge-teal">🤖 生成AI時代</span>
+      <span class="badge badge-mustard">⏱ サクッと3分</span>
+    </div>
+    <h1>「本は読んだ方がいいのか問題」に終止符を打つ——<span class="title-accent">ソクラテスから生成AIまで</span>、スッキリ整理してみた</h1>
+    <p class="lead">「本を読め」派と「AI要約でよくない？」派が、SNSで一生バトルしている理由。歴史・脳のクセ・AI時代の使い分けまで、よくある思い込みを外しながら一気にまとめました。</p>
+
+    <figure class="pop-figure">
+      <div class="visual-frame"><img src="../assets/reading-header.jpg" alt="本とロボットが吹き出しを交わすイラスト" style="width:100%;display:block"></div>
+      <figcaption>本 vs AI の対立に見えて、じつは「仲良く分業」が一番強い。</figcaption>
+    </figure>
+
+    <div class="tldr-box">
+      <div class="tldr-title">⚡ 30秒でわかるこの記事の結論</div>
+      <p>議論が噛み合わないのは、みんな「別の本」の話をしているから。AI時代の勝負を決めるのは「本かAIか」ではなく、<strong>どれだけ自分の頭で能動的に負荷をかけているか</strong>。個人の好みは、わかり合わなくていい。</p>
+    </div>
+  </header>
+
+  <!-- SECTION 1 -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num num-coral">01</div>
+      <h2>そもそも、なぜこの議論は一生噛み合わないのか？</h2>
+    </div>
+    <p>「本を読むべき」「いやタイパ悪すぎ」——この論争が平行線になる最大の理由はシンプル。<strong>お互いに頭の中で思い浮かべている「本」がまったく別物</strong>だからです。</p>
+
+    <figure class="pop-figure">
+      <div class="visual-frame"><img src="../assets/reading-deep-vs-speed.jpg" alt="深海のように本に潜る人と、スマホで速く読む人の対比" style="width:100%;display:block"></div>
+      <figcaption>左は「古典で思考のOSを更新する話」、右は「薄いビジネス書のタイパの話」をしている。</figcaption>
+    </figure>
+
+    <div class="callout callout-mustard">
+      <span class="callout-label">ちょっと待った！よくある罠</span>
+      <p>「成功者は読書量が多い」というデータはよく見ますが、<strong>本を読んだから成功したのか、もともと知的好奇心と時間・お金に余裕がある人が本を読んでいるのか</strong>は切り分けが難しいところ。「小説を読むと共感力が上がる」という説も、研究の再現性にはまだ議論が残っています。</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num num-teal">02</div>
+      <h2>実は「本」も昔は叩かれていた（ソクラテスの逆説）</h2>
+    </div>
+    <p>現代では「読書＝善」のイメージが強いですが、人類の知識伝達は長らく<strong>徒弟制・口承・現場の観察</strong>が中心で、本は「時空を超えて抽象的な知識を保存する」特別なメディアでした。</p>
+    <p>しかも文字や書物が広まり始めた当初、いちばん厳しく批判したのは古代ギリシャの哲学者ソクラテスです。</p>
+
+    <figure class="pop-figure">
+      <div class="visual-frame"><img src="../assets/reading-socrates.jpg" alt="ソクラテスと対話するロボット" style="width:100%;display:block"></div>
+      <figcaption>ソクラテスが嫌ったのは「質問しても同じことしか返さない本」。つまり対話型AIはむしろ理想に近い。</figcaption>
+    </figure>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-era">古代〜中世</span>
+        <div class="tl-title">文字へのツッコミ＆一部の特権</div>
+        <p class="tl-desc">ソクラテスが「文字に頼ると記憶力が落ち、生きた問答が失われる」と批判。写本は超高価だった。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-era">15〜19世紀</span>
+        <div class="tl-title">活版印刷で「読書＝教養」が定着</div>
+        <p class="tl-desc">本が大量生産され知性の証に。一方18世紀には小説ブームに「読書狂（現実逃避）」批判も発生。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-era">20世紀</span>
+        <div class="tl-title">テレビ登場で「本はエライ」が道徳化</div>
+        <p class="tl-desc">「テレビばかり見ないで本を読め」という、受動映像 vs 能動読書の構図が誕生。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-era">2000年代〜現在</span>
+        <div class="tl-title">ネット・SNSで「情報源」の座を譲る</div>
+        <p class="tl-desc">検索と動画のスピードに押され、「わざわざ本で読む必要ある？」論争が本格化。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-era">現在〜未来</span>
+        <div class="tl-title">生成AIで「固定の知識」から「対話生成」へ</div>
+        <p class="tl-desc">実用書はAIの参照ソース寄りに、文学・思想は「贅沢な没入体験」へと分化していく。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num num-mustard">03</div>
+      <h2>生成AI時代、あえて「通読」する価値はどこに残る？</h2>
+    </div>
+    <p>AIが一瞬で要約してくれる時代に、わざわざ1冊を通読する意味はあるのか？　長期の大規模データはまだ存在しませんが、構造で比べると<strong>お互いの得意・不得意</strong>がくっきり浮かびます。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>比較軸</th>
+            <th>📖 あえて通読する強み・弱み</th>
+            <th>🤖 AI要約・対話の強み・弱み</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>拾える情報</td>
+            <td><strong>◎ 例外と留保に強い</strong><br>「ただし〜は除く」という細かい条件や著者の迷いごと拾える</td>
+            <td><strong>◎ 全体像と並列比較が爆速</strong><br>A理論とB反論を3分で並べて実務に当てはめられる</td>
+          </tr>
+          <tr>
+            <td>思考の起点</td>
+            <td><strong>他者起点</strong><br>自分が思いつきもしなかった問いに強制的に出会える</td>
+            <td><strong>自己起点</strong><br>自分の課題にピンポイントだが、「未知の未知」を見落としやすい</td>
+          </tr>
+          <tr>
+            <td>落とし穴</td>
+            <td>時間コストが重い＆1人の著者の理論に染まりやすい</td>
+            <td>無難な平均値に均質化＆原典を読む基礎体力が落ちると嘘に気づきにくい</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-coral">
+      <span class="callout-label">ここが超重要！フェアな視点</span>
+      <p>よくある議論は「深く考える理想の通読」と「雑なAI丸投げ」を比べがち。でも現実は逆もあります。<strong>文字を目で滑らせるだけの受け身な読書100冊より、AIに「反論を出せ」「前提の穴を突け」とガチ壁打ちする方が、はるかに思考力は鍛えられます。</strong></p>
+    </div>
+
+    <figure class="pop-figure">
+      <div class="visual-frame"><img src="../assets/reading-map.jpg" alt="本の山から地図を描くロボットと、虫眼鏡で読む人" style="width:100%;display:block"></div>
+      <figcaption>全部読むのでも、全部AIに任せるのでもない。AIに地図を描かせて、お宝の1冊だけ潜るのが最強。</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num num-navy">04</div>
+      <h2>議論がこじれる「裏の正体」と、わかり合う必要ある？問題</h2>
+    </div>
+    <p>ここまで「役に立つか」の話をしてきましたが、実はこの論争を熱くしている正体は、もっと人間くさい3つのポイントにあります。</p>
+
+    <div class="mini-grid">
+      <div class="mini-card">
+        <span class="mini-icon">🍿</span>
+        <h4>① 普通に「娯楽・快楽」</h4>
+        <p>本好きの多くは自己投資じゃなく「面白いから」読んでいる。映画や音楽と同じ趣味の領域をタイパで測るから話がズレる。</p>
+      </div>
+      <div class="mini-card">
+        <span class="mini-icon">🧩</span>
+        <h4>② 適性と慣れの差</h4>
+        <p>文字処理のしんどさや集中特性、慣れには個人差がある。（※よく言われる「視覚型・聴覚型」という分類は科学的根拠が薄いので注意！）</p>
+      </div>
+      <div class="mini-card">
+        <span class="mini-icon">👑</span>
+        <h4>③ 道徳マウントの罠</h4>
+        <p>「読書＝勤勉でエライ」という価値観のせいで、読書派が見下し、非読書派が反発するアイデンティティ闘争になりがち。</p>
+      </div>
+    </div>
+
+    <p>だから、わかり合うコツはたった1つ。<span class="hl-coral">読書から「道徳（エライ・ダメ）」を外して、単なる「趣味」か「道具」に格下げすること</span>です。</p>
+    <p>そしてそもそも、<strong>個人の好みや勉強法レベルでは、わかり合う必要はゼロ</strong>。コーヒー派と紅茶派が「どっちが偉いか」で合意しなくていいのと同じです。</p>
+
+    <figure class="pop-figure">
+      <div class="visual-frame"><img src="../assets/reading-living.jpg" alt="リビングでそれぞれの読み方を楽しむ人々" style="width:100%;display:block"></div>
+      <figcaption>個人の好みは自由。すり合わせるべきなのは「教育・職場・編集の対価」の3つだけ。</figcaption>
+    </figure>
+
+    <div class="callout callout-lav">
+      <span class="callout-label">社会ですり合わせるべき3つの詳細</span>
+      <p><strong>1. 教育：</strong>大人は自由でも、子どもが「長文を読み解く基礎体力」をつける前に文字離れすると将来の選択肢が狭まる。<br>
+      <strong>2. 職場の文化：</strong>「長い資料を読んでから会議」派と「AI要約で即すり合わせ」派が同じチームだと実務でぶつかる。<br>
+      <strong>3. 編集コストの対価：</strong>一次データ自体は論文や統計にもあるが、複数分野を1人の視点で編み直す「編集・統合の労力」にお金を回す仕組みは考え直す必要がある。</p>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <footer class="closing">
+    <h2>✨ 3行でまとめる「本は読んだ方がいいのか？」</h2>
+    <ul class="closing-list">
+      <li>① 議論が噛み合わないのは、想定している「本のジャンル」と「目的」が違うから。</li>
+      <li>② AI時代の最適解は二択じゃない。「AIで全体地図を描き、ここぞの1冊だけ通読」するハイブリッド型。</li>
+      <li>③ 個人同士はわかり合わなくてOK。「読書＝エライ」の呪いを解けば、もっと気楽に道具として選べる。</li>
+    </ul>
+    <p class="closing-punch">結局、これまでの議論でいちばん大きなバイアスは<strong>「本をデフォルト（正解）にして、AIを劣化コピー扱いしがちなこと」</strong>でした。大事なのはメディアの形式じゃなく、<strong>「誰が・何のために・どれだけ自分の頭で能動的に負荷をかけているか」</strong>。自分の脳と目的に合うやり方を、堂々と選んでいきましょう。</p>
+  </footer>
+
+  <p class="footer-note">2026年12月25日時点 ・ 読了目安約4分 ・ SHOKO / インタラクティブ書庫</p>
+</main>
+
+
+</body>
+</html>
