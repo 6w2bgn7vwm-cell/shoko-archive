@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>なぜカメラは30万円もするのか？20万円のスマホ「Xiaomi 17 Ultra」から考える、写真の正体</title>
+<style>
+  :root {
+    --bg: #fdfbf7;
+    --surface: #ffffff;
+    --surface-warm: #f6f1e7;
+    --ink: #242426;
+    --ink-muted: #57595e;
+    --ink-soft: #85878d;
+    --border: #e8e1d5;
+    --accent: #c75b28;
+    --accent-soft: #fdf0e8;
+    --teal: #2a6f7b;
+    --teal-soft: #ebf5f6;
+    --gold: #d99b26;
+    --radius: 16px;
+    --measure: 670px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.95;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--accent), var(--gold));
+    z-index: 1000;
+    transition: width 0.08s linear;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: rgba(253, 251, 247, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 900;
+  }
+  .topbar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .brand-mark {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Hero */
+  .hero-wrap {
+    max-width: 800px;
+    margin: 34px auto 0;
+    padding: 0 20px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1.article-title {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    font-size: clamp(25px, 4.4vw, 37px);
+    line-height: 1.44;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+  .article-lead {
+    font-size: 15.5px;
+    line-height: 1.82;
+    color: var(--ink-muted);
+    margin: 0 0 26px;
+  }
+
+  /* Main */
+  main.article-body {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 8px 20px 92px;
+  }
+
+  p {
+    margin: 0 0 24px;
+  }
+
+  /* TOC */
+  .toc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 26px 0 42px;
+    box-shadow: 0 4px 16px rgba(80, 60, 30, 0.04);
+  }
+  .toc-heading {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: item;
+  }
+  .toc-list li {
+    counter-increment: item;
+    margin: 9px 0;
+    font-size: 14.8px;
+    line-height: 1.55;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .toc-list li::before {
+    content: counter(item);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface-warm);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .toc-list a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .toc-list a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Headings */
+  h2 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    font-size: clamp(21px, 3.2vw, 25px);
+    line-height: 1.48;
+    font-weight: 700;
+    margin: 58px 0 22px;
+    padding: 0 0 12px;
+    border-bottom: 2px solid var(--surface-warm);
+    color: var(--ink);
+    scroll-margin-top: 72px;
+  }
+  .chapter-tag {
+    display: inline-block;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  h3 {
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 700;
+    margin: 34px 0 12px;
+    color: var(--teal);
+  }
+
+  /* Figures */
+  figure.story-fig {
+    margin: 32px -20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(80, 60, 30, 0.06);
+  }
+  .hero-wrap figure.story-fig {
+    margin: 0 0 32px;
+  }
+  @media (max-width: 740px) {
+    figure.story-fig { margin: 26px 0; }
+  }
+  .fig-stage {
+    position: relative;
+    width: 100%;
+    background: #f8f4eb;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .fig-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .fig-stage img.user-photo {
+    display: none;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .fig-stage.has-photo svg { display: none; }
+  .fig-stage.has-photo img.user-photo { display: block; }
+  .fig-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    background: rgba(36, 36, 38, 0.72);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    opacity: 0.72;
+    pointer-events: none;
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .fig-stage:hover .fig-hint {
+    opacity: 1;
+    background: rgba(199, 91, 40, 0.92);
+  }
+  .fig-stage.has-photo .fig-hint { opacity: 0; }
+  .fig-stage.has-photo:hover .fig-hint { opacity: 0.9; }
+
+  figcaption {
+    padding: 13px 18px;
+    font-size: 13.2px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Friendly Info Cards */
+  .point-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 26px 0 32px;
+  }
+  @media (max-width: 620px) {
+    .point-strip { grid-template-columns: 1fr; }
+  }
+  .point-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  .point-num {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .point-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .point-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* Callout Boxes */
+  .aha-box {
+    margin: 30px 0;
+    padding: 20px 22px;
+    background: var(--teal-soft);
+    border-radius: var(--radius);
+    border: 1px solid #cce3e6;
+  }
+  .aha-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .aha-box p:last-child { margin-bottom: 0; }
+
+  .pause-box {
+    margin: 30px 0;
+    padding: 20px 22px;
+    background: var(--surface-warm);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--accent);
+  }
+  .pause-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .pause-box p:last-child { margin-bottom: 0; }
+
+  /* Plain-Japanese Comparison Table */
+  .table-wrap {
+    margin: 28px 0 34px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.7;
+    min-width: 520px;
+  }
+  th, td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--surface-warm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+  tbody th {
+    background: #fcfaf5;
+    color: var(--teal);
+    font-weight: 700;
+    width: 24%;
+  }
+  .hl-col {
+    background: rgba(199, 91, 40, 0.045);
+  }
+
+  /* Two-column choice cards */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 26px 0 34px;
+  }
+  @media (max-width: 620px) {
+    .choice-grid { grid-template-columns: 1fr; }
+  }
+  .choice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .choice-card h4 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+  .choice-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.78;
+    color: var(--ink-muted);
+  }
+  .choice-card li { margin-bottom: 6px; }
+
+  /* Footer */
+  .article-footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    background: var(--surface-warm);
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark">身近な道具から世界を見る</div>
+    <div><span class="pill">カメラとスマホの正体</span></div>
+  </div>
+</header>
+
+<section class="hero-wrap">
+  <div class="eyebrow">ガジェットレビュー × カメラのしくみ入門</div>
+  <h1 class="article-title">なぜカメラは30万円もするのか？20万円のスマホ「Xiaomi 17 Ultra」から考える、写真の正体</h1>
+  <p class="article-lead">レンズなしで30万円のカメラを前にして、ポケットから全部入り20万円のスマホを取り出すと、少し頭が混乱する。バケツとコップ、暗い部屋の小さな穴、工場のベルトコンベア。専門用語を使わずに、カメラと撮影のしくみをゼロからほどいていく。</p>
+
+  <!-- FIG 1: HERO BALANCE SCALE -->
+  <figure class="story-fig"><div class="fig-stage"><img class="user-photo" src="../assets/xiaomi-header.jpg" alt="スマホとレンズとプリズム"></div><figcaption>ポケットに入る板と、ガラスのレンズ。同じ「写真を撮る道具」なのに、なぜ値段も大きさも違うのか。</figcaption></figure>
+<figure class="story-fig" data-slot="hero">
+    <div class="fig-stage" title="クリックまたは画像をドロップすると生成イラストに差し替わります">
+      <img class="user-photo" src="../assets/xiaomi-scale.jpg" alt="Xiaomi 17 Ultraと専用ミラーレスカメラ・交換レンズが天秤で釣り合っているイラスト" onerror="this.dataset.missing='1'">
+      <svg viewBox="0 0 920 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="20万円のXiaomi 17 Ultraと40万円コースの専用カメラ一式を天秤にかけた図解">
+        <rect width="920" height="460" fill="#fbf6ec"/>
+        <!-- Soft backdrop arch -->
+        <ellipse cx="460" cy="390" rx="340" ry="34" fill="#efe6d6"/>
+        <!-- Table line -->
+        <line x1="60" y1="392" x2="860" y2="392" stroke="#d8ccb8" stroke-width="2"/>
+
+        <!-- Scale Pillar -->
+        <rect x="448" y="102" width="24" height="260" rx="6" fill="#c99a45" stroke="#7d5c21" stroke-width="2"/>
+        <path d="M398 390 Q460 342 522 390 Z" fill="#c99a45" stroke="#7d5c21" stroke-width="2"/>
+        <circle cx="460" cy="96" r="14" fill="#e0b55c" stroke="#7d5c21" stroke-width="2"/>
+
+        <!-- Balance Beam -->
+        <rect x="200" y="92" width="520" height="12" rx="6" fill="#d9aa4e" stroke="#7d5c21" stroke-width="2"/>
+
+        <!-- Left Pan Chains & Dish -->
+        <line x1="230" y1="104" x2="178" y2="274" stroke="#9e7a34" stroke-width="2"/>
+        <line x1="230" y1="104" x2="282" y2="274" stroke="#9e7a34" stroke-width="2"/>
+        <path d="M138 274 Q230 308 322 274 Z" fill="#d9aa4e" stroke="#7d5c21" stroke-width="2"/>
+
+        <!-- Xiaomi 17 Ultra on Left Pan -->
+        <g transform="translate(178, 178) rotate(-8)">
+          <rect x="0" y="0" width="94" height="114" rx="16" fill="#2c3038" stroke="#181a1f" stroke-width="2.2"/>
+          <circle cx="47" cy="44" r="29" fill="#191c22" stroke="#c75b28" stroke-width="2.5"/>
+          <circle cx="37" cy="37" r="8" fill="#3a6b7c"/>
+          <rect x="49" y="29" width="15" height="15" rx="3" fill="#3a6b7c"/>
+          <circle cx="37" cy="54" r="6" fill="#3a6b7c"/>
+          <circle cx="56" cy="54" r="5" fill="#525a66"/>
+        </g>
+
+        <!-- Left Label -->
+        <rect x="112" y="318" width="236" height="62" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+        <text x="230" y="344" text-anchor="middle" fill="#c75b28" font-size="14" font-weight="800">Xiaomi 17 Ultra（約20万円）</text>
+        <text x="230" y="366" text-anchor="middle" fill="#57595e" font-size="12">スマホ本体＋広角＋動く望遠が全部入り</text>
+
+        <!-- Right Pan Chains & Dish -->
+        <line x1="690" y1="104" x2="638" y2="274" stroke="#9e7a34" stroke-width="2"/>
+        <line x1="690" y1="104" x2="742" y2="274" stroke="#9e7a34" stroke-width="2"/>
+        <path d="M598 274 Q690 308 782 274 Z" fill="#d9aa4e" stroke="#7d5c21" stroke-width="2"/>
+
+        <!-- Dedicated Camera + Lenses on Right Pan -->
+        <g transform="translate(612, 166)">
+          <!-- Camera body -->
+          <rect x="12" y="34" width="96" height="72" rx="9" fill="#2e323a" stroke="#181a1f" stroke-width="2.2"/>
+          <path d="M38 34 L48 18 L74 18 L84 34 Z" fill="#2e323a" stroke="#181a1f" stroke-width="2"/>
+          <circle cx="60" cy="70" r="24" fill="#1b1f26" stroke="#8f98a6" stroke-width="3"/>
+          <circle cx="60" cy="70" r="14" fill="#3a6b7c"/>
+          <!-- Extra Lens 1 -->
+          <rect x="108" y="42" width="44" height="64" rx="6" fill="#3a3f4a" stroke="#181a1f" stroke-width="2"/>
+          <line x1="108" y1="60" x2="152" y2="60" stroke="#c75b28" stroke-width="2.5"/>
+          <!-- Extra Lens 2 tilted -->
+          <g transform="translate(88, -6) rotate(24)">
+            <rect x="0" y="0" width="42" height="54" rx="6" fill="#464d59" stroke="#181a1f" stroke-width="2"/>
+            <line x1="0" y1="14" x2="42" y2="14" stroke="#8f98a6" stroke-width="2"/>
+          </g>
+        </g>
+
+        <!-- Right Label -->
+        <rect x="572" y="318" width="236" height="62" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+        <text x="690" y="344" text-anchor="middle" fill="#2a6f7b" font-size="14" font-weight="800">専用カメラ＋レンズ（約35〜50万円）</text>
+        <text x="690" y="366" text-anchor="middle" fill="#57595e" font-size="12">ボディ単体で20万〜35万円＋レンズ別売</text>
+
+        <text x="460" y="432" text-anchor="middle" fill="#85878d" font-size="12.5">同じ「写真を撮る道具」なのに、なぜここまで値段も大きさも違うのか？</text>
+      </svg>
+      
+    </div>
+    <figcaption>ポケットに入る20万円のスマホと、バッグを重くする35万〜50万円のカメラ一式。日常の写真なら左の板のほうが綺麗に撮れる場面まで増えている。</figcaption>
+  </figure>
+</section>
+
+<main class="article-body">
+
+  <p>家電量販店のカメラ売り場を歩いていると、値札の前で足が止まることがある。中くらいの人気ミラーレスカメラで20万円ほど、少し上位になると35万円ほど。しかも、箱に入っているのは本体だけだ。レンズが付いていないので、買ったその場では1枚も撮れない。レンズを1本か2本足せば、お会計は軽く40万円コースになる。</p>
+
+  <p>その場でポケットからXiaomi 17 Ultraを取り出すと、妙な気持ちになる。お値段はスマホ本体込みで約20万円。電話も地図も決済もできて、ポケットにすっと収まる。それでいて背中には、スマホとしては特大のカメラと、遠くのものを綺麗に引き寄せるズームレンズまで詰まっている。</p>
+
+  <p>同じ20万円を払うなら、ぜんぶ入っているXiaomi 17 Ultraのほうが圧倒的に得ではないか。そもそも、高い専用カメラはなぜ今も売り場に並んでいるのか。この素朴なモヤモヤをたどっていくと、「写真を撮る」という行為そのものが、いま200年ぶりの大転換を迎えていることが見えてくる。</p>
+
+  <nav class="toc-card" aria-label="目次">
+    <div class="toc-heading">この記事でわかること</div>
+    <ol class="toc-list">
+      <li><a href="#ch1">昔のカメラは「部屋」だった。写真200年のざっくり歴史</a></li>
+      <li><a href="#ch2">Xiaomi 17 Ultraは何がすごいのか？薄い板に隠れた3つの工夫</a></li>
+      <li><a href="#ch3">バケツとコップの法則。スマホがまだ越えられないたった一つの壁</a></li>
+      <li><a href="#ch4">売れなくなったのに値段が7倍？カメラが高すぎる本当のワケ</a></li>
+      <li><a href="#ch5">「証拠」から「記憶の再現」へ。写真のルールが変わった</a></li>
+      <li><a href="#ch6">結局、専用カメラは買うべきか？「コスパ」の物差しを見直す</a></li>
+    </ol>
+  </nav>
+
+  <!-- CHAPTER 1 -->
+  <figure class="story-fig"><div class="fig-stage"><img class="user-photo" src="../assets/xiaomi-obscura-sensor.jpg" alt="カメラ・オブスクラからセンサーへ"></div><figcaption>暗い部屋の小さな穴から、フィルム、そして光を感じる板へ。スマホだけが別ルートへ進化した。</figcaption></figure>
+<figure class="story-fig"><div class="fig-stage"><img class="user-photo" src="../assets/xiaomi-lens-section.jpg" alt="レンズ断面と屈曲光学系"></div><figcaption>大きなガラスレンズと、薄い板の中で光を折り曲げる仕組み。</figcaption></figure>
+<h2 id="ch1"><span class="chapter-tag">CHAPTER 01</span>昔のカメラは「部屋」だった。写真200年のざっくり歴史</h2>
+
+  <p>カメラという言葉は、もともとラテン語で「暗い部屋」を意味する。昔の人たちは、晴れた日に雨戸を閉め切った暗い部屋で、壁に小さな穴をひとつだけ開けると、不思議な現象が起きることに気づいた。外の太陽に照らされた木や家の景色が、反対側の壁にそのまま逆さまに映し出されるのだ。</p>
+
+  <!-- FIG 2: CAMERA OBSCURA -->
+  <figure class="story-fig" data-slot="obscura">
+    <div class="fig-stage" title="クリックまたは画像をドロップすると生成イラストに差し替わります">
+      <img class="user-photo" src="../assets/xiaomi-washitsu-obscura.jpg" alt="雨戸の小さな穴から差し込んだ光が暗い部屋の壁に外の町並みを逆さまに映すイラスト" onerror="this.dataset.missing='1'">
+      <svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="カメラ・オブスクラ（暗い部屋）からスマホカメラまでの4ステップ">
+        <rect width="920" height="420" fill="#fbf6ec"/>
+
+        <!-- Left: Cute Dark Room Pinhole Diagram -->
+        <g transform="translate(36, 36)">
+          <!-- Outside sunny sky -->
+          <rect x="0" y="0" width="210" height="270" rx="12" fill="#d9eef5"/>
+          <circle cx="52" cy="52" r="24" fill="#f7c95c"/>
+          <!-- Tree outside -->
+          <rect x="92" y="168" width="18" height="64" fill="#8b5e3c"/>
+          <circle cx="101" cy="146" r="38" fill="#5da66b"/>
+          <!-- House outside -->
+          <rect x="134" y="178" width="54" height="54" fill="#fff5e4" stroke="#8b5e3c" stroke-width="2"/>
+          <polygon points="128,178 161,144 194,178" fill="#d66842"/>
+          <rect x="0" y="232" width="210" height="38" fill="#9bc57d"/>
+
+          <!-- Dark Room Box -->
+          <rect x="210" y="0" width="320" height="270" rx="12" fill="#2c3340"/>
+          <!-- Pinhole in wall -->
+          <circle cx="210" cy="135" r="7" fill="#fff3b0"/>
+          <!-- Crossing light beams -->
+          <polygon points="101,112 210,135 504,196 504,158 210,135" fill="#ffe794" fill-opacity="0.22"/>
+          <polygon points="161,226 210,135 504,76 504,116 210,135" fill="#ffe794" fill-opacity="0.18"/>
+          <!-- Wall screen with upside-down image -->
+          <rect x="498" y="48" width="14" height="174" rx="4" fill="#f4eee1"/>
+          <!-- Upside down tiny tree & house -->
+          <g transform="translate(476, 136) scale(0.45) rotate(180)">
+            <rect x="-10" y="10" width="16" height="44" fill="#a87954"/>
+            <circle cx="-2" cy="-6" r="28" fill="#77bf85"/>
+            <rect x="26" y="14" width="40" height="40" fill="#fff5e4"/>
+            <polygon points="22,14 46,-14 70,14" fill="#e67e57"/>
+          </g>
+          <text x="366" y="246" text-anchor="middle" fill="#e8dfd1" font-size="13" font-weight="700">穴を通った光が壁に逆さまに映る</text>
+        </g>
+
+        <!-- Right: 4 Step Mini Cards -->
+        <g transform="translate(592, 36)">
+          <rect x="0" y="0" width="292" height="58" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+          <circle cx="26" cy="29" r="13" fill="#fdf0e8"/>
+          <text x="26" y="34" text-anchor="middle" fill="#c75b28" font-size="12" font-weight="800">1</text>
+          <text x="50" y="26" fill="#242426" font-size="13" font-weight="700">暗い部屋（紀元前〜）</text>
+          <text x="50" y="45" fill="#57595e" font-size="11.5">壁に映るだけ。保存はまだできない。</text>
+
+          <rect x="0" y="70" width="292" height="58" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+          <circle cx="26" cy="99" r="13" fill="#fdf0e8"/>
+          <text x="26" y="104" text-anchor="middle" fill="#c75b28" font-size="12" font-weight="800">2</text>
+          <text x="50" y="96" fill="#242426" font-size="13" font-weight="700">フィルム（約200年前〜）</text>
+          <text x="50" y="115" fill="#57595e" font-size="11.5">薬の力で、光を紙やフィルムに焼き付けた。</text>
+
+          <rect x="0" y="140" width="292" height="58" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+          <circle cx="26" cy="169" r="13" fill="#ebf5f6"/>
+          <text x="26" y="174" text-anchor="middle" fill="#2a6f7b" font-size="12" font-weight="800">3</text>
+          <text x="50" y="166" fill="#242426" font-size="13" font-weight="700">デジカメ（1980年代〜）</text>
+          <text x="50" y="185" fill="#57595e" font-size="11.5">フィルムを「光を感じる板」に替えた。</text>
+
+          <rect x="0" y="210" width="292" height="60" rx="10" fill="#fdf0e8" stroke="#c75b28" stroke-width="1.5"/>
+          <circle cx="26" cy="240" r="13" fill="#c75b28"/>
+          <text x="26" y="245" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">4</text>
+          <text x="50" y="236" fill="#242426" font-size="13" font-weight="700">スマホの時代（いま）</text>
+          <text x="50" y="255" fill="#57595e" font-size="11.5">何枚も撮って頭脳で仕上げる新ルール。</text>
+        </g>
+
+        <text x="460" y="366" text-anchor="middle" fill="#57595e" font-size="13">フィルムからデジカメまでは「1回パシャッと写す」同じルール。スマホだけが別ルートへ進化した。</text>
+      </svg>
+      
+    </div>
+    <figcaption>カメラの原点は「暗い部屋の小さな穴」。スマホは分厚い箱をポケットに入る薄さまで縮めるため、撮影のやり方そのものを書き換えた。</figcaption>
+  </figure>
+
+  <p>当時の画家たちは、この暗い部屋に入って壁の映像を鉛筆でなぞり、風景画の下書きにしていた。ただ、日が沈むと壁の絵は消えてしまう。そこで約200年前、光が当たると色が変わる薬を塗った板を壁に置いて、景色をそのまま定着させることに成功した。これが写真の誕生である。</p>
+
+  <p>やがてカメラは部屋から箱へ、箱から手のひらサイズへと小さくなっていく。面白いのは、いま高級カメラの定番になっている「フルサイズ」という規格の由来だ。これは映画を撮るためのフィルムを、そのまま写真用に流用したときの1コマの大きさから来ている。100年近く前の映画フィルムの寸法が、いまの30万円カメラのサイズを決めているわけだ。</p>
+
+  <p>その後、フィルムは電気で光を受け止める「センサー」という小さな板に変わり、デジタルカメラの時代がやってきた。ただ、ここまでの仕組みはずっと同じだった。大きなレンズで光を集め、1回シャッターを切って、その瞬間の光を板に記録する。暗い部屋の時代から続く、まっすぐな延長線上にあった。</p>
+
+  <p>ところがスマホの登場で、この前提が壊れる。厚さ1センチにも満たない薄い板には、大きなレンズも大きなセンサーも物理的に入らない。追い詰められたスマホの設計者たちは、発想をひっくり返した。「1回パシャッと写す」のをやめて、シャッターを押した瞬間に裏側で何枚も連続撮影し、内蔵の頭脳でノイズを消し、暗すぎる場所を明るくし、1枚の綺麗な絵に合成するやり方を編み出したのだ。</p>
+
+  <!-- CHAPTER 2 -->
+  <h2 id="ch2"><span class="chapter-tag">CHAPTER 02</span>Xiaomi 17 Ultraは何がすごいのか？薄い板に隠れた3つの工夫</h2>
+
+  <p>ふつうのスマホでも十分きれいに撮れる時代に、なぜXiaomi 17 Ultraは「専用カメラを超えたのでは」と話題になるのか。中身をむずかしいカタカナ抜きで分解すると、やっていることは3つに絞られる。</p>
+
+  <div class="point-strip">
+    <div class="point-card">
+      <div class="point-num">工夫 1</div>
+      <div class="point-title">中でレンズが本当に動く</div>
+      <p class="point-desc">写真を引き伸ばして誤魔化すのではなく、薄い板の中でガラスのレンズ自体が前後にスライドして寄れる。</p>
+    </div>
+    <div class="point-card">
+      <div class="point-num">工夫 2</div>
+      <div class="point-title">光が溢れない予備タンク</div>
+      <p class="point-desc">強い逆光でも空が真っ白にならないよう、溢れた光を隣の小さなタンクに逃がして記録する。</p>
+    </div>
+    <div class="point-card">
+      <div class="point-num">工夫 3</div>
+      <div class="point-title">ライカ仕込みの空気感</div>
+      <p class="point-desc">明るく派手にするだけのスマホ加工から一歩引き、影の深みや立体感を残す画作りを選べる。</p>
+    </div>
+  </div>
+
+  <p>まずわかりやすいのがズームの仕組みだ。これまでのスマホの多くは、ズームの倍率を上げると、撮った写真の一部を拡大して切り抜くことで大きく見せていた。当然、少しぼんやりする。Xiaomi 17 Ultraは、人物や街角のスナップでいちばんよく使う中望遠のあたりで、本体内部のレンズ自体を物理的に動かして拡大する。虫眼鏡を前後に動かしてピントを合わせるのに近い動きを、厚さ1センチ弱の板の中でやってのけている。</p>
+
+  <p>もうひとつ面白いのが、逆光や夜景の強さだ。昼間のカフェで窓際に座る友人を撮ると、背景の空が真っ白に飛んでしまったり、逆に友人の顔が真っ暗になったりしやすい。これまでのスマホは、明るい写真と暗い写真を何枚も撮ってあとから合体させることで乗り切っていたが、相手が動くと輪郭がブレる弱点があった。</p>
+
+  <p>Xiaomi 17 Ultraのメインカメラは、スマホとしては特大クラスのセンサーに「予備タンク」のような仕組み（LOFICと呼ばれる技術）を組み込んでいる。強い光がどっと流れ込んでも、溢れた分を捨てずに隣のタンクへためておけるので、1回のシャッターで明るい空も暗いテーブルもきれいに残る。</p>
+
+  <p>実際、約14万円の入門ミラーレスカメラをオート設定のまま構えて逆光の景色を撮ってみると、Xiaomi 17 Ultraのほうが一発で気持ちよく写る場面は驚くほど多い。広角から望遠までレンズ交換なしで撮れて、撮った3秒後に家族へ送れる。ここまで来ると、「もう専用カメラは要らないのでは」と感じるのも無理はない。</p>
+
+  <!-- CHAPTER 3 -->
+  <h2 id="ch3"><span class="chapter-tag">CHAPTER 03</span>バケツとコップの法則。スマホがまだ越えられないたった一つの壁</h2>
+
+  <p>では、なぜカメラメーカーはいまだに大きくて重くて高い専用カメラを作り続けているのか。答えは拍子抜けするほど単純で、「雨を受け止める器（うつわ）の大きさ」にある。</p>
+
+  <p>光は、目に見えないほど小さな粒が雨のように降ってくるものだと想像してみてほしい。カメラの役割は、その光の雨をセンサーという器で受け止めて、明るさや色を読み取ることだ。フルサイズの専用カメラは、庭に置く大きなバケツ。一方のXiaomi 17 Ultraは、スマホとしては立派なサイズだが、それでもフルサイズと比べれば面積は約7分の1の小さなコップになる。</p>
+
+  <!-- FIG 3: BUCKET VS CUP + PITCHER -->
+  <figure class="story-fig" data-slot="bucket">
+    <div class="fig-stage" title="クリックまたは画像をドロップすると生成イラストに差し替わります">
+      <img class="user-photo" src="../assets/xiaomi-bucket-glass.jpg" alt="光の雨粒を大きなバケツと予備ピッチャー付きの小さなコップで受け止める図解イラスト" onerror="this.dataset.missing='1'">
+      <svg viewBox="0 0 920 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大きなバケツ（フルサイズカメラ）と予備ピッチャー付きの小さなコップ（Xiaomi 17 Ultra）の比較">
+        <defs>
+          <linearGradient id="nightTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#25364a"/>
+            <stop offset="65%" stop-color="#3a526b"/>
+            <stop offset="100%" stop-color="#fbf6ec"/>
+          </linearGradient>
+        </defs>
+        <rect width="920" height="440" fill="url(#nightTop)"/>
+
+        <!-- Golden rain droplets -->
+        <g fill="#ffd46b">
+          <ellipse cx="140" cy="60" rx="5" ry="9"/><ellipse cx="195" cy="95" rx="5" ry="9"/><ellipse cx="245" cy="52" rx="5" ry="9"/>
+          <ellipse cx="290" cy="110" rx="5" ry="9"/><ellipse cx="345" cy="72" rx="5" ry="9"/><ellipse cx="170" cy="140" rx="5" ry="9"/>
+          <ellipse cx="230" cy="152" rx="5" ry="9"/><ellipse cx="315" cy="148" rx="5" ry="9"/><ellipse cx="270" cy="84" rx="4" ry="8"/>
+          <ellipse cx="595" cy="68" rx="5" ry="9"/><ellipse cx="645" cy="114" rx="5" ry="9"/><ellipse cx="620" cy="156" rx="4" ry="8"/>
+          <ellipse cx="695" cy="78" rx="4" ry="8"/>
+        </g>
+
+        <!-- Left: Giant Bucket (Full Frame) -->
+        <g transform="translate(105, 184)">
+          <path d="M16 14 L38 144 Q142 162 246 144 L268 14 Z" fill="#b8c4cf" stroke="#394959" stroke-width="2.5"/>
+          <ellipse cx="142" cy="14" rx="126" ry="22" fill="#e0e7ed" stroke="#394959" stroke-width="2.5"/>
+          <!-- Golden light pool inside -->
+          <ellipse cx="142" cy="22" rx="112" ry="15" fill="#f7c454"/>
+          <text x="142" y="96" text-anchor="middle" fill="#233242" font-size="16" font-weight="800">フルサイズ専用カメラ</text>
+          <text x="142" y="120" text-anchor="middle" fill="#3a4c5e" font-size="13">受け口が約7倍広い「大きなバケツ」</text>
+        </g>
+
+        <!-- Right: Small Cup + Overflow Pitcher (Xiaomi 17 Ultra) -->
+        <g transform="translate(556, 224)">
+          <!-- Small wooden stand -->
+          <rect x="0" y="100" width="120" height="12" rx="3" fill="#b5835a" stroke="#6e4a2e" stroke-width="1.8"/>
+          <rect x="14" y="112" width="12" height="22" fill="#9c6d48"/>
+          <rect x="94" y="112" width="12" height="22" fill="#9c6d48"/>
+
+          <!-- Glass Cup -->
+          <path d="M22 0 L30 98 L90 98 L98 0 Z" fill="#ffffff" fill-opacity="0.72" stroke="#394959" stroke-width="2.2"/>
+          <path d="M26 32 L30 96 L90 96 L94 32 Z" fill="#f7c454" fill-opacity="0.88"/>
+          <ellipse cx="60" cy="0" rx="38" ry="8" fill="#eef4f8" stroke="#394959" stroke-width="2"/>
+
+          <!-- Overflow Pipe (LOFIC) -->
+          <path d="M96 28 L152 28 L152 58" fill="none" stroke="#c75b28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M96 28 L152 28 L152 58" fill="none" stroke="#ffd46b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Spare Pitcher -->
+          <path d="M126 62 L132 130 L174 130 L180 62 Z" fill="#ffffff" fill-opacity="0.78" stroke="#c75b28" stroke-width="2.2"/>
+          <path d="M129 88 L132 128 L174 128 L177 88 Z" fill="#f2994a" fill-opacity="0.82"/>
+          <path d="M178 74 Q198 74 198 94 Q198 112 175 112" fill="none" stroke="#c75b28" stroke-width="3"/>
+        </g>
+
+        <!-- Bottom explanatory badges -->
+        <rect x="64" y="366" width="365" height="54" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+        <text x="246" y="390" text-anchor="middle" fill="#2a6f7b" font-size="13.5" font-weight="800">暗い場所で動く被写体を一瞬で止めるのが得意</text>
+        <text x="246" y="409" text-anchor="middle" fill="#57595e" font-size="11.8">一瞬しか外に出せなくても、広い口でたっぷり光を集められる</text>
+
+        <rect x="492" y="366" width="372" height="54" rx="10" fill="#ffffff" stroke="#e4dac8"/>
+        <text x="678" y="390" text-anchor="middle" fill="#c75b28" font-size="13.5" font-weight="800">Xiaomi 17 Ultraは「予備タンク付きコップ」</text>
+        <text x="678" y="409" text-anchor="middle" fill="#57595e" font-size="11.8">強い光が溢れても隣に逃がせる（LOFIC）ので逆光・夜景に強い</text>
+      </svg>
+      
+    </div>
+    <figcaption>光は「雨粒」と同じ。晴れた昼間は土砂降りなのでコップでも満杯になるが、暗い夜に一瞬だけ外へ出すと、口の広いバケツとの差がそのまま画質に出る。</figcaption>
+  </figure>
+
+  <p>晴れた昼間の公園は、光の粒が土砂降りのように降っている状態だ。土砂降りなら、大きなバケツでも小さなコップでも一瞬でいっぱいになる。だから昼間に撮った写真をスマホ画面で見比べても、専用カメラとの違いはほとんど見分けがつかない。</p>
+
+  <p>勝負が分かれるのは、光の粒がぽつりぽつりとしか降らない暗い場所だ。夜のカフェや夜景でも、被写体がじっと止まっているならスマホは戦える。コップを少し長めに外へ出して雨を集めたり、何杯ぶんもの水を頭脳で合体させたりできるからだ。</p>
+
+  <p>ところが、暗い体育館で走り回る子どもやスポーツ選手、夜の街を歩く人物を一瞬でピタッと止めたいときは事情が変わる。シャッターを一瞬で閉じなければならないので、スマホの得意技である「何枚も合体させる処理」が使えない。こうなると、一瞬でどれだけたくさんの光の粒を受け止められるかという、バケツとコップの単純な広さの勝負になる。</p>
+
+  <p>もうひとつ、背景がふわっととろける「ボケ味」にも違いが出る。スマホのポートレート機能は、AIが人物と背景の境目を探して、後ろ側を塗りつぶすようにぼかしている。ほとんどは上手に隠せるが、風に揺れた細い髪の毛やメガネのフチが、たまに不自然に溶けてしまう。大きなガラスレンズを通した専用カメラのボケは、光の進み方そのものが作り出す現象なので、境界線が崩れることがない。</p>
+
+  <!-- CHAPTER 4 -->
+  <h2 id="ch4"><span class="chapter-tag">CHAPTER 04</span>売れなくなったのに値段が7倍？カメラが高すぎる本当のワケ</h2>
+
+  <p>バケツが大きくて立派なのはわかった。でも、それにしても高すぎないか。10年前、15年前は2万円や3万円で買えるカメラが売り場にずらっと並んでいたはずだ。</p>
+
+  <p>じつは、カメラの値段が跳ね上がったいちばんの理由は「スマホが普及しすぎたこと」にある。カメラ業界の団体（CIPA）が発表している世界出荷データを見ると、驚くような逆転現象が起きている。</p>
+
+  <!-- FIG 4: FACTORY VS ARTISAN & CIPA SIMPLE VISUAL -->
+  <figure class="story-fig" data-slot="market">
+    <div class="fig-stage" title="クリックまたは画像をドロップすると生成イラストに差し替わります">
+      <img class="user-photo" src="../assets/xiaomi-wafer-workshop.jpg" alt="大量生産されるスマホ工場のベルトコンベアと1本のレンズを丁寧に磨く光学工房の対比イラスト" onerror="this.dataset.missing='1'">
+      <svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="カメラ出荷台数が10分の1以下に減り平均価格が約7倍になった市場構造の図解">
+        <rect width="920" height="420" fill="#fbf6ec"/>
+
+        <!-- Left: Simple visual chart -->
+        <g transform="translate(42, 36)">
+          <rect x="0" y="0" width="420" height="346" rx="14" fill="#ffffff" stroke="#e4dac8"/>
+          <text x="24" y="36" fill="#242426" font-size="15" font-weight="800">15年で起きた「台数↓・値段↑」の逆転</text>
+          <text x="24" y="57" fill="#85878d" font-size="12">カメラ業界の統計（2010年と2025年の比較）</text>
+
+          <!-- Shipments comparison -->
+          <text x="24" y="96" fill="#2a6f7b" font-size="13" font-weight="700">世界で売れた台数（10分の1以下に激減）</text>
+          <text x="24" y="120" fill="#57595e" font-size="11.5">15年前</text>
+          <rect x="78" y="106" width="300" height="22" rx="6" fill="#5ba3b0"/>
+          <text x="366" y="122" text-anchor="end" fill="#ffffff" font-size="11.5" font-weight="700">約1億2,000万台</text>
+
+          <text x="24" y="152" fill="#57595e" font-size="11.5">現在</text>
+          <rect x="78" y="138" width="24" height="22" rx="5" fill="#2a6f7b"/>
+          <text x="112" y="154" fill="#2a6f7b" font-size="12" font-weight="800">約940万台</text>
+
+          <line x1="24" y1="184" x2="396" y2="184" stroke="#efe9dc" stroke-width="1.5"/>
+
+          <!-- Average price comparison -->
+          <text x="24" y="216" fill="#c75b28" font-size="13" font-weight="700">1台あたりの平均価格（約7倍にジャンプ）</text>
+          <text x="24" y="242" fill="#57595e" font-size="11.5">15年前</text>
+          <rect x="78" y="228" width="44" height="22" rx="5" fill="#e8a782"/>
+          <text x="132" y="244" fill="#57595e" font-size="12" font-weight="700">約1万3,500円</text>
+
+          <text x="24" y="276" fill="#57595e" font-size="11.5">現在</text>
+          <rect x="78" y="262" width="300" height="22" rx="6" fill="#c75b28"/>
+          <text x="366" y="278" text-anchor="end" fill="#ffffff" font-size="11.5" font-weight="700">約9万3,300円</text>
+
+          <text x="24" y="320" fill="#57595e" font-size="12">安いカメラの役目がスマホに移り、</text>
+          <text x="24" y="336" fill="#57595e" font-size="12">売り場には「本気向け」だけが残った。</text>
+        </g>
+
+        <!-- Right: Scale comparison -->
+        <g transform="translate(486, 36)">
+          <rect x="0" y="0" width="392" height="164" rx="14" fill="#ebf5f6" stroke="#c8e1e5"/>
+          <text x="22" y="34" fill="#2a6f7b" font-size="14.5" font-weight="800">スマホの工場：世界で「億」単位</text>
+          <text x="22" y="62" fill="#3a454a" font-size="13">何億人ものポケットに入る前提で作るから、</text>
+          <text x="22" y="84" fill="#3a454a" font-size="13">とてつもない開発費をかけても、1台あたりの</text>
+          <text x="22" y="106" fill="#3a454a" font-size="13">負担をうすく割り振ることができる。</text>
+          <!-- mini phone row -->
+          <g transform="translate(22, 122)" fill="#2a6f7b" fill-opacity="0.22" stroke="#2a6f7b" stroke-width="1.4">
+            <rect x="0" y="0" width="18" height="28" rx="3"/><rect x="26" y="0" width="18" height="28" rx="3"/>
+            <rect x="52" y="0" width="18" height="28" rx="3"/><rect x="78" y="0" width="18" height="28" rx="3"/>
+            <rect x="104" y="0" width="18" height="28" rx="3"/><rect x="130" y="0" width="18" height="28" rx="3"/>
+            <rect x="156" y="0" width="18" height="28" rx="3"/><rect x="182" y="0" width="18" height="28" rx="3"/>
+            <rect x="208" y="0" width="18" height="28" rx="3"/><rect x="234" y="0" width="18" height="28" rx="3"/>
+            <rect x="260" y="0" width="18" height="28" rx="3"/><rect x="286" y="0" width="18" height="28" rx="3"/>
+          </g>
+
+          <rect x="0" y="182" width="392" height="164" rx="14" fill="#fdf0e8" stroke="#edd2c2"/>
+          <text x="22" y="216" fill="#c75b28" font-size="14.5" font-weight="800">専用カメラの工房：少数精鋭のガラス細工</text>
+          <text x="22" y="244" fill="#4a3c35" font-size="13">大きなガラスの塊を何枚も精密に磨き上げ、</text>
+          <text x="22" y="266" fill="#4a3c35" font-size="13">巨大なセンサーを歩留まりよく仕上げる手間を、</text>
+          <text x="22" y="288" fill="#4a3c35" font-size="13">ずっと少ない販売台数で回収する仕組み。</text>
+          <!-- mini lens icons -->
+          <g transform="translate(26, 304)">
+            <circle cx="14" cy="14" r="13" fill="#c75b28" fill-opacity="0.18" stroke="#c75b28" stroke-width="1.8"/>
+            <circle cx="14" cy="14" r="6" fill="#2a6f7b"/>
+            <circle cx="52" cy="14" r="13" fill="#c75b28" fill-opacity="0.18" stroke="#c75b28" stroke-width="1.8"/>
+            <circle cx="52" cy="14" r="6" fill="#2a6f7b"/>
+          </g>
+        </g>
+      </svg>
+      
+    </div>
+    <figcaption>カメラの出荷台数は15年で10分の1以下になった一方、1台あたりの平均価格は約7倍に上昇。量産規模の違いがそのまま値札に表れている。</figcaption>
+  </figure>
+
+  <p>15年前の2010年、カメラは世界で1億2,000万台以上売れていた。ところが2025年には1,000万台を割り込み、10分の1以下に減った。みんな旅行も日常もスマホで済ませるようになり、安いデジカメが売れなくなったためだ。するとメーカーは「安くたくさん売る商売」から降りて、プロや写真好きに向けた高性能モデルに絞るしかない。結果として、1台あたりの平均価格は15年前の約7倍に跳ね上がった。</p>
+
+  <p>作る数の差も大きい。スマホは世界中で何億台も売れるので、最先端の部品に何百億円もの開発費をかけても、1台あたりの値段を薄められる。対する専用カメラは、大きなガラスレンズを丁寧に削って磨き、大きなセンサーを作る手間がかかるうえに、売れる数もずっと少ない。さらに動画撮影やAIで瞳を追いかける機能まで全部盛り込むのが当たり前になり、値札の桁がひとつ上がった。</p>
+
+  <div class="aha-box">
+    <div class="aha-label">ちょっと待った！じゃあ高いカメラは「高級腕時計みたいなロマン」だけ？</div>
+    <p>「スマホに負けたカメラは、電池式の時計に負けて高級嗜好品になった機械式腕時計と同じだ」という話はよく聞く。半分は当たっているが、決定的な違いがひとつある。機械式腕時計は「時間の正確さ」で電子時計に完全に負けた。一方、専用カメラは、暗い会場でのスポーツ撮影、遠くの野鳥、映画制作や商業広告の現場など、「大きなバケツでなければ物理的に撮れない仕事」をいまも現役で支えている。懐かしさやブランド料だけで高いわけではない。</p>
+  </div>
+
+  <p>もうひとつ、お財布目線で見落としがちな点がある。手放すときの値段だ。スマホは毎日充電して使い倒すので、数年たつと電池が弱り、新モデルも次々出るため中古価格が大きく下がる。一方、人気のカメラレンズは5年使っても高値で買い取られることが珍しくない。買う瞬間の出費は専用カメラのほうが重くても、「買ってから数年後に売るまでの差額」で計算すると、見た目ほどコスパが悪くないケースもある。</p>
+
+  <!-- CHAPTER 5 -->
+  <h2 id="ch5"><span class="chapter-tag">CHAPTER 05</span>「証拠」から「記憶の再現」へ。写真のルールが変わった</h2>
+
+  <p>ここがいちばん面白いところだ。Xiaomi 17 Ultraと専用カメラで同じ夕焼けの路地を撮り比べてみると、単に画質がいい・悪いとは別の「考え方の違い」が見えてくる。</p>
+
+  <p>長いあいだ、写真の一番の価値は「証拠」にあるとされてきた。画家が想像で描いた絵と違い、写真は目の前にあった光がそのままフィルムに焼き付いたものだから、「たしかにそこにあった」という嘘のない記録になる。そんな信頼があった。</p>
+
+  <p>ところがスマホの写真は、少し違うゴールを目指している。小さなコップで集めた不完全な光のデータをもとに、頭脳がザラつきを取り除き、暗くて潰れた看板を読みやすく起こし、白く飛びそうな空に青みを戻す。つまり、「機械がそのまま測った光」よりも、「その場に立っていた人間が目で見て記憶した印象」に近づけているのだ。</p>
+
+  <p>考えてみれば、私たち人間の目もけっこうズルをしている。明るい夕空と暗い路地裏を同時に眺めても、脳が勝手に明るさを調整してくれるから、どちらも綺麗に見えている気がする。だからこそ、スマホが自動で整えてくれた写真のほうが、無加工のカメラ写真より「さっき見た景色そのまま！」と感じやすい。</p>
+
+  <p>もっとも、「専用カメラ＝ありのままの本物、スマホ＝AIが作った偽物」と真っ二つに分けるのも言いすぎになる。いまの専用カメラも、レンズのわずかな歪みを本体の中のプログラムでこっそり直し、メーカーごとの好みの色味に味付けして仕上げている。どちらが本物かではなく、「ガラスの力」と「計算の力」をどの割合で混ぜているかの違いにすぎない。</p>
+
+  <p>Xiaomi 17 Ultraがガジェットとして面白いのは、まさにその混ぜ具合にある。これまでのスマホは「小さなレンズの弱さをAIの化粧で隠す」方向に進みすぎて、輪郭がギラギラした不自然な写真になりやすかった。Xiaomi 17 Ultraは、スマホとしては限界に近い大きさのセンサーと動くズームレンズを積むことで、お化粧に頼り切らなくても自然な立体感が出るバランスへ一歩引き戻している。</p>
+
+  <!-- CHAPTER 6 -->
+  <h2 id="ch6"><span class="chapter-tag">CHAPTER 06</span>結局、専用カメラは買うべきか？「コスパ」の物差しを見直す</h2>
+
+  <p>専門用語をぜんぶ外して、日常の使い勝手で比べると、両者の得意と弱点は驚くほどきれいに分かれる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>比べるポイント</th>
+          <th class="hl-col">Xiaomi 17 Ultra</th>
+          <th>専用ミラーレスカメラ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>だいたいの予算</th>
+          <td class="hl-col">約20万円（スマホ本体込み）</td>
+          <td>入門セット約14万円〜／本格フルサイズは約25万〜45万円以上</td>
+        </tr>
+        <tr>
+          <th>持ち歩きやすさ</th>
+          <td class="hl-col">ポケットに入る。毎日かならず手元にある</td>
+          <td>バッグが重くなる。だんだん家に置きがちになる弱点あり</td>
+        </tr>
+        <tr>
+          <th>一発で綺麗に撮れるか</th>
+          <td class="hl-col">逆光や夜景でも、シャッターを押すだけで整いやすい</td>
+          <td>オート任せだとスマホに負ける場面も。設定や編集で化ける</td>
+        </tr>
+        <tr>
+          <th>いちばん得意なこと</th>
+          <td class="hl-col">旅行、街歩き、ごはん、撮ってすぐSNSや家族に送る</td>
+          <td>暗い場所でのスポーツやペット、自然な背景ボケ、超望遠</td>
+        </tr>
+        <tr>
+          <th>あとで売るときの値持ち</th>
+          <td class="hl-col">電池の劣化と世代交代で数年後は下がりやすい</td>
+          <td>人気レンズや本体は中古でも高値がつきやすい</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="choice-grid">
+    <div class="choice-card">
+      <h4>Xiaomi 17 Ultraだけで大満足な人</h4>
+      <ul>
+        <li>旅行や街歩き、おいしい料理、日常の思い出がメイン</li>
+        <li>荷物を増やさず、撮ったその場で綺麗に仕上がってほしい</li>
+        <li>レンズ交換やパソコンでの色調整に時間をかけたくない</li>
+      </ul>
+    </div>
+    <div class="choice-card">
+      <h4>専用カメラを買うと世界が変わる人</h4>
+      <ul>
+        <li>夜の街や暗い体育館で、動き回る子どもやスポーツを止めたい</li>
+        <li>大きなパソコン画面で見たり、紙に印刷したりして楽しみたい</li>
+        <li>遠くの野鳥やステージ上の人物をくっきり引き寄せたい</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pause-box">
+    <div class="pause-label">最後に、最初の問いをひっくり返してみる</div>
+    <p>「専用カメラはコスパが悪いのか、スマホのほうが上か」という話をしてきたけれど、じつはこの問い方自体が、スマホに有利なルールで採点している。「安いお金と軽い荷物で、綺麗な画像を効率よく手に入れる」という競技なら、Xiaomi 17 Ultraの圧勝だ。ただ、ファインダーを覗いて目の前の世界を切り取り、カチッとダイヤルを回してシャッターを切る「撮る時間そのもの」を楽しむ人もいる。安いボールペンが登場しても万年筆が消えなかったように、結果の1枚ではなく「道具を操る手触り」にお金を払う人にとって、コスパという物差しは最初から別の競技を測っている。</p>
+  </div>
+
+  <p>結局、Xiaomi 17 Ultraが教えてくれるのは「カメラが時代遅れになった」という話ではない。カメラという200年の歴史を持つ道具が、いま2つの別の道具に分かれたということだ。</p>
+
+  <p>ポケットの中の薄い板は、日々の光を逃さずすくい取り、人間の記憶に近い明るさで残してくれる「暮らしの記録係」として完成した。一方で売り場のガラスケースに並ぶ30万円の黒い箱は、暗い夜の動きを一瞬で止め、ファインダーの向こう側とじっくり向き合うための「専門の楽器」のような存在になった。</p>
+
+  <p>カメラを買うべきか迷ったら、まずはポケットの中の1台で、夕暮れの街や逆光の窓辺を思いきり撮ってみればいい。その写真を見て「これで十分すぎる」と笑えたなら、あなたの答えはもう出ている。もし「暗いところで走る瞬間がどうしてもブレる」「もっと自分の手でピントや光を操ってみたい」という小さな不満が芽生えたとき、初めて30万円の値札が、ただの高い買い物ではなく見えてくる。</p>
+
+  <footer class="article-footer">
+    <div class="tag-row">
+      <span class="tag">#Xiaomi17Ultra</span>
+      <span class="tag">#カメラ初心者</span>
+      <span class="tag">#スマホカメラ</span>
+      <span class="tag">#ミラーレス一眼</span>
+      <span class="tag">#ガジェットレビュー</span>
+      <span class="tag">#写真のしくみ</span>
+    </div>
+    <div>※価格・出荷統計はカメラ映像機器工業会（CIPA）の2010年・2025年実績および国内販売価格（2026年12月確認時点）をもとにしています。</div>
+  </footer>
+
+</main>
+
+<input type="file" id="photoPicker" accept="image/*" style="display:none">
+
+<script>
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = Math.min(100, Math.max(0, scrolled * 100)) + '%';
+  }, { passive: true });
+
+  const picker = document.getElementById('photoPicker');
+  let activeStage = null;
+
+  document.querySelectorAll('.fig-stage').forEach(stage => {
+    const img = stage.querySelector('img.user-photo');
+    if (img && img.complete && img.naturalWidth > 0) {
+      stage.classList.add('has-photo');
+    } else if (img) {
+      img.addEventListener('load', () => {
+        if (img.naturalWidth > 0) stage.classList.add('has-photo');
+      });
+    }
+    stage.addEventListener('click', () => {
+      activeStage = stage;
+      picker.value = '';
+      picker.click();
+    });
+    stage.addEventListener('dragover', e => {
+      e.preventDefault();
+      stage.style.outline = '2px solid #c75b28';
+    });
+    stage.addEventListener('dragleave', () => {
+      stage.style.outline = 'none';
+    });
+    stage.addEventListener('drop', e => {
+      e.preventDefault();
+      stage.style.outline = 'none';
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) loadIntoStage(stage, file);
+    });
+  });
+
+  picker.addEventListener('change', () => {
+    if (activeStage && picker.files[0]) loadIntoStage(activeStage, picker.files[0]);
+  });
+
+  function loadIntoStage(stage, file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = stage.querySelector('img.user-photo');
+      img.src = ev.target.result;
+      stage.classList.add('has-photo');
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+<footer style="padding:30px 6vw;border-top:1px solid #ddd"><p><a href="../index.html">← 書庫SHOKOへ戻る</a>　<a href="https://note.com/kensho_log">note「検証ログ」へ</a></p><p>2026年12月26日・読了目安約6分</p></footer></body>
+</html>
