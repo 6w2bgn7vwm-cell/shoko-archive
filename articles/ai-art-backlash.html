@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜ絵師界隈のAI叩きは、あそこまで激しくなるのか</title>
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --ink: #181C20;
+      --ink-sub: #5A626A;
+      --navy: #14222E;
+      --slate: #2B4257;
+      --terracotta: #C25A3E;
+      --gold: #C9A66B;
+      --line: #E5E2D9;
+      --soft: #F2EFE8;
+      --font-size: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: var(--font-size);
+      line-height: 1.95;
+      letter-spacing: 0.025em;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.font-lg { --font-size: 18px; }
+    .page {
+      max-width: 740px;
+      margin: 28px auto 72px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px 44px 56px;
+      box-shadow: 0 12px 36px rgba(20, 34, 46, 0.05);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+    .read-time {
+      margin-right: auto;
+      letter-spacing: 0.04em;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--soft); border-color: #CFCBC0; }
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--slate); border-color: var(--slate); }
+    .copy-msg {
+      width: 100%;
+      font-size: 12px;
+      color: var(--terracotta);
+      min-height: 0;
+      margin: 0;
+    }
+    .copy-msg:not(:empty) { margin-top: 6px; }
+    .visual-card {
+      margin: 0 0 32px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--navy);
+    }
+    .visual-card.light {
+      background: #FAF9F5;
+    }
+    .visual-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .visual-caption {
+      padding: 10px 16px;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .visual-caption strong {
+      color: var(--slate);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--slate);
+      background: var(--soft);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    h1#article-title {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: clamp(23px, 4vw, 30px);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .subtitle {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-sub);
+      margin: 0 0 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    #article-body h2 {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 48px 0 18px;
+      padding-left: 12px;
+      border-left: 3px solid var(--terracotta);
+      color: var(--navy);
+    }
+    #article-body p {
+      margin: 0 0 22px;
+      text-align: justify;
+    }
+    #article-body .visual-card {
+      margin: 24px 0 28px;
+    }
+    #article-body h2.refs-title {
+      font-family: inherit;
+      font-size: 14px;
+      border-left-color: var(--slate);
+      color: var(--ink-sub);
+      margin-top: 52px;
+    }
+    #article-body p.ref-item {
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .tags {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--slate);
+      background: var(--soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    @media (max-width: 640px) {
+      .page {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        padding: 20px 18px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="toolbar">
+      <span class="read-time">読了目安：約6分</span>
+      <button type="button" class="btn" id="toggle-font">文字サイズ切替</button>
+      <button type="button" class="btn" id="copy-title">題名をコピー</button>
+      <button type="button" class="btn btn-primary" id="copy-body">note用に本文をコピー</button>
+      <p class="copy-msg" id="copy-status" aria-live="polite"></p>
+    </div>
+
+    <!-- COVER VISUAL -->
+    <figure class="visual-card" data-copy-ignore="true">
+      <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果てしなく続く額縁の回廊と1人の鑑賞者">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#101B25"/>
+            <stop offset="100%" stop-color="#1C2E3E"/>
+          </linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0E1720"/>
+            <stop offset="100%" stop-color="#223647"/>
+          </linearGradient>
+          <radialGradient id="spot" cx="50%" cy="32%" r="48%">
+            <stop offset="0%" stop-color="#E7D8BE" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#14222E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="360" fill="url(#bgGrad)"/>
+        <!-- Perspective corridor -->
+        <polygon points="0,360 320,225 480,225 800,360" fill="url(#floorGrad)"/>
+        <polygon points="0,0 320,100 320,225 0,360" fill="#172736"/>
+        <polygon points="800,0 480,100 480,225 800,360" fill="#172736"/>
+        <rect x="320" y="100" width="160" height="125" fill="#0E1821"/>
+        <rect width="800" height="360" fill="url(#spot)"/>
+        <!-- Perspective guide lines -->
+        <g stroke="#344D63" stroke-width="1" opacity="0.65">
+          <line x1="0" y1="0" x2="320" y2="100"/>
+          <line x1="800" y1="0" x2="480" y2="100"/>
+          <line x1="0" y1="360" x2="320" y2="225"/>
+          <line x1="800" y1="360" x2="480" y2="225"/>
+        </g>
+        <!-- Endless frames on left wall -->
+        <g fill="#223648" stroke="#C9A66B" stroke-width="1.4">
+          <polygon points="32,76 112,96 112,248 32,276"/>
+          <polygon points="134,102 198,117 198,232 134,250"/>
+          <polygon points="214,121 260,132 260,222 214,234"/>
+          <polygon points="272,135 304,142 304,215 272,223"/>
+        </g>
+        <!-- Inner canvases left -->
+        <g opacity="0.85">
+          <polygon points="44,92 100,106 100,234 44,256" fill="#2E4A62"/>
+          <polygon points="143,113 189,124 189,221 143,235" fill="#C25A3E" opacity="0.78"/>
+          <polygon points="221,129 253,137 253,214 221,224" fill="#3B5972"/>
+          <polygon points="277,141 299,146 299,210 277,216" fill="#2C455B"/>
+        </g>
+        <!-- Endless frames on right wall -->
+        <g fill="#223648" stroke="#C9A66B" stroke-width="1.4">
+          <polygon points="768,76 688,96 688,248 768,276"/>
+          <polygon points="666,102 602,117 602,232 666,250"/>
+          <polygon points="586,121 540,132 540,222 586,234"/>
+          <polygon points="528,135 496,142 496,215 528,223"/>
+        </g>
+        <!-- Inner canvases right -->
+        <g opacity="0.85">
+          <polygon points="756,92 700,106 700,234 756,256" fill="#2E4A62"/>
+          <polygon points="657,113 611,124 611,221 657,235" fill="#3B5972"/>
+          <polygon points="579,129 547,137 547,214 579,224" fill="#C9A66B" opacity="0.55"/>
+          <polygon points="523,141 501,146 501,210 523,216" fill="#2C455B"/>
+        </g>
+        <!-- Lone viewer silhouette -->
+        <g transform="translate(384, 198)">
+          <ellipse cx="16" cy="96" rx="22" ry="5" fill="#091017" opacity="0.65"/>
+          <circle cx="16" cy="14" r="9" fill="#E8DFD1"/>
+          <path d="M5,26 C5,23 27,23 27,26 L30,68 L22,68 L21,94 L11,94 L10,68 L2,68 Z" fill="#0E1720" stroke="#4D667B" stroke-width="1"/>
+          <path d="M7,25 Q16,32 25,25 L26,33 Q16,38 6,33 Z" fill="#C25A3E"/>
+        </g>
+        <!-- Editorial footer strip -->
+        <line x1="28" y1="322" x2="772" y2="322" stroke="#364E63" stroke-width="1"/>
+        <text x="28" y="344" fill="#B6C4D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">INFINITE SUPPLY, FINITE NIGHT</text>
+        <text x="772" y="344" text-anchor="end" fill="#C9A66B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">0.5 sec / scroll</text>
+      </svg>
+    </figure>
+
+    <span class="kicker">ESSAY / 構造分析</span>
+    <h1 id="article-title">なぜ絵師界隈のAI叩きは、あそこまで激しくなるのか</h1>
+    <p class="subtitle">コードや文章とは違うタイムラインの構造、160年前から繰り返される「表彰」と「鑑賞」のすれ違い、権利の怒りと門前払いの混線、そして作り手の増加が観客を削っていく現実。</p>
+
+    <article id="article-body">
+      <p>プログラマーがAIにコードを書かせても、編集者がAIに記事の叩き台を作らせても、SNSで「盗人」「才能のないゴミ」と一斉に吊るし上げられることはほとんどない。ところが、イラストの領域だけは事情が違う。生成AIの出力を投稿しただけで人格攻撃や通報の呼びかけが飛び交い、手描きの作家まで「AIを使っているのではないか」と指の本数や線の揺らぎを検証される事態まで起きている。</p>
+      <p>もっとも、すべての描き手が過激なわけではない。静かに距離を置く人もいれば、背景や構図の補助として使いこなす人もいる。アーティストを対象にした調査でも、回答者の約22％が生成AIを「芸術分野にとって好ましい進展であり、同時に脅威でもある」と両義的に捉えていた［4］。SNSのタイムラインは穏健な層を映さず、怒りの強い声ほど拡散されやすい。</p>
+      <p>それでも、他の創作ジャンルと比べて「絵」の周辺だけが突出して道徳的な糾弾を帯びやすいのには理由がある。SNSでよく見かける「承認欲求」や「既得権益」の一言では、この温度差の正体は見えてこない。</p>
+
+      <h2>絵の出来ではなく、「誰を表彰するか」で殴り合っている</h2>
+
+      <figure class="visual-card light" data-copy-ignore="true">
+        <svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="壁に飾る絵と表彰台のすれ違い">
+          <rect width="800" height="310" fill="#FAF8F3"/>
+          <!-- Left panel: Wall frame (Appreciation) -->
+          <rect x="28" y="28" width="352" height="214" rx="8" fill="#F2EFE7" stroke="#DFD9CB"/>
+          <text x="48" y="56" fill="#2B4257" font-size="12" font-weight="700" letter-spacing="1.5">VIEWER / 鑑賞の物差し</text>
+          <text x="48" y="75" fill="#68727B" font-size="11">「壁に飾る絵」を選んでいる</text>
+          <!-- Frame graphic -->
+          <rect x="134" y="96" width="140" height="106" fill="#FFFFFF" stroke="#C9A66B" stroke-width="5"/>
+          <rect x="148" y="110" width="112" height="78" fill="#1E3345"/>
+          <circle cx="222" cy="136" r="14" fill="#C25A3E"/>
+          <path d="M148,188 L184,148 L216,174 L236,158 L260,188 Z" fill="#3C5E78"/>
+          <text x="204" y="224" text-anchor="middle" fill="#181C20" font-size="12" font-weight="600">「この絵、好きです」</text>
+
+          <!-- Right panel: Podium (Recognition of Skill) -->
+          <rect x="420" y="28" width="352" height="214" rx="8" fill="#F2EFE7" stroke="#DFD9CB"/>
+          <text x="440" y="56" fill="#C25A3E" font-size="12" font-weight="700" letter-spacing="1.5">CREATOR / 表彰の物差し</text>
+          <text x="440" y="75" fill="#68727B" font-size="11">「表彰台に上げる人」を選んでいる</text>
+          <!-- Podium graphic -->
+          <rect x="556" y="128" width="80" height="74" fill="#14222E"/>
+          <rect x="492" y="152" width="64" height="50" fill="#2B4257"/>
+          <rect x="636" y="164" width="64" height="38" fill="#466076"/>
+          <text x="596" y="172" text-anchor="middle" fill="#C9A66B" font-size="22" font-weight="700">1</text>
+          <circle cx="596" cy="108" r="11" fill="#C25A3E"/>
+          <text x="596" y="224" text-anchor="middle" fill="#181C20" font-size="12" font-weight="600">「描けるなんてすごい」</text>
+
+          <!-- Center mismatch mark -->
+          <circle cx="400" cy="135" r="20" fill="#14222E"/>
+          <path d="M391,129 L409,129 M405,125 L409,129 L405,133" stroke="#C9A66B" stroke-width="1.8" fill="none"/>
+          <path d="M409,141 L391,141 M395,137 L391,141 L395,145" stroke="#C25A3E" stroke-width="1.8" fill="none"/>
+
+          <!-- Bottom historical bar -->
+          <rect x="28" y="256" width="744" height="32" rx="6" fill="#14222E"/>
+          <text x="400" y="276" text-anchor="middle" fill="#E6DFD3" font-size="11.5" letter-spacing="0.8">1859 PARIS：ボードレールが写真を見下し、マネがナダールの写真から版画を彫った時代から続く構図</text>
+        </svg>
+        <figcaption class="visual-caption">
+          <span><strong>FIG. 01</strong> 同じ1枚の絵を前にして、すれ違う2つの評価軸</span>
+          <span>1859 — 2026</span>
+        </figcaption>
+      </figure>
+
+      <p>生成AIで絵を作る人に向けられる「才能がない」「努力が足りない」という悪口自体は、160年以上前にすでに一通りの水準に達している。1859年、フランスの詩人ボードレールは、写真産業を「才能に恵まれなかったり、怠けて修業を終えられなかったりした画家のなりそこないの避難所」とこき下ろした。写真には科学や芸術に仕える役目があるとも書き、身分をわきまえるようにと「ごく謙虚な」という注文までつけている［1］。</p>
+      <p>ニューヨークのメトロポリタン美術館に、画家マネがボードレールの顔を正面から彫った銅版画がある。作品名の末尾には「ナダールの写真に基づく」とある［2］。これだけで詩人の矛盾を突いた気になるのは早い。写真が画家の下絵として仕えるのは、ボードレールの注文どおりだからだ。事件はその先にある。マネの版画を見終えた客が、元になったナダールの写真のほうを指差し、「こっちを部屋に飾りたい」と言い出したらどうなるか。写真のほうは言いつけを守っていたのに、客が勝手に主人を選び直してしまう。</p>
+      <p>同じねじれが、デジタル作画の「やり直し」や生成AIをめぐる口論でも起きている。自分が何年も苦労して身につけた技術のおかげで人から一目置かれていた場合、後から来た人がボタンひとつでそこを素通りする姿を見た途端、苦労そのものの道徳的価値に目覚めやすい。</p>
+      <p>ただ、線を1本取り消すことと、どこに線を引くかまで機械に渡すことでは、出来上がった絵から作者の腕前を測れる度合いが違う。「この絵、好きです」と「こんな絵が描けるなんてすごい」を続けて口にしたあとで、「生成ボタンを1回押しただけです」と聞かされたら、後ろの言葉だけは返してほしくなる。</p>
+      <p>絵をめぐる議論がいつまでもかみ合わないのは、一方が壁に飾る絵を選んでいる最中に、もう一方が表彰台に上げる人を選んでいるからだ。しかもAIの絵が上達して「指がおかしい」「背景が破綻している」と技術の粗を突けなくなるほど、批判の矛先は品質から外れ、使った側の道徳や人格へと向かいやすくなる。</p>
+
+      <h2>文章やコードとは違う、SNSのタイムラインという戦場</h2>
+
+      <figure class="visual-card light" data-copy-ignore="true">
+        <svg viewBox="0 0 800 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コード・文章・イラストの3領域の構造比較">
+          <rect width="800" height="286" fill="#FAF8F3"/>
+          <!-- Column 1: Code -->
+          <rect x="24" y="24" width="236" height="238" rx="8" fill="#FFFFFF" stroke="#E2DDD1"/>
+          <rect x="24" y="24" width="236" height="44" rx="8" fill="#2B4257"/>
+          <text x="142" y="51" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">コード / 開発</text>
+          <text x="42" y="96" fill="#5A626A" font-size="11" font-weight="700">価値の核</text>
+          <text x="42" y="116" fill="#181C20" font-size="12.5">正しく動くか（機能）</text>
+          <line x1="42" y1="132" x2="242" y2="132" stroke="#ECE9E0"/>
+          <text x="42" y="154" fill="#5A626A" font-size="11" font-weight="700">再利用の文化</text>
+          <text x="42" y="174" fill="#181C20" font-size="12.5">OSS・部品の共有が前提</text>
+          <line x1="42" y1="190" x2="242" y2="190" stroke="#ECE9E0"/>
+          <text x="42" y="212" fill="#5A626A" font-size="11" font-weight="700">発表の場</text>
+          <text x="42" y="232" fill="#181C20" font-size="12.5">リポジトリ・業務の現場</text>
+
+          <!-- Column 2: Writing -->
+          <rect x="282" y="24" width="236" height="238" rx="8" fill="#FFFFFF" stroke="#E2DDD1"/>
+          <rect x="282" y="24" width="236" height="44" rx="8" fill="#466076"/>
+          <text x="400" y="51" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">文章 / 記事</text>
+          <text x="300" y="96" fill="#5A626A" font-size="11" font-weight="700">価値の核</text>
+          <text x="300" y="116" fill="#181C20" font-size="12.5">情報や論理の中身</text>
+          <line x1="300" y1="132" x2="500" y2="132" stroke="#ECE9E0"/>
+          <text x="300" y="154" fill="#5A626A" font-size="11" font-weight="700">再利用の文化</text>
+          <text x="300" y="174" fill="#181C20" font-size="12.5">文体より事実・構成が優先</text>
+          <line x1="300" y1="190" x2="500" y2="190" stroke="#ECE9E0"/>
+          <text x="300" y="212" fill="#5A626A" font-size="11" font-weight="700">発表の場</text>
+          <text x="300" y="232" fill="#181C20" font-size="12.5">媒体・検索・読了ベース</text>
+
+          <!-- Column 3: Illustration (Highlighted) -->
+          <rect x="540" y="24" width="236" height="238" rx="8" fill="#FFF9F6" stroke="#C25A3E" stroke-width="1.8"/>
+          <rect x="540" y="24" width="236" height="44" rx="8" fill="#C25A3E"/>
+          <text x="658" y="51" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">イラスト / 絵師界隈</text>
+          <text x="558" y="96" fill="#C25A3E" font-size="11" font-weight="700">価値の核</text>
+          <text x="558" y="116" fill="#181C20" font-size="12.5" font-weight="600">「絵柄」そのものが名刺</text>
+          <line x1="558" y1="132" x2="758" y2="132" stroke="#F0D8D0"/>
+          <text x="558" y="154" fill="#C25A3E" font-size="11" font-weight="700">再利用の文化</text>
+          <text x="558" y="174" fill="#181C20" font-size="12.5" font-weight="600">無断転載・トレース厳禁</text>
+          <line x1="558" y1="190" x2="758" y2="190" stroke="#F0D8D0"/>
+          <text x="558" y="212" fill="#C25A3E" font-size="11" font-weight="700">発表の場</text>
+          <text x="558" y="232" fill="#181C20" font-size="12.5" font-weight="600">SNS単一TLで0.5秒勝負</text>
+        </svg>
+        <figcaption class="visual-caption">
+          <span><strong>FIG. 02</strong> なぜイラスト領域だけ反発が先鋭化しやすいのか</span>
+          <span>STRUCTURE</span>
+        </figcaption>
+      </figure>
+
+      <p>同じ生成AIを使いながら、なぜプログラマーやライターよりイラストレーターのほうが強く反応するのか。成果物と発表の場の構造がまるで違うからである。</p>
+      <p>コードは動けば価値があり、部品の再利用やオープンソースの文化がもともと前提になっている。文章も、内容や論理が読めれば誰の文体かは二の次になる場面が多い。これに対してイラストは、線の癖、色の選び方、光の当て方といった「絵柄」そのものが個人の名刺であり、商品価値の中核になっている。自分の絵柄をそのまま再現されることは、プログラマーが便利な関数を共有されるのとは意味が違う。さらに日本の同人・イラスト文化には、生成AI以前から「無断転載・トレース厳禁」という強い規範が根づいており、無断学習への反発がこの既存のタブーと正面から結びついた。</p>
+      <p>発表の場も火種を大きくしている。プログラムや業務文書は社内のリポジトリや限定された窓口でやり取りされるが、イラストはSNSのタイムラインという単一の流し台に並ぶ。スクロールする指を0.5秒で止められるかどうかが勝負の場では、10時間かけて描いた1枚と、数秒で生成された10枚が同じ枠、同じ解像度で隣り合う。</p>
+      <p>ここで、描き手の反発を「絵が好きなら誰にも見せずに描けばいい」「結局は承認欲求だろう」と嘲笑う声が出てくる。参加者に25分間ネットのネタ画像を投稿させ、他の人から来たように見える「いいね」の数だけを研究者が裏で操作した実験では、いいねが少ない時間帯は多い時間帯より次の投稿までの間隔が約1割延びた。ただし、インスタグラムのフォロワーが多いと自己申告した人ほど、その影響は小さかった［3］。</p>
+      <p>この実験が測ったのは、短い時間にネタ画像を連投するペースの変化であって、何年も絵を描き続ける動機の物差しにはならない。3年かけて連載した漫画の最終話に、第1話から読み続けてくれた読者の名前を見つけて喜ぶ感覚を「承認欲求」で片づけるのは雑すぎる。現実のSNSでは、その反応が次の同人誌の購入や編集者からの仕事の依頼にも直結する。絵で食べている人を「人の反応に依存している」と責めるのは、会社員を「給料に依存している」と責めるのと変わらない。</p>
+
+      <h2>権利の怒りと、後から来た人への門前払い</h2>
+
+      <figure class="visual-card light" data-copy-ignore="true">
+        <svg viewBox="0 0 800 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="権利の問いと新参者への門前払いがSNS上で混線する図">
+          <rect width="800" height="264" fill="#FAF8F3"/>
+          <!-- Left two inputs -->
+          <rect x="28" y="34" width="286" height="82" rx="8" fill="#FFFFFF" stroke="#2B4257" stroke-width="1.5"/>
+          <text x="46" y="60" fill="#2B4257" font-size="12" font-weight="700">LAYER A｜権利と配分の問い</text>
+          <text x="46" y="82" fill="#4A545E" font-size="12">・無断学習への同意と権利処理</text>
+          <text x="46" y="101" fill="#4A545E" font-size="12">・効率化で浮いた2日は誰のものか</text>
+
+          <rect x="28" y="148" width="286" height="82" rx="8" fill="#FFFFFF" stroke="#C9A66B" stroke-width="1.5"/>
+          <text x="46" y="174" fill="#9A7638" font-size="12" font-weight="700">LAYER B｜新参者への門前払い</text>
+          <text x="46" y="196" fill="#4A545E" font-size="12">・「お前まで絵師を名乗るのか」</text>
+          <text x="46" y="215" fill="#4A545E" font-size="12">・自分が参加できた所で門を閉じる</text>
+
+          <!-- Converging arrows -->
+          <path d="M314,75 C365,75 365,132 414,132" stroke="#2B4257" stroke-width="2" fill="none"/>
+          <path d="M314,189 C365,189 365,132 414,132" stroke="#C9A66B" stroke-width="2" fill="none"/>
+          <polygon points="414,126 426,132 414,138" fill="#14222E"/>
+
+          <!-- Filter box -->
+          <rect x="428" y="82" width="110" height="100" rx="8" fill="#14222E"/>
+          <text x="483" y="122" text-anchor="middle" fill="#C9A66B" font-size="11" font-weight="700" letter-spacing="1">SNS TL</text>
+          <text x="483" y="144" text-anchor="middle" fill="#FFFFFF" font-size="12">同調圧力と</text>
+          <text x="483" y="162" text-anchor="middle" fill="#FFFFFF" font-size="12">拡散の増幅</text>
+
+          <!-- Output arrow -->
+          <line x1="538" y1="132" x2="574" y2="132" stroke="#C25A3E" stroke-width="2.5"/>
+          <polygon points="574,126 586,132 574,138" fill="#C25A3E"/>
+
+          <!-- Right output -->
+          <rect x="588" y="54" width="184" height="156" rx="8" fill="#FFF4F0" stroke="#C25A3E" stroke-width="1.8"/>
+          <text x="680" y="90" text-anchor="middle" fill="#C25A3E" font-size="12.5" font-weight="700">単純な道徳的断罪</text>
+          <line x1="608" y1="104" x2="752" y2="104" stroke="#EBCBC2"/>
+          <text x="680" y="130" text-anchor="middle" fill="#181C20" font-size="12">「AIを使う人間は悪」</text>
+          <text x="680" y="156" text-anchor="middle" fill="#5A626A" font-size="11.5">手描き作家同士の</text>
+          <text x="680" y="176" text-anchor="middle" fill="#5A626A" font-size="11.5">魔女狩り・私刑へ変質</text>
+        </svg>
+        <figcaption class="visual-caption">
+          <span><strong>FIG. 03</strong> 別々の2つの論点が混線して過熱するメカニズム</span>
+          <span>CONFLATION</span>
+        </figcaption>
+      </figure>
+
+      <p>過激なAI叩きの背景に、正当な危機感と別の感情が混ざり合っていることも、話をこじらせる原因になっている。</p>
+      <p>背景を描くのに3日かかっていた漫画家が、生成AIで1日に縮められたとする。浮いた2日で休めると思っていたところ、事情を知った出版社が次号から締め切りを2日早めた。浮いた2日は誰のものか。道具の効率化が作り手の余暇ではなく、単価の引き下げや納期の短縮として回収される構造では、技術を素直に歓迎しろと言うほうに無理がある。自分の作品を同意なく学習に使われた側の怒りも、「褒められたいから叩いている」では返事にすらならない。</p>
+      <p>ただ、権利や配分の正当な議論とは別に、SNSのAI叩きにはもう一つの軋みが紛れ込んでいる。紙も絵の具も画廊のつてもいらない時代に、インターネットのおかげで絵を発表できるようになった世代が、さらに敷居が下がった途端、後から来た人に向かって「お前まで絵師を名乗るのか」と門を閉ざす光景である。</p>
+      <p>創作の民主化も、自分が参加できたところで選挙権の拡大を打ち切ればちょうどよかった、という本音が透ける瞬間がある。そしてSNS上では、著作権や生活への懸念という重たい論点と、この新参者への嫌悪や同調圧力がひとまとめになり、「AIを使う人間は悪」という単純な正義へと結晶化していく。その結果、本来なら法制度や契約条件として冷静に争うべき問題まで、手描き作家同士の魔女狩りや私刑のような振る舞いにすり替わってしまう。</p>
+
+      <h2>作り手が無限に増えた夜、客席から消えていく1人</h2>
+
+      <figure class="visual-card" data-copy-ignore="true">
+        <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="舞台にひしめく作り手と空席の目立つ客席">
+          <rect width="800" height="320" fill="#14222E"/>
+          <!-- Bright Stage -->
+          <path d="M120,26 L680,26 L736,126 L64,126 Z" fill="#F2E8D5"/>
+          <path d="M120,26 L64,126 L64,26 Z" fill="#1E3345"/>
+          <path d="M680,26 L736,126 L736,26 Z" fill="#1E3345"/>
+          <text x="400" y="48" text-anchor="middle" fill="#6E5A3A" font-size="11" font-weight="700" letter-spacing="2">STAGE / CREATORS (EXPANDING)</text>
+          <!-- Crowded creators / easels on stage -->
+          <g fill="#2B4257">
+            <rect x="135" y="70" width="22" height="34" rx="2"/><circle cx="146" cy="63" r="5"/>
+            <rect x="172" y="66" width="22" height="38" rx="2"/><circle cx="183" cy="59" r="5"/>
+            <rect x="209" y="72" width="22" height="32" rx="2"/><circle cx="220" cy="65" r="5"/>
+            <rect x="246" y="65" width="22" height="39" rx="2"/><circle cx="257" cy="58" r="5"/>
+            <rect x="283" y="70" width="22" height="34" rx="2"/><circle cx="294" cy="63" r="5"/>
+            <rect x="320" y="64" width="22" height="40" rx="2"/><circle cx="331" cy="57" r="5"/>
+            <rect x="357" y="71" width="22" height="33" rx="2"/><circle cx="368" cy="64" r="5"/>
+            <rect x="394" y="66" width="22" height="38" rx="2"/><circle cx="405" cy="59" r="5"/>
+            <rect x="431" y="72" width="22" height="32" rx="2"/><circle cx="442" cy="65" r="5"/>
+            <rect x="468" y="65" width="22" height="39" rx="2"/><circle cx="479" cy="58" r="5"/>
+            <rect x="505" y="70" width="22" height="34" rx="2"/><circle cx="516" cy="63" r="5"/>
+            <rect x="542" y="66" width="22" height="38" rx="2"/><circle cx="553" cy="59" r="5"/>
+            <rect x="579" y="72" width="22" height="32" rx="2"/><circle cx="590" cy="65" r="5"/>
+            <rect x="616" y="68" width="22" height="36" rx="2"/><circle cx="627" cy="61" r="5"/>
+            <rect x="653" y="73" width="22" height="31" rx="2"/><circle cx="664" cy="66" r="5"/>
+          </g>
+          <!-- Stage edge -->
+          <rect x="64" y="126" width="672" height="8" fill="#C9A66B"/>
+
+          <!-- Auditorium seats (almost empty) -->
+          <text x="400" y="158" text-anchor="middle" fill="#899BAA" font-size="11" letter-spacing="2">AUDIENCE / FINITE ATTENTION</text>
+          <!-- Row 1 -->
+          <g fill="#223546" stroke="#364F65" stroke-width="1">
+            <rect x="130" y="176" width="32" height="22" rx="4"/>
+            <rect x="174" y="176" width="32" height="22" rx="4"/>
+            <rect x="218" y="176" width="32" height="22" rx="4"/>
+            <rect x="262" y="176" width="32" height="22" rx="4"/>
+            <rect x="306" y="176" width="32" height="22" rx="4"/>
+            <rect x="350" y="176" width="32" height="22" rx="4"/>
+            <rect x="418" y="176" width="32" height="22" rx="4"/>
+            <rect x="462" y="176" width="32" height="22" rx="4"/>
+            <rect x="506" y="176" width="32" height="22" rx="4"/>
+            <rect x="550" y="176" width="32" height="22" rx="4"/>
+            <rect x="594" y="176" width="32" height="22" rx="4"/>
+            <rect x="638" y="176" width="32" height="22" rx="4"/>
+          </g>
+          <!-- Row 2 (one occupied terracotta seat) -->
+          <g fill="#223546" stroke="#364F65" stroke-width="1">
+            <rect x="108" y="212" width="32" height="22" rx="4"/>
+            <rect x="152" y="212" width="32" height="22" rx="4"/>
+            <rect x="196" y="212" width="32" height="22" rx="4"/>
+            <rect x="240" y="212" width="32" height="22" rx="4"/>
+            <rect x="284" y="212" width="32" height="22" rx="4"/>
+            <rect x="328" y="212" width="32" height="22" rx="4"/>
+            <rect x="440" y="212" width="32" height="22" rx="4"/>
+            <rect x="484" y="212" width="32" height="22" rx="4"/>
+            <rect x="528" y="212" width="32" height="22" rx="4"/>
+            <rect x="572" y="212" width="32" height="22" rx="4"/>
+            <rect x="616" y="212" width="32" height="22" rx="4"/>
+            <rect x="660" y="212" width="32" height="22" rx="4"/>
+          </g>
+          <!-- Single lone spectator -->
+          <rect x="384" y="212" width="32" height="22" rx="4" fill="#C25A3E" stroke="#F2E8D5" stroke-width="1.4"/>
+          <circle cx="400" cy="204" r="7" fill="#F2E8D5"/>
+
+          <!-- Footer bar -->
+          <line x1="28" y1="276" x2="772" y2="276" stroke="#334B60" stroke-width="1"/>
+          <text x="28" y="299" fill="#B6C4D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.8">+1 CREATOR  =  -1 AUDIENCE</text>
+          <text x="772" y="299" text-anchor="end" fill="#C9A66B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">24 HOURS / NIGHT (FIXED)</text>
+        </svg>
+        <figcaption class="visual-caption">
+          <span><strong>FIG. 04</strong> 作り手が増えるほど、見る側の席は静かに減っていく</span>
+          <span>ZERO-SUM TIME</span>
+        </figcaption>
+      </figure>
+
+      <p>一方で、反発を冷笑し「これで誰もが作り手になれる」と喜ぶ側の計算にも、決定的な引き算が抜けている。</p>
+      <p>昨日まで誰かの絵を眺めていた人が、今夜は自分の1枚を生成するのに夢中になっている。作り手が1人増えたと数えるとき、たいてい観客のほうから1人引くのを忘れている。</p>
+      <p>生成AIは、1枚の絵を作る時間を数日から数秒へ縮めた。一晩に100枚の絵を生み出すこともできる。だが、人間がタイムラインで指を止め、絵を眺め、誰かの仕事に時間を差し出せる夜は、どれだけ技術が進んでも一晩のまま増えない。舞台の上に立つ人間だけが際限なく増え、客席は静かに空いていく。</p>
+      <p>絵柄という資産を再現される恐怖、効率化の果実を奪われる不安、苦労の価値が崩れる喪失感、そして限りある観客の奪い合い。絵師界隈の激しいAI叩きは、これらがタイムラインという最も狭い場所で同時に爆発した結果である。</p>
+      <p>1859年のパリで、客は版画の横にあった写真を選んだ。今、果てしなく並ぶ額縁の前を通り過ぎる客の足を止められるのは、手描きか機械か。その答えが出る前に、客席のほうが先に空になりつつある。</p>
+
+      <h2 class="refs-title">参考資料</h2>
+      <p class="ref-item">［1］シャルル・ボードレール『一八五九年のサロン』第2節「現代の公衆と写真」。フランス語原文</p>
+      <p class="ref-item">［2］メトロポリタン美術館、エドゥアール・マネ《シャルル・ボードレールの正面像、ナダールの写真に基づく》（題名は拙訳）。作品画像と所蔵記録</p>
+      <p class="ref-item">［3］Björn Lindström ほか（2021）“A computational reward learning account of social media engagement”, Nature Communications. 研究3・図5</p>
+      <p class="ref-item">［4］Juniper Lovato ほか（2024）“Foregrounding Artist Opinions: A Survey Study on Transparency, Ownership, and Fairness in AI Generative Art”. 著者公開版・第1頁</p>
+    </article>
+
+    <div class="tags" data-copy-ignore="true">
+      <span class="tag">#生成AI</span>
+      <span class="tag">#イラスト</span>
+      <span class="tag">#SNS</span>
+      <span class="tag">#美術史</span>
+      <span class="tag">#創作</span>
+      <span class="tag">#エッセイ</span>
+    </div>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById('copy-status');
+    function showStatus(msg) {
+      statusEl.textContent = msg;
+      setTimeout(() => { if (statusEl.textContent === msg) statusEl.textContent = ''; }, 3000);
+    }
+
+    document.getElementById('toggle-font').addEventListener('click', () => {
+      document.body.classList.toggle('font-lg');
+    });
+
+    document.getElementById('copy-title').addEventListener('click', async () => {
+      const title = document.getElementById('article-title').innerText.trim();
+      try {
+        await navigator.clipboard.writeText(title);
+        showStatus('題名をコピーしました');
+      } catch (e) {
+        showStatus('コピーに失敗しました');
+      }
+    });
+
+    document.getElementById('copy-body').addEventListener('click', async () => {
+      const bodyEl = document.getElementById('article-body');
+      const nodes = Array.from(bodyEl.querySelectorAll('h2, p'));
+      const cleanHtml = nodes.map(el => `<${el.tagName.toLowerCase()}>${el.innerText.trim()}</${el.tagName.toLowerCase()}>`).join('\n');
+      const plain = nodes.map(el => el.innerText.trim()).join('\n\n');
+
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          const item = new ClipboardItem({
+            'text/html': new Blob([cleanHtml], { type: 'text/html' }),
+            'text/plain': new Blob([plain], { type: 'text/plain' })
+          });
+          await navigator.clipboard.write([item]);
+          showStatus('note用に本文をコピーしました');
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        await navigator.clipboard.writeText(plain);
+        showStatus('本文をテキスト形式でコピーしました');
+      } catch (e) {
+        showStatus('コピーに失敗しました');
+      }
+    });
+  </script>
+</body>
+</html>
