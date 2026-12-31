@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宿敵にGPUを貸し、その知能を裏口から抜く──SpaceX「Claude蒸留」騒動が暴いたAI帝国の正体</title>
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --paper: #FFFFFF;
+      --ink: #14222E;
+      --slate: #2B4257;
+      --muted: #5C6773;
+      --accent: #C25A3E;
+      --gold: #C9A66B;
+      --border: #E5E0D5;
+      --body-size: 17px;
+      --body-leading: 1.92;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .toolbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meta-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      letter-spacing: 0.04em;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--slate);
+      background: #FAF9F6;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover {
+      background: var(--slate);
+      border-color: var(--slate);
+    }
+    .page {
+      max-width: 780px;
+      margin: 24px auto 56px;
+      padding: 0 16px;
+    }
+    .sheet {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(20, 34, 46, 0.04);
+    }
+    .cover-wrap {
+      background: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+    .cover-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .article-header {
+      padding: 36px 40px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: clamp(23px, 3.6vw, 31px);
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .lead {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    #article-body {
+      padding: 32px 40px 28px;
+      font-size: var(--body-size);
+      line-height: var(--body-leading);
+    }
+    #article-body h2 {
+      margin: 44px 0 18px;
+      padding: 0 0 10px;
+      border-bottom: 2px solid var(--ink);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-size: 1.28em;
+      line-height: 1.45;
+      color: var(--ink);
+      position: relative;
+    }
+    #article-body h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 64px;
+      height: 2px;
+      background: var(--accent);
+    }
+    #article-body p {
+      margin: 0 0 1.45em;
+      color: #1F2A35;
+      text-align: justify;
+      word-break: break-word;
+    }
+    .diagram-card {
+      margin: 28px 0 32px;
+      padding: 0;
+    }
+    .diagram-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .diagram-card figcaption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .article-footer {
+      padding: 20px 40px 32px;
+      border-top: 1px solid var(--border);
+      background: #FCFBF8;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--slate);
+      background: #EFECE3;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .note-foot {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 24px rgba(20, 34, 46, 0.22);
+      z-index: 40;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (max-width: 640px) {
+      .article-header { padding: 24px 20px 18px; }
+      #article-body { padding: 24px 20px 20px; }
+      .article-footer { padding: 18px 20px 26px; }
+      .page { margin: 12px auto 40px; padding: 0 10px; }
+    }
+    .cover-figure{margin:0}.cover-figure img{display:block;width:100%;height:auto;border-radius:8px}
+  .body-photo{margin:28px 0}.body-photo img{display:block;width:100%;height:auto;border-radius:8px}
+  </style>
+</head>
+<body>
+  <header class="toolbar" data-copy-ignore="true">
+    <div class="toolbar-inner">
+      <div class="meta-pill">読了目安：約9分（4,291字）</div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btn-font">文字サイズ切替</button>
+        <button type="button" class="btn" id="btn-copy-title">題名をコピー</button>
+        <button type="button" class="btn btn-primary" id="btn-copy-body">note用に本文をコピー</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="sheet">
+      <figure class="cover-figure" data-copy-ignore="true"><img src="../assets/spacex-distill-cover.jpg" alt="地下ケーブルで結ばれた二つの塔"></figure>
+
+      <div class="article-header">
+        <span class="kicker">AI INDUSTRY / ESSAY</span>
+        <h1 id="article-title">宿敵にGPUを貸し、その知能を裏口から抜く──SpaceX「Claude蒸留」騒動が暴いたAI帝国の正体</h1>
+        <p class="lead">130兆トークンの煙幕、売上の3分の1を握る顧客、そして相手によって使い分けられる「国家安全保障」。2026年末のスクープと反論から、AI覇権の剥き出しの力学を読む。</p>
+      </div>
+
+      <article id="article-body">
+      <p>2026年12月30日、ニューヨーク・タイムズ（NYT）が報じたスクープは、AI業界の体裁を一枚めくってみせた。イーロン・マスク率いるSpaceXが、1年以上にわたって競合Anthropicの「Claude」の出力を自社AI「Grok」の学習に転用していたというのである。規約のブロックをすり抜けるため、従業員は個人アカウントや外部サービス「Blackbox AI」を経由していたと報じられた。</p>
+      <p>X上で反応したマスク氏の言葉は、いつものように過激だった。NYTを「半分の真実と真っ赤な嘘で商売する、地球最悪のクズ新聞」と罵倒し、2013年のTesla試乗記事を持ち出して相手の信用を叩き潰しにかかった。だが、怒声のボリュームを落として反論の中身を一行ずつ読むと、奇妙な空白が浮かび上がる。マスク氏は、Claudeの出力をGrokの学習に用いたという報道の中核を、一度も否定していない。</p>
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/spacex-distill-megaphone.jpg" alt="メガホンから噴き出す煙"></figure>
+      <h2>「クビになる前に辞めた」論法──反論が覆い隠した急所</h2>
+      <p>NYTの記事によれば、Anthropicが蒸留の規模を把握してSpaceX幹部に抗議した結果、2026年11月にSpaceXとTeslaの従業員はClaudeへのアクセスを一斉に遮断された。数日後にTesla従業員と一部エンジニアへの提供は再開されたものの、Grokの学習担当者は恒久的に締め出され、AnthropicはSpaceXの利用状況を監視する監査権まで得たとされる。</p>
+      <p>これに対するマスク氏の言い分は鮮やかというほかない。「彼らが我々を遮断したのではない。私が彼らを遮断したのだ」。自社エンジニアが他社AIを使った程度で自社データの所有権に口出しされる、いわゆる「汚染データ」の問題で対立したから自ら止めたのだ、と主導権をひっくり返してみせた。しかも直近でTeslaはAnthropicと長期契約を結んでおり関係は極めて良好だ、と付け加える。</p>
+      <p>だが、引き合いに持ち出された13年前のTesla記事からして危うい。マスク氏は「完全な捏造が車両ログで証明された」と言い切るが、当時の検証で浮かんだのは、記者の落ち度とTesla側の案内不足が重なった泥仕合だった。過去の灰色の因縁を真っ黒な虚偽に塗り替え、現在進行形の規約違反から読者の視線を逸らす手口である。SpaceX自身が法人向けGrokの利用規約で、出力を他社AIの学習に使う行為を明文で禁じている事実には、一言も触れていない。</p>
+      <p>マスク氏が沈黙も謝罪も選ばず、あえて喧嘩腰の劇場を作った理由は二つある。第一に、NYTとは12月上旬にGrokの無断記事学習をめぐって提訴されたばかりの法廷闘争下にあること。第二に、規約違反を認めれば、SpaceXの財務の急所を握る最大顧客との関係に亀裂が入った事実を、上場企業のトップとして市場に晒すことになるからだ。自分のホームであるX上で「邪悪なメディア対イーロン」の構図に書き換えることだけが、最も傷の浅い防御だった。</p>
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/spacex-distill-scale.jpg" alt="砂利の山と光る結晶の天秤"></figure>
+      <h2>130兆トークンの煙幕──事前学習の「量」と事後学習の「急所」</h2>
+      <p>マスク氏が持ち出した最大の反論材料は数字だった。「Grokは約130兆トークンで学習している。Anthropicの微細な数のコーディング例など無関係だ」。発端となったX上の投稿でも、10万件のコーディング例は全体の0.0005パーセントにすぎないと試算されていた。桁違いの数字を並べられれば、たしかに誤差のように見える。</p>
+<figure class="diagram-card" data-copy-ignore="true">
+      <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="事前学習と事後学習の役割の違い">
+        <rect x="0" y="0" width="760" height="270" rx="12" fill="#F9F8F4" stroke="#E2DDD2"/>
+        <text x="28" y="34" font-size="13" font-weight="700" fill="#2B4257" letter-spacing="1.2">DIAGRAM 01 — 桁の違う2つの学習工程を混ぜるレトリック</text>
+
+        <!-- Left Box: Pre-training -->
+        <rect x="28" y="54" width="330" height="176" rx="10" fill="#FFFFFF" stroke="#D7D2C6"/>
+        <rect x="28" y="54" width="330" height="36" rx="10" fill="#14222E"/>
+        <rect x="28" y="78" width="330" height="12" fill="#14222E"/>
+        <text x="44" y="77" font-size="13" font-weight="700" fill="#F6F5F0">事前学習（Pre-training）</text>
+        <text x="44" y="116" font-size="24" font-weight="700" fill="#14222E">約130兆トークン</text>
+        <text x="44" y="140" font-size="12" fill="#4A5560">・ネット上の膨大な文章で基礎知識を吸収</text>
+        <text x="44" y="160" font-size="12" fill="#4A5560">・「量」が支配する土台づくりの工程</text>
+        <rect x="44" y="178" width="298" height="34" rx="6" fill="#EEF2F6"/>
+        <text x="56" y="199" font-size="12" font-weight="600" fill="#2B4257">分母に使えば、10万件は「0.0005%の誤差」に見える</text>
+
+        <!-- VS Divider -->
+        <circle cx="380" cy="142" r="18" fill="#C9A66B"/>
+        <text x="380" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#14222E">別枠</text>
+
+        <!-- Right Box: Post-training -->
+        <rect x="402" y="54" width="330" height="176" rx="10" fill="#FFFFFF" stroke="#C25A3E" stroke-width="1.5"/>
+        <rect x="402" y="54" width="330" height="36" rx="10" fill="#C25A3E"/>
+        <rect x="402" y="78" width="330" height="12" fill="#C25A3E"/>
+        <text x="418" y="77" font-size="13" font-weight="700" fill="#FFFFFF">事後学習（Post-training / 蒸留の狙い）</text>
+        <text x="418" y="116" font-size="22" font-weight="700" fill="#C25A3E">10万件（計画は100万件）</text>
+        <text x="418" y="140" font-size="12" fill="#4A5560">・Claudeの段階的なコーディング推論手順</text>
+        <text x="418" y="160" font-size="12" fill="#4A5560">・「質」が実戦性能を左右する仕上げ工程</text>
+        <rect x="418" y="178" width="298" height="34" rx="6" fill="#FDF1EE"/>
+        <text x="430" y="199" font-size="12" font-weight="600" fill="#9E3F26">NYT試算：100万件規模で最大約5,000億トークン相当</text>
+
+        <text x="28" y="254" font-size="11" fill="#6B7280">※ 実際のGrokの性能向上にどの程度寄与したかは公開されておらず未確認。</text>
+      </svg>
+      <figcaption>図1：総トークン数に対する割合だけでは、推論データの価値は測れない</figcaption>
+    </figure>
+      <p>しかし、この比較はAI開発における二つのまったく異なる工程を意図的に混ぜ合わせている。130兆トークンというのは、インターネット上の膨大な文章から言語の基礎や一般知識を広く覚えさせる「事前学習」の規模だ。対してSpaceXが集めていたとされるのは、Claudeがコーディングの難題をどのような手順で解きほぐすのかという段階的な思考プロセスである。モデルの推論力や実装力を引き上げる仕上げの「事後学習」において、高品質な推論データ10万件は誤差として切り捨てられる量ではない。</p>
+      <p>そもそも、現場が立てていた計画は10万件ではなく100万件だったとNYTは伝えている。完遂していれば最大で約5,000億トークン、数百万ドル相当のデータ資産に匹敵する規模である。本当に無関係な塵芥だったのなら、数百人もの従業員を動員し、利用規約の壁を迂回する手間までかけて1年以上も集め続ける理由がない。</p>
+      <p>現場をそこまで追い立てた背景には、明確な事業上の焦りがある。SpaceXは2026年8月、人気AIエディタ「Cursor」を約600億ドルの株式交換で買収し、11月末に「Grok Build」へと看板を掛け替えた。開発者の作業環境を丸ごと押さえる大勝負に出たものの、肝心のコーディング精度ではClaudeが市場の標準を握っている。看板を掛け替えた直後に中身の差を突きつけられるわけにはいかない。その切迫感が、裏口からの蒸留を常態化させたと見るのが自然だろう。なお、実際に収集されたデータが現行のGrokの性能にどの程度寄与したかは公開されておらず、外部から確かめる術はない。</p>
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/spacex-distill-cathedral.jpg" alt="サーバーの大聖堂と光の塔"></figure>
+      <h2>売上の3分の1を握る「宿敵」──計算資源の大家が抱える脆さ</h2>
+      <p>報道が流れた12月30日、SpaceXの株価は一時3パーセントを超えて下落した。投資家が怯えたのは、倫理的なスキャンダルではない。SpaceXの帳簿に書き込まれた、いびつな収益構造である。</p>
+      <p>2026年第3四半期、上場したSpaceXの全社売上は約170億ドルに達した。そのうち約76億ドルを稼ぎ出す最大部門がAIセグメントだが、内訳を覗くと景色が一変する。Grokのサブスクリプション、買収したCursor、そしてXの広告収入をすべて足し合わせても、四半期で10億ドルに届かない。巨額の売上の正体は、自前のAI製品が売れているからではなく、膨大なNvidia GPUを並べたデータセンターを競合他社に貸し出す「計算資源の大家業」なのである。</p>
+<figure class="diagram-card" data-copy-ignore="true">
+      <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SpaceXのAI収益構造とAnthropicとの共依存ループ">
+        <rect x="0" y="0" width="760" height="300" rx="12" fill="#F9F8F4" stroke="#E2DDD2"/>
+        <text x="28" y="34" font-size="13" font-weight="700" fill="#2B4257" letter-spacing="1.2">DIAGRAM 02 — SpaceX「AI帝国」の収益実態と皮肉な循環（2026年Q3）</text>
+
+        <!-- Bar Chart Top -->
+        <text x="28" y="64" font-size="12" font-weight="700" fill="#14222E">全社売上 約170億ドルの内訳（AI部門は約76億ドル）</text>
+        <rect x="28" y="74" width="704" height="34" rx="6" fill="#E6E2D8"/>
+        <rect x="28" y="74" width="243" height="34" rx="6" fill="#C9A66B"/>
+        <rect x="275" y="74" width="110" height="34" rx="4" fill="#2B4257"/>
+        <rect x="389" y="74" width="42" height="34" rx="4" fill="#C25A3E"/>
+        <text x="149" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#14222E">Anthropic 34.5%</text>
+        <text x="330" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">Google等GPU貸出</text>
+        <text x="410" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">自社</text>
+        <text x="580" y="96" text-anchor="middle" font-size="11" fill="#4A5560">ロケット・Starlink等</text>
+        <text x="28" y="126" font-size="11" fill="#6B7280">※ 自社AI（Grok/Cursor）＋X広告の合計は四半期10億ドル未満。Googleへ月9.2億ドル、Anthropicへは全量納入後月31億ドル。</text>
+
+        <!-- Loop Diagram Bottom -->
+        <rect x="28" y="146" width="210" height="106" rx="10" fill="#14222E"/>
+        <text x="133" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#F6F5F0">SpaceX / xAI</text>
+        <text x="133" y="196" text-anchor="middle" font-size="11" fill="#D4DCE3">Colossus 1・2</text>
+        <text x="133" y="214" text-anchor="middle" font-size="11" fill="#C9A66B">Nvidia GPU 約32.5万基を貸与</text>
+        <text x="133" y="234" text-anchor="middle" font-size="11" fill="#F6F5F0">Grokが追いつけない焦り</text>
+
+        <rect x="522" y="146" width="210" height="106" rx="10" fill="#2B4257"/>
+        <text x="627" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#F6F5F0">Anthropic</text>
+        <text x="627" y="196" text-anchor="middle" font-size="11" fill="#D4DCE3">2029年まで最大1,205億ドル契約</text>
+        <text x="627" y="214" text-anchor="middle" font-size="11" fill="#C9A66B">借りたGPUでClaudeを強化</text>
+        <text x="627" y="234" text-anchor="middle" font-size="11" fill="#F6F5F0">全社合計9,000億ドル超の確保枠</text>
+
+        <!-- Top Arrow -->
+        <path d="M 244 176 L 512 176" stroke="#C9A66B" stroke-width="3" fill="none"/>
+        <polygon points="516,176 506,170 506,182" fill="#C9A66B"/>
+        <text x="380" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#8C6B2D">表の契約：巨額のGPU計算資源を供給</text>
+
+        <!-- Bottom Arrow -->
+        <path d="M 516 226 L 248 226" stroke="#C25A3E" stroke-width="2.5" stroke-dasharray="6,4" fill="none"/>
+        <polygon points="244,226 254,220 254,232" fill="#C25A3E"/>
+        <text x="380" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#C25A3E">裏の回路：Claudeのコーディング出力を蒸留</text>
+
+        <rect x="28" y="264" width="704" height="24" rx="4" fill="#FDF1EE"/>
+        <text x="380" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#9E3F26">時限爆弾：初期の解約不可期間は2027年1月・3月に順次終了（以降は双方90日前通知で解約可能）</text>
+      </svg>
+      <figcaption>図2：宿敵に弾薬を売り、その弾道データを抜く共依存構造</figcaption>
+    </figure>
+      <p>なかでも突出しているのがAnthropicだ。開示資料に記された最大顧客として、第3四半期だけでSpaceX全社売上の34.5パーセントを占め、米政府さえ上回った。Colossus 1と2に並ぶ約32.5万基のGPUを貸与する契約は、2026年5月の当初想定450億ドルから、9月、12月と改定を重ね、2029年までの最大支出額は1,205億ドルにまで膨れ上がっている。全量納入後の支払いは月額約31億ドルにのぼる。ほかにもGoogleへ月額9.2億ドル、Reflection AIへ月額1.5億ドルで計算資源を貸し出している。</p>
+      <p>ここに、2026年のAI産業で最も皮肉な循環が完成する。SpaceXが巨額の売上を維持するためにAnthropicへGPUを貸す。AnthropicはそのGPUでClaudeをさらに賢くする。差を広げられたGrokの現場は焦燥に駆られ、Claudeの出力を裏口から抜いて追いつこうとする。宿敵に弾薬を売りながら、その弾道データをこっそり盗み見る構図である。</p>
+      <p>しかも、大家側の足元は盤石ではない。Anthropicとの契約における初期の解約不可期間は、2027年1月と3月に順次終了し、その後は双方とも90日前の通知で解約できる条件になっていると報じられている。Anthropicは全サプライヤー合計で9,000億ドル超の計算資源を確保する枠組みを持っており、永久にSpaceXへ縛られる立場ではない。ロックが外れる直前のタイミングで起きた信頼の綻びだからこそ、市場は即座に売りで反応した。</p>
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/spacex-distill-door.jpg" alt="監視塔のサーチライトと開いた扉"></figure>
+      <h2>中国には「国家安保」、米国大家には「沈黙」──蒸留戦争の二重基準</h2>
+      <p>この騒動を「マスク氏だけが汚い」という勧善懲悪で片づけると、もう半分の本質を見落とす。被害者であるはずのAnthropicの振る舞いにも、同じくらい冷徹な計算が透けているからだ。</p>
+      <p>2026年、Anthropicは他社モデルからの蒸留を徹底的に叩く急先鋒だった。2月にはDeepSeek、Moonshot AI、MiniMaxの中国系3社が約2.4万の不正アカウントで1,600万回以上の対話を抽出したと名指しで公表した。6月には米上院銀行委員会へ書簡を送り、AlibabaのQwenが約2.5万アカウントで2,880万回を吸い上げたと告発する。9月には中国系7ラボが「転送ステーション」と呼ばれるプロキシ層で通信を隠蔽した手口を脅威レポートにまとめ、ホワイトハウスやトランプ政権の非難声明まで引き出した。</p>
+<figure class="diagram-card" data-copy-ignore="true">
+      <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anthropicによる蒸留対応の二重基準">
+        <rect x="0" y="0" width="760" height="250" rx="12" fill="#F9F8F4" stroke="#E2DDD2"/>
+        <text x="28" y="34" font-size="13" font-weight="700" fill="#2B4257" letter-spacing="1.2">DIAGRAM 03 — 相手によって180度変わる「蒸留」への対応</text>
+
+        <!-- Left Card: Chinese Labs -->
+        <rect x="28" y="52" width="340" height="174" rx="10" fill="#FFFFFF" stroke="#C25A3E" stroke-width="1.5"/>
+        <rect x="28" y="52" width="340" height="34" rx="10" fill="#C25A3E"/>
+        <rect x="28" y="74" width="340" height="12" fill="#C25A3E"/>
+        <text x="44" y="74" font-size="13" font-weight="700" fill="#FFFFFF">対 中国系AIラボ（DeepSeek / Qwen等）</text>
+        <text x="44" y="110" font-size="12" font-weight="700" fill="#14222E">手法：不正アカウント＋プロキシ（転送ステーション）</text>
+        <text x="44" y="134" font-size="12" fill="#4A5560">・2月：3社による1,600万回超の抽出を実名公表</text>
+        <text x="44" y="154" font-size="12" fill="#4A5560">・6月：Alibabaを米上院銀行委員会へ告発</text>
+        <text x="44" y="174" font-size="12" fill="#4A5560">・9月：7ラボの脅威レポート公開、米政権も非難</text>
+        <text x="44" y="206" font-size="12" font-weight="700" fill="#C25A3E">位置づけ：国家安全保障上の知財窃盗</text>
+
+        <!-- Right Card: SpaceX -->
+        <rect x="392" y="52" width="340" height="174" rx="10" fill="#FFFFFF" stroke="#2B4257" stroke-width="1.5"/>
+        <rect x="392" y="52" width="340" height="34" rx="10" fill="#14222E"/>
+        <rect x="392" y="74" width="340" height="12" fill="#14222E"/>
+        <text x="408" y="74" font-size="13" font-weight="700" fill="#F6F5F0">対 SpaceX / xAI（米国内のGPU供給元）</text>
+        <text x="408" y="110" font-size="12" font-weight="700" fill="#14222E">手法：個人アカウント＋外部サービス経由の迂回</text>
+        <text x="408" y="134" font-size="12" fill="#4A5560">・11月：水面下で抗議し、一時的にアクセス遮断</text>
+        <text x="408" y="154" font-size="12" fill="#4A5560">・解決策：Grok担当者を除外＋監査権取得（報道）</text>
+        <text x="408" y="174" font-size="12" fill="#4A5560">・12月報道後：公式コメント一切なしの完全沈黙</text>
+        <text x="408" y="206" font-size="12" font-weight="700" fill="#2B4257">位置づけ：密室での実務的な手打ち</text>
+      </svg>
+      <figcaption>図3：法規制の空白を埋めるのは、倫理ではなく地政学とGPUの力学である</figcaption>
+    </figure>
+      <p>現行の著作権法や特許法は、AIモデルの思考の癖を出力から吸い出す蒸留行為を直接裁く条文を持っていない。だからこそAnthropicは、中国勢に対して「国家安全保障上の知財窃盗」という政治の言葉を浴びせ、議会と行政府を味方につける総力戦を挑んだのである。</p>
+      <p>ところが、同じようにブロックを回避して外部サービス経由でデータを抜いていた相手がSpaceXだと分かると、空気は一変する。報道が出てもAnthropicは一切の公式コメントを出さず、議会へ駆け込むこともなかった。NYTの報道どおり水面下でGrok担当者の締め出しと監査権の獲得で手打ちをしたのか、それともマスク氏が主張するように数日で円満解決しTeslaと長期契約まで結んだのか、同社が沈黙を貫いているためどちらも公式には確認されていない。確かなのは、32.5万基のGPUを握る米国内の大家に対してだけは、国家安保の旗が一度も掲げられなかったという事実である。</p>
+      <p>もともと生成AIの巨大企業は、世界中のウェブ記事や書籍やコードを無断で取り込みながら現在の地位を築いた。その勝者たちが今度は、自社の出力を他社が学習する行為を「窃盗」と呼んで囲い込みを始めている。しかもその正義は、相手が中国企業なら国家の危機として告発され、相手が自社を支えるGPUの供給元なら密室で握りつぶされる。</p>
+      <p>騒動の余波は、巨大テック同士の暗闘にとどまらない。SpaceXの現場で起きた個人アカウントや外部サービス経由の規約回避は、あらゆる企業が直面する「シャドーAI」の縮図であり、マスク氏が持ち出した「汚染データ」の論点は、他社APIを組み込む一般の開発企業にもそのまま突き刺さる。自社のエンジニアが日常業務で他社AIを呼んだだけで、成果物の権利や監査の範囲をどこまで奪われるのか。2027年1月と3月、巨額契約の解約ロックが外れるとき、AI業界の本当の力関係と、出力の所有権をめぐる新たなルールが試されることになる。</p>
+      </article>
+
+      <footer class="article-footer" data-copy-ignore="true">
+        <div class="tags">
+          <span class="tag">#AI</span>
+          <span class="tag">#SpaceX</span>
+          <span class="tag">#Anthropic</span>
+          <span class="tag">#Claude</span>
+          <span class="tag">#Grok</span>
+          <span class="tag">#イーロンマスク</span>
+        </div>
+        <p class="note-foot">注記：本稿は2026年12月30〜31日時点の報道・公開情報およびイーロン・マスク氏のX上の発言をもとに構成しています。Anthropic側の公式見解、監査権の詳細、Teslaとの長期契約の有無、ならびに抽出データのGrokへの寄与度は未確認です。</p>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const sizes = [
+        { label: "文字サイズ：標準", size: "17px", leading: "1.92" },
+        { label: "文字サイズ：大きめ", size: "19px", leading: "2.0" },
+        { label: "文字サイズ：コンパクト", size: "15.5px", leading: "1.82" }
+      ];
+      let sizeIdx = 0;
+
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      async function copyRichOrPlain(htmlText, plainText) {
+        if (navigator.clipboard && window.ClipboardItem && htmlText) {
+          try {
+            const item = new ClipboardItem({
+              "text/html": new Blob([htmlText], { type: "text/html" }),
+              "text/plain": new Blob([plainText], { type: "text/plain" })
+            });
+            await navigator.clipboard.write([item]);
+            return true;
+          } catch (_) {}
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(plainText);
+            return true;
+          } catch (_) {}
+        }
+        const ta = document.createElement("textarea");
+        ta.value = plainText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.getElementById("btn-font").addEventListener("click", () => {
+        sizeIdx = (sizeIdx + 1) % sizes.length;
+        const s = sizes[sizeIdx];
+        document.documentElement.style.setProperty("--body-size", s.size);
+        document.documentElement.style.setProperty("--body-leading", s.leading);
+        showToast(s.label);
+      });
+
+      document.getElementById("btn-copy-title").addEventListener("click", async () => {
+        const t = document.getElementById("article-title").textContent.trim();
+        const ok = await copyRichOrPlain(null, t);
+        showToast(ok ? "題名をコピーしました" : "コピーに失敗しました");
+      });
+
+      document.getElementById("btn-copy-body").addEventListener("click", async () => {
+        const body = document.getElementById("article-body");
+        const nodes = Array.from(body.children).filter(
+          (el) => !el.hasAttribute("data-copy-ignore") && (el.tagName === "H2" || el.tagName === "P")
+        );
+        const htmlOut = nodes.map((el) => {
+          const tag = el.tagName.toLowerCase();
+          const text = el.textContent.trim()
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return `<${tag}>${text}</${tag}>`;
+        }).join("\n");
+        const plainOut = nodes.map((el) => el.textContent.trim()).join("\n\n");
+        const ok = await copyRichOrPlain(htmlOut, plainOut);
+        showToast(ok ? "note用に本文（見出し＋段落）をコピーしました" : "コピーに失敗しました");
+      });
+    })();
+  </script>
+</body>
+</html>
