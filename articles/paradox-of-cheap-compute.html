@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「AIで今はコネと権力」は、論文の最後の二行を切ると完成する</title>
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --paper: #FFFFFF;
+    --ink: #14222E;
+    --slate: #2B4257;
+    --muted: #5C6B78;
+    --accent: #C25A3E;
+    --gold: #C9A66B;
+    --line: #E4E1D8;
+    --soft: #FAF9F5;
+    --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+    --body-size: 16.5px;
+    --body-lh: 1.98;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 16px 72px;
+    font-family: var(--font-serif);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .toolbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 245, 240, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    margin: 0 -16px 28px;
+    padding: 10px 16px;
+  }
+
+  .toolbar {
+    max-width: 740px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-sans);
+  }
+
+  .meta-pill {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--slate);
+    background: var(--soft);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--slate);
+    border-color: var(--slate);
+    color: #FFFFFF;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(20, 34, 46, 0.22);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .sheet {
+    max-width: 740px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(20, 34, 46, 0.04);
+  }
+
+  .cover-figure {
+    margin: 0;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cover-figure img{display:block;width:100%;height:auto}
+  .body-photo{margin:28px 0}.body-photo img{display:block;width:100%;height:auto;border-radius:8px}
+  .cover-figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .article-header {
+    padding: 40px 44px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h1#article-title {
+    margin: 0 0 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3.6vw, 31px);
+    line-height: 1.42;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .article-wrap {
+    padding: 36px 44px 48px;
+  }
+
+  #article-body h2 {
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--ink);
+    position: relative;
+  }
+
+  #article-body h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 44px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  #article-body p {
+    margin: 0 0 1.45em;
+    font-size: var(--body-size);
+    line-height: var(--body-lh);
+    color: var(--ink);
+    text-align: left;
+    font-feature-settings: "palt";
+  }
+
+  .quote-block {
+    margin: 24px 0 28px;
+    padding: 18px 22px;
+    background: var(--soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .quote-block p {
+    margin: 0 0 0.7em !important;
+    font-size: calc(var(--body-size) - 1px) !important;
+    line-height: 1.82 !important;
+    color: var(--slate) !important;
+  }
+
+  .quote-block p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .diagram {
+    margin: 30px 0 34px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 16px 12px;
+  }
+
+  .diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .diagram figcaption {
+    margin-top: 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .article-footer {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-sans);
+  }
+
+  .ref-note {
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12px;
+    color: var(--slate);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  body.size-sm { --body-size: 15px; --body-lh: 1.9; }
+  body.size-lg { --body-size: 18.5px; --body-lh: 2.02; }
+
+  @media (max-width: 640px) {
+    body {
+      padding: 0 10px 56px;
+    }
+    .toolbar-wrap {
+      margin: 0 -10px 18px;
+      padding: 8px 10px;
+    }
+    .article-header {
+      padding: 26px 20px 20px;
+    }
+    .article-wrap {
+      padding: 24px 20px 36px;
+    }
+    #article-body h2 {
+      margin: 36px 0 16px;
+      font-size: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar-wrap" data-copy-ignore="true">
+  <div class="toolbar">
+    <span class="meta-pill" id="read-time">読了目安：約8分</span>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="btn-font">文字サイズ切替（標準）</button>
+      <button type="button" class="btn" id="btn-copy-title">題名をコピー</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-body">note用に本文をコピー</button>
+    </div>
+  </div>
+</div>
+
+<main class="sheet">
+  <figure class="cover-figure" data-copy-ignore="true"><img src="../assets/cheap-compute-cover.jpg" alt="天秤と降り注ぐ紙"></figure>
+
+  <header class="article-header">
+    <div class="kicker" data-copy-ignore="true">ESSAY &middot; AI &amp; ECONOMICS</div>
+    <h1 id="article-title">「AIで今はコネと権力」は、論文の最後の二行を切ると完成する</h1>
+    <p class="lead" data-copy-ignore="true">オックスフォード大とパデュー大の経済学者が書いた『安価な計算のパラドックス』を、SNSはどう切り取ったのか。旧石器時代ストーリーの快楽と、数理モデルの本当の射程、そして現実の死角を解剖する。</p>
+  </header>
+
+  <div class="article-wrap">
+    <article id="article-body">
+
+      <p>タイムラインを眺めていると、ときどき驚くほど座りのいい絶望に出会う。先日流れてきた投稿も、まさにその種の名文だった。</p>
+
+      <div class="quote-block">
+        <p>「AIである程度のところまでは誰でも行ける。あとは気合と根性と努力の勝負。」</p>
+        <p>「昔はスマートなエンジニア気質の人が勝つ世界線もあったかもしれない。でも今はコネと権力。」</p>
+        <p>「AIが進化するほど、企業の戦いは旧石器時代に戻っている気がします。」</p>
+      </div>
+
+      <p>（引用元：<a href="https://x.com/masahirochaen/status/2138257646528680303" target="_blank" rel="noopener">X投稿</a>）</p>
+
+      <p>投稿には、説得力の補強材として一篇の英語論文の1ページ目が添えられていた。オックスフォード大学のトーマス・ノーマンとパデュー大学のデヴィッド・ギルが2026年12月18日にarXivへ公開したプレプリント、『The Paradox of Cheap Compute: How AI and Human Effort Interact in Contests（安価な計算のパラドックス：競争におけるAIと人間努力の相互作用）』である。</p>
+
+      <p>投稿者はこの論文を引き合いに出し、入札や就活のように採点基準がある競争ではAIによって全員が満点近くに並び、差がつくのは専門知識や独自データ、そして人からの紹介になる、と要約する。そこにお金と時間が流れて競争の総コストはむしろ増え、元から強い側がさらに勝ちやすくなる、と。</p>
+
+      <p>一見すると、鮮やかな知的裏付けである。最先端のAIが進化すればするほど、社会はスマートな技術勝負ではなく、旧石器時代の「コネと権力」に先祖返りしていく。経済学者が数式で証明したのだから間違いない――そう頷いて拡散ボタンを押したくなった人も多いだろう。</p>
+
+      <p>だが、その投稿に添付されていた論文のアブストラクトを、素直に最後の二行まで読んでみると、少し景色が変わる。そこには、こう明記されているのである。</p>
+
+      <p>「AIの品質分布がロングテールを持つ場合、たとえばオープンエンドな発見においては、これらの効果は逆転する。したがって競争は、上限がある場合にはAIと人間の努力を補完関係にし、ロングテールがある場合には代替関係にする。」</p>
+
+      <p>見事なトリミングである。投稿のドラマチックな結論――「今はコネと権力」「企業の戦いは旧石器時代に戻っている」――は、論文が同じ比重で提示している二つの宇宙のうち、片側の二行をすっぱり切り落とすことで初めて成立するのだ。</p>
+
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/cheap-compute-crowd.jpg" alt="紙を掲げる群衆と、鍵を持つ男"></figure>
+
+      <h2>一、気合でも旧石器時代でもない、「天井」の数理</h2>
+
+      <p>公平を期すために、まず元の投稿が正しく捉えている部分から確認しておこう。ギルとノーマンの論文は、AIのコストが下がれば競争も楽になるはずだという素朴な直感を、ゲーム理論（コンテスト理論）と極値理論という二つの道具だけで鮮やかに裏返している。</p>
+
+      <p>彼らが設定したゲームは明快だ。競争者たちは、同じAIモデルから複数のドラフトを買い、その中から最も出来の良い一案を選ぶ。いわゆるベスト・オブ・N（best-of-n）サンプリングである。そしてその最良案に、AIには供給できない人間側の投入――専門知識、独自データ、本文中で触れられる人からの紹介など――を上乗せした合計スコアで勝敗を競う。</p>
+
+      <p>ここで起きる第一の現象は、AIドラフト競争の「宝くじ化」だ。全員が同じ確率分布から独立に案を引くなら、誰が一番の当たりを引くかは、結局どれだけ多くくじを引いたかという生成回数の比率で決まる。だから計算単価が半分になっても、競争者たちが生成回数を二倍に増やすだけで、AI計算に対する総支出は下がらない。</p>
+
+      <figure class="diagram" data-copy-ignore="true">
+        <svg viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="安価な計算のパラドックスの発生経路">
+          <rect width="680" height="205" rx="6" fill="#FFFFFF"/>
+          <g font-family="-apple-system, sans-serif">
+            <!-- Step 1 -->
+            <rect x="18" y="34" width="138" height="114" rx="6" fill="#FAF9F5" stroke="#2B4257" stroke-width="1.2"/>
+            <text x="87" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#C25A3E">STEP 1</text>
+            <text x="87" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#14222E">AI単価が低下</text>
+            <text x="87" y="108" text-anchor="middle" font-size="11" fill="#5C6B78">生成回数を倍増</text>
+            <text x="87" y="126" text-anchor="middle" font-size="11" fill="#5C6B78">AI総支出は減らず</text>
+
+            <path d="M 164 91 L 182 91" stroke="#C9A66B" stroke-width="2" marker-end="url(#arr1)"/>
+            <!-- Step 2 -->
+            <rect x="188" y="34" width="144" height="114" rx="6" fill="#FAF9F5" stroke="#2B4257" stroke-width="1.2"/>
+            <text x="260" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#C25A3E">STEP 2</text>
+            <text x="260" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#14222E">天井付近に密集</text>
+            <text x="260" y="108" text-anchor="middle" font-size="11" fill="#5C6B78">99.4点 vs 99.2点</text>
+            <text x="260" y="126" text-anchor="middle" font-size="11" fill="#5C6B78">AI出力の差が消滅</text>
+
+            <path d="M 340 91 L 358 91" stroke="#C9A66B" stroke-width="2"/>
+            <polygon points="358,86 367,91 358,96" fill="#C9A66B"/>
+            <polygon points="182,86 191,91 182,96" fill="#C9A66B"/>
+
+            <!-- Step 3 -->
+            <rect x="368" y="34" width="144" height="114" rx="6" fill="#FAF9F5" stroke="#2B4257" stroke-width="1.2"/>
+            <text x="440" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#C25A3E">STEP 3</text>
+            <text x="440" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#14222E">非AI要素が決定打</text>
+            <text x="440" y="108" text-anchor="middle" font-size="11" fill="#5C6B78">専門知識・独自データ</text>
+            <text x="440" y="126" text-anchor="middle" font-size="11" fill="#5C6B78">人脈・紹介に資金集中</text>
+
+            <path d="M 520 91 L 538 91" stroke="#C9A66B" stroke-width="2"/>
+            <polygon points="538,86 547,91 538,96" fill="#C9A66B"/>
+
+            <!-- Step 4 -->
+            <rect x="548" y="34" width="114" height="114" rx="6" fill="#14222E"/>
+            <text x="605" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#C9A66B">PARADOX</text>
+            <text x="605" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">総コスト増</text>
+            <text x="605" y="110" text-anchor="middle" font-size="11" fill="#D8D4C8">既存強者が</text>
+            <text x="605" y="128" text-anchor="middle" font-size="11" fill="#D8D4C8">さらに有利に</text>
+
+            <text x="340" y="180" text-anchor="middle" font-size="11.5" fill="#5C6B78">※この経路が成立するのは「評価に上限（天井）がある競争（&#958; &lt; 0）」に限られる</text>
+          </g>
+        </svg>
+        <figcaption>図1：採点基準に上限がある競争で「安価な計算のパラドックス」が生じる構造</figcaption>
+      </figure>
+
+      <p>第二の現象が、極値理論の本領である。採点基準に明確な「上限（天井）」があるゲーム――たとえば固定の評価表がある入札やエントリーシート選考、助成金申請――では、試行回数が増えるほど、参加者全員の最良案が「満点」という天井のすぐ下にぎっしりと押しつぶされる。かつて92点対80点で付いていた差が、99.4点対99.2点まで縮まるのだ。</p>
+
+      <p>AI部分の差が誤差レベルに消えれば、勝敗は残りの「人間側の投入」のわずかな差で100パーセント決まるようになる。結果として、人間側の要素に時間と金を投じるリターンが跳ね上がり、消耗戦が激化する。AI代は減らないのに人間側の支出が増えるのだから、競争の総コストはむしろ上昇し、もともと初期優位を持つ強者がさらに勝ちやすくなる。これが「安価な計算のパラドックス」である。</p>
+
+      <p>しかし、この数理構造を「気合と根性」「旧石器時代への退行」と言い換えてしまうと、本質がぼやける。経済学のシグナリング理論から見れば、起きているのは原始時代への回帰などではなく、もっと即物的な「偽造コストの崩壊」だ。これまで美しい企画書や整った志望動機は、作るのに多大なコストがかかるからこそ能力の証明（シグナル）として機能してきた。生成AIがその偽造コストをほぼゼロにした以上、文書の洗練という通貨がハイパーインフレを起こし、価値が「AIでは安価に偽造できない希少な資産」へ移動しただけの話なのである。</p>
+
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/cheap-compute-comet.jpg" alt="屋根を突き破る彗星"></figure>
+
+      <h2>二、切り捨てられた最後の二行――ロングテールという別の宇宙</h2>
+
+      <p>元の投稿の最大の飛躍は、この「天井のある世界」の法則を、そのまま現代の企業競争のすべてに拡張してしまったことにある。</p>
+
+      <p>ギルとノーマンの論文は、AI出力の品質分布の右端の形（形状パラメータ）によって世界が真っ二つに分かれることを示している。天井がある分布（ワイブル型）では全員が壁に張り付くが、上限がなく右側に重い裾を引く「ロングテール」の分布（フレシェ型）では、まったく逆の現象が起きる。</p>
+
+      <figure class="diagram" data-copy-ignore="true">
+        <svg viewBox="0 0 680 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="天井あり分布とロングテール分布の対比">
+          <rect width="680" height="225" rx="6" fill="#FFFFFF"/>
+          <g font-family="-apple-system, sans-serif">
+            <!-- Left Panel -->
+            <rect x="20" y="18" width="308" height="188" rx="6" fill="#FAF9F5" stroke="#E4E1D8"/>
+            <text x="36" y="42" font-size="12" font-weight="700" fill="#14222E">A. 天井あり競争（&#958; &lt; 0）</text>
+            <text x="36" y="59" font-size="11" fill="#5C6B78">入札・就活・定型審査など</text>
+            <line x1="40" y1="158" x2="296" y2="158" stroke="#2B4257" stroke-width="1.2"/>
+            <line x1="268" y1="74" x2="268" y2="158" stroke="#C25A3E" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="268" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#C25A3E">上限(満点)</text>
+            <path d="M 48 158 C 120 154, 188 136, 232 96 C 250 82, 264 118, 268 158" fill="#2B4257" fill-opacity="0.18" stroke="#2B4257" stroke-width="2"/>
+            <circle cx="256" cy="146" r="3.5" fill="#C25A3E"/>
+            <circle cx="261" cy="142" r="3.5" fill="#C25A3E"/>
+            <circle cx="264" cy="148" r="3.5" fill="#C25A3E"/>
+            <text x="174" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4257">AIと人間努力は「補完」・初期格差は拡大</text>
+
+            <!-- Right Panel -->
+            <rect x="352" y="18" width="308" height="188" rx="6" fill="#FAF9F5" stroke="#E4E1D8"/>
+            <text x="368" y="42" font-size="12" font-weight="700" fill="#14222E">B. ロングテール競争（&#958; &gt; 0）</text>
+            <text x="368" y="59" font-size="11" fill="#5C6B78">研究開発・新規事業・創作など</text>
+            <line x1="372" y1="158" x2="640" y2="158" stroke="#2B4257" stroke-width="1.2"/>
+            <path d="M 380 158 C 402 82, 434 86, 466 130 C 504 152, 570 155, 636 156" fill="#C25A3E" fill-opacity="0.16" stroke="#C25A3E" stroke-width="2"/>
+            <circle cx="496" cy="150" r="3.5" fill="#2B4257"/>
+            <circle cx="566" cy="153" r="3.5" fill="#2B4257"/>
+            <circle cx="630" cy="154" r="4.5" fill="#C25A3E"/>
+            <text x="612" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#C25A3E">稀な大当たり</text>
+            <text x="506" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#C25A3E">AIと人間努力は「代替」・初期格差は縮小</text>
+          </g>
+        </svg>
+        <figcaption>図2：分布の右端の形ひとつで、AIの低価格化がもたらす力学は正反対に反転する</figcaption>
+      </figure>
+
+      <p>新しい研究仮説の発見、革新的なプロダクト設計、誰も見たことのない表現の探索といったオープンエンドな領域には、あらかじめ用意された「100点満点」の枠がない。こうした分布で試行回数を増やすと、稀に出現する途方もない大当たりの水準が際限なく跳ね上がり、競争者間のAI出力の差は縮まるどころか、むしろ大きく開いていく。</p>
+
+      <p>AIが生み出す上振れの幅が巨大になれば、人間が少し気合や根性を上乗せしたところで、結果がひっくり返りにくくなる。だからロングテール競争では、安価な計算資源が人間側の消耗戦を鎮め、競争の総コストを下げ、さらには自動化できない初期優位――つまり既存のコネや既得権――の効き目まで薄めてしまうのだ。</p>
+
+      <p>それなのに、なぜSNSでは「天井あり」の半分だけが歓呼とともに共有されるのか。理由は単純だ。「努力すれば報われる」という建前を冷笑しつつ、「結局いまはコネと権力の旧石器時代だ」と嘆く物語は、現代人の諦観とシニシズムにあまりにも気持ちよくフィットするからである。さらに付け加えるなら、この論文は査読前の理論モデルにすぎず、現実の産業全体で「天井あり」と「ロングテール」が何対何で分布しているのかを示す実証データは一行も入っていない。数理モデルの片側だけを現実の統計的真実のように語るのは、論文を武器にした一種の演出である。</p>
+
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/cheap-compute-book.jpg" alt="本を渡す場面"></figure>
+
+      <h2>三、「コネと権力」の正体は、パンクした審査員と偽造のインフレである</h2>
+
+      <p>もっとも、ここで元の投稿だけを批判して終わるのでは片手落ちだ。論文が提示した美しい数理モデル自体にも、現実のビジネスや労働市場にそのまま当てはめるには危うい前提がいくつも埋め込まれている。</p>
+
+      <p>第一の死角は、「全員が同じAI分布から独立に案を引く」という仮定である。元の投稿は「昔はスマートなエンジニア気質の人が勝つ世界線もあったかもしれない。でも今はコネと権力」と断じるが、これはモデルの単純化を真に受けすぎている。現実の優れたエンジニアリングとは、全員と同じ汎用チャット欄から同じ確率分布のくじを引くことではない。独自データの接続、検証ループの自動化、評価設計の組み込みによって、自分が引く確率分布そのものを他者より上位へずらす営みである。消えたのは「定型コードや整った仕様書を綺麗に書く優位」であって、システムを設計する知性の優位そのものが消えたわけではない。</p>
+
+      <p>第二の死角は、審査側のパンクである。論文は応募者側の支出増に注目しているが、現実の採用市場や調達で先に悲鳴を上げるのは、往々にして「選ぶ側」だ。全員がワンクリックで95点の応募書類を量産して送りつけてくれば、審査コストは瞬時に破綻する。企業や発注者が公開募集を諦めて紹介枠や招待制へ逃げ込むのは、応募者同士の消耗戦の結果というより、単なる混雑回避の緊急避難なのである。そして審査側も負担を減らすためにAIスクリーニングを導入すれば、やがて市場は「AIが書き、AIが読む競争」へと変質し、本質的な価値ではなく評価アルゴリズムのクセをハックする技術ばかりが磨かれることになる。</p>
+
+      <figure class="diagram" data-copy-ignore="true">
+        <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案のインフレと履行履歴への価値移動">
+          <rect width="680" height="185" rx="6" fill="#FFFFFF"/>
+          <g font-family="-apple-system, sans-serif">
+            <rect x="24" y="28" width="210" height="128" rx="6" fill="#FAF9F5" stroke="#2B4257" stroke-width="1.2"/>
+            <text x="129" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#14222E">提案・書類（約束）</text>
+            <text x="129" y="80" text-anchor="middle" font-size="11" fill="#5C6B78">AIで偽造コストがほぼゼロに</text>
+            <text x="129" y="102" text-anchor="middle" font-size="11" fill="#5C6B78">95点応募の洪水で審査側がパンク</text>
+            <rect x="54" y="118" width="150" height="24" rx="4" fill="#E4E1D8"/>
+            <text x="129" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4257">シグナル機能が崩壊</text>
+
+            <path d="M 248 92 L 322 92" stroke="#C25A3E" stroke-width="2.2"/>
+            <polygon points="322,86 334,92 322,98" fill="#C25A3E"/>
+            <text x="288" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#C25A3E">価値の移動</text>
+
+            <rect x="346" y="28" width="310" height="128" rx="6" fill="#14222E"/>
+            <text x="501" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#C9A66B">実行・責任（履行の証拠）</text>
+            <text x="501" y="80" text-anchor="middle" font-size="11.5" fill="#F6F5F0">・過去にやり切った履行実績（トラックレコード）</text>
+            <text x="501" y="102" text-anchor="middle" font-size="11.5" fill="#F6F5F0">・紹介者が自分の評判を担保に出すリファラル</text>
+            <text x="501" y="124" text-anchor="middle" font-size="11.5" fill="#F6F5F0">・試用期間・成果報酬・法的責任の引き受け</text>
+          </g>
+        </svg>
+        <figcaption>図3：「コネ」と一括りにされる現象の裏にある、提案インフレと履行コストの乖離</figcaption>
+      </figure>
+
+      <p>第三の死角は、「約束」と「履行」の時間差である。論文のコンテストは提出物のスコアで勝敗が決まる一回戦だが、現実の取引や雇用は、勝った後に現場でやり切る履行フェーズまで含めた繰り返しゲームだ。99点の企画書や職務経歴書を作るコストは暴落したが、それを泥臭く遂行する実行コストは同じ速度では下がっていない。だからこそ市場は、口先だけの書類審査から離れ、試用期間や成果報酬、過去の履行実績、そして紹介者が自らの信用を担保に差し出すリファラルへと重心を移す。SNSで「コネと権力」と揶揄されるものの少なからぬ部分は、旧石器時代の部族主義ではなく、「過去に約束をちゃんと履行した」という検証済み履歴の代替品として機能しているのだ。</p>
+
+      <p>もちろん、AIによる参入障壁の低下が常に既存強者だけを利するわけでもない。非英語圏の研究者が国際誌へ挑んだり、小規模事業者が煩雑な官公庁の仕様書をクリアしたりする場面では、言語や事務能力という従来のハンディキャップが削られ、むしろ弱者の機会が広がる反証も確かに存在する。現実の市場は「強者総取り」の一本道ではない。</p>
+
+      <figure class="body-photo" data-copy-ignore="true"><img src="../assets/cheap-compute-bridge.jpg" alt="ブース群からテラスへ渡る橋"></figure>
+
+      <h2>四、満点の壁から降りる――九十九点競争の外側で戦う</h2>
+
+      <p>ここまで見てくると、論文が照らし出す本当の論点は「コネか、技術か」という通俗的な二項対立よりも、もう少し静かで構造的な問題にあることがわかる。</p>
+
+      <p>一つは、AI出力の「同質化」だ。論文は各参加者が独立に案を引くと仮定しているが、現実には大半の人が少数のフロンティアモデルを使うため、出力同士が強く相関する。ロングテール領域のつもりで探索しても、モデルの学習分布が好む「もっともらしい優等生アイデア」に収束してしまえば、実質的に見えない天井を自分で作っているのと同じである。全員が同じ方向へ最適化する時代には、スコアを95点から98点へ磨くことより、モデルの分布と相関しない独自の一次事実や違和感を持っていること自体が希少価値を持つ。</p>
+
+      <p>もう一つは、専門知識の「再生産」である。論文では専門知識を所与の持ち札として扱うが、弁護士の起案や会計士の定型手続き、エンジニアの初期実装といった「AIが最初に満点へ張り付かせる天井あり業務」は、かつて若手が実務感覚を叩き込まれる訓練場でもあった。既存の経験者がAIをレバレッジにできる一方、下積みという訓練パイプラインが細れば、数年後にAIの出力を検証し責任を引き受けられる専門人材そのものが枯渇しかねない。もっとも、AIを家庭教師兼シミュレーターとして使い倒し、従来の徒弟制度より遥かに速く判断力を獲得する新世代が現れる可能性もあるため、悲観一辺倒もまた早計である。</p>
+
+      <figure class="diagram" data-copy-ignore="true">
+        <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二つの戦場を循環させる戦略設計">
+          <rect width="680" height="185" rx="6" fill="#FFFFFF"/>
+          <g font-family="-apple-system, sans-serif">
+            <rect x="26" y="34" width="256" height="114" rx="8" fill="#FAF9F5" stroke="#2B4257" stroke-width="1.4"/>
+            <text x="154" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4257">天井ありの層（定型・採点）</text>
+            <text x="154" y="86" text-anchor="middle" font-size="11.5" fill="#14222E">99点微調整の消耗戦から降りる</text>
+            <text x="154" y="108" text-anchor="middle" font-size="11" fill="#5C6B78">AIで最小コスト・最短で通過し</text>
+            <text x="154" y="126" text-anchor="middle" font-size="11" fill="#5C6B78">時間と頭脳の余力を回収する</text>
+
+            <rect x="398" y="34" width="256" height="114" rx="8" fill="#14222E"/>
+            <text x="526" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#C9A66B">ロングテールの層（探索・独自性）</text>
+            <text x="526" y="86" text-anchor="middle" font-size="11.5" fill="#FFFFFF">一次データ・責任判断・異分野接続</text>
+            <text x="526" y="108" text-anchor="middle" font-size="11" fill="#D8D4C8">安い計算資源で試行回数を回し</text>
+            <text x="526" y="126" text-anchor="middle" font-size="11" fill="#D8D4C8">分布の外側にある上振れを狙う</text>
+
+            <!-- Top arrow -->
+            <path d="M 288 66 Q 340 42 390 66" fill="none" stroke="#C25A3E" stroke-width="2"/>
+            <polygon points="386,60 396,68 384,71" fill="#C25A3E"/>
+            <text x="340" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#C25A3E">余力を投下</text>
+
+            <!-- Bottom return arrow -->
+            <path d="M 392 120 Q 340 144 290 120" fill="none" stroke="#C9A66B" stroke-width="2"/>
+            <polygon points="294,126 284,118 296,115" fill="#C9A66B"/>
+            <text x="340" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4257">独自実績が信用・紹介を生む</text>
+          </g>
+        </svg>
+        <figcaption>図4：天井あり競争とロングテール競争は断絶しておらず、探索の成果が次の信用を生む循環をつくる</figcaption>
+      </figure>
+
+      <p>ちなみに、この論文の1ページ目の最下部にある小さな脚注を読むと、思わず苦笑してしまう一文が並んでいる。「モデルの洗練、証明、文章推敲、文献調査にAIの支援を受けた。すべての誤りは著者自身の責任である。」</p>
+
+      <p>これ以上の実例はないだろう。経済学者自身が、定型的な検証や推敲の回転数をAIの安い計算資源で引き上げながら、問題設定の独創性と最終的な責任の所在だけを人間側に引き受けているのである。論文そのものが、旧石器時代への退行ではなく、AIと人間の新しい補完構造の産物なのだ。</p>
+
+      <p>AIが進化しても、社会が旧石器時代に戻るわけではない。起きているのは、あらかじめ満点の枠が決まった採点表の上で真面目に点数を競うことの旨味が消滅し、定型競争はAIで最小コストで通過しつつ、そもそも天井の存在しない土俵へ戦場を移せるかどうかの選別である。そして現実には、天井のない領域で独自の成果や検証可能な実績を積み上げること自体が、結果として天井のある場面で効く「信用」や「紹介」を生み出していく。</p>
+
+      <p>もっとも、論文の最後の二行を切り落として「今はコネと権力の旧石器時代」と鮮やかに言い切るあのSNS投稿もまた、タイムラインという極めて天井の低い採点ゲームの中で、もっとも効率よく満点近くの拍手を引き当てるための、見事な最適解だったのかもしれない。</p>
+
+    </article>
+
+    <footer class="article-footer" data-copy-ignore="true">
+      <div class="ref-note">
+        参照論文：David Gill &amp; Thomas W. L. Norman, &ldquo;The Paradox of Cheap Compute: How AI and Human Effort Interact in Contests,&rdquo; arXiv:2612.31648v1 (December 18, 2026). 査読前プレプリント（数理モデル研究であり、産業別の実証統計を含むものではない）。
+      </div>
+      <div class="tags">
+        <span class="tag">#生成AI</span>
+        <span class="tag">#経済学</span>
+        <span class="tag">#ゲーム理論</span>
+        <span class="tag">#キャリア論</span>
+        <span class="tag">#批判的思考</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var bodyEl = document.getElementById('article-body');
+  var titleEl = document.getElementById('article-title');
+  var readTimeEl = document.getElementById('read-time');
+  var btnFont = document.getElementById('btn-font');
+  var btnCopyTitle = document.getElementById('btn-copy-title');
+  var btnCopyBody = document.getElementById('btn-copy-body');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  function extractNoteNodes() {
+    var nodes = [];
+    var all = bodyEl.querySelectorAll('h2, p');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.closest('[data-copy-ignore="true"]')) continue;
+      var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      nodes.push({ tag: el.tagName.toLowerCase(), text: text });
+    }
+    return nodes;
+  }
+
+  function updateReadTime() {
+    var nodes = extractNoteNodes();
+    var totalChars = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      totalChars += nodes[i].text.replace(/\s+/g, '').length;
+    }
+    var mins = Math.max(1, Math.round(totalChars / 550));
+    readTimeEl.textContent = '読了目安：約' + mins + '分（' + totalChars.toLocaleString() + '字）';
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  async function copyRichAndPlain(htmlStr, plainStr) {
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlStr], { type: 'text/html' }),
+          'text/plain': new Blob([plainStr], { type: 'text/plain' })
+        });
+        await navigator.clipboard.write([item]);
+        return true;
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(plainStr);
+        return true;
+      } catch (e) {}
+    }
+    var ta = document.createElement('textarea');
+    ta.value = plainStr;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var sizes = [
+    { cls: '', label: '文字サイズ切替（標準）' },
+    { cls: 'size-lg', label: '文字サイズ切替（大）' },
+    { cls: 'size-sm', label: '文字サイズ切替（小）' }
+  ];
+  var sizeIdx = 0;
+
+  btnFont.addEventListener('click', function () {
+    sizeIdx = (sizeIdx + 1) % sizes.length;
+    document.body.classList.remove('size-sm', 'size-lg');
+    if (sizes[sizeIdx].cls) document.body.classList.add(sizes[sizeIdx].cls);
+    btnFont.textContent = sizes[sizeIdx].label;
+  });
+
+  btnCopyTitle.addEventListener('click', async function () {
+    var t = (titleEl.textContent || '').trim();
+    var ok = await copyRichAndPlain('<p>' + escapeHtml(t) + '</p>', t);
+    showToast(ok ? '題名をコピーしました' : 'コピーに失敗しました');
+  });
+
+  btnCopyBody.addEventListener('click', async function () {
+    var nodes = extractNoteNodes();
+    var htmlParts = [];
+    var plainParts = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.tag === 'h2') {
+        htmlParts.push('<h2>' + escapeHtml(n.text) + '</h2>');
+        plainParts.push('
+■ ' + n.text + '
+');
+      } else {
+        htmlParts.push('<p>' + escapeHtml(n.text) + '</p>');
+        plainParts.push(n.text);
+      }
+    }
+    var ok = await copyRichAndPlain(htmlParts.join('
+'), plainParts.join('
+
+').trim());
+    showToast(ok ? 'note用に本文をコピーしました' : 'コピーに失敗しました');
+  });
+
+  updateReadTime();
+})();
+</script>
+</body>
+</html>
