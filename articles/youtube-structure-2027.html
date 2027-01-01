@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>見出しは「3200万円爆死」、中身は共同購入——「おもんない」のに強いYouTubeの正体</title>
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --paper: #FFFFFF;
+    --ink: #0F0F0F;
+    --ink-soft: #242424;
+    --muted: #606060;
+    --line: #E5E5E0;
+    --yt-red: #D9232E;
+    --yt-red-bright: #FF0033;
+    --yt-red-tint: #FDF2F2;
+    --slate: #2B3A4A;
+    --body-size: 17px;
+    --body-lh: 1.88;
+  }
+  body.font-large {
+    --body-size: 19.5px;
+    --body-lh: 1.94;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(15, 15, 15, 0.08);
+    z-index: 200;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--yt-red-bright);
+    transition: width 0.08s linear;
+  }
+  .toolbar {
+    position: sticky;
+    top: 3px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toolbar-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yt-red-bright);
+    display: inline-block;
+  }
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid #D6D6D0;
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover {
+    background: #F2F2EE;
+    border-color: #B8B8B0;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--yt-red);
+    border-color: var(--yt-red);
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 300;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 22px auto 64px;
+    padding: 0 14px;
+  }
+  .paper {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(15, 15, 15, 0.04);
+  }
+  .cover-wrap {
+    margin: 0;
+    background: #14161A;
+    border-bottom: 1px solid var(--line);
+  }
+  .cover-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .paper-body {
+    padding: 32px 38px 44px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--yt-red);
+    margin-bottom: 12px;
+  }
+  .kicker-pill {
+    background: var(--yt-red-tint);
+    border: 1px solid rgba(217, 35, 46, 0.22);
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: clamp(23px, 3.5vw, 29px);
+    line-height: 1.42;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lead {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .chapter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 13px 0 20px;
+    margin-bottom: 26px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .chapter-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: #F4F4F0;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .chapter-link:hover {
+    background: var(--yt-red-tint);
+    color: var(--yt-red);
+  }
+  .chapter-ts {
+    color: var(--yt-red);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  #article-body h2 {
+    margin: 40px 0 16px;
+    padding: 4px 0 4px 13px;
+    border-left: 4px solid var(--yt-red);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: clamp(19px, 2.6vw, 22px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  #article-body p {
+    margin: 0 0 18px;
+    font-size: var(--body-size);
+    line-height: var(--body-lh);
+    color: var(--ink-soft);
+  }
+  .diagram {
+    margin: 24px 0 28px;
+    padding: 14px;
+    background: #FAFAF7;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .diagram figcaption {
+    margin-top: 9px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .fig-badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--yt-red);
+  }
+  .article-footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #F4F4F0;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .colophon {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #777770;
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .paper-body { padding: 22px 18px 34px; }
+    .toolbar-inner { padding: 9px 12px; }
+    .wrap { margin: 12px auto 40px; padding: 0 10px; }
+    .diagram { padding: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<header class="toolbar" data-copy-ignore="true">
+  <div class="toolbar-inner">
+    <div class="toolbar-meta">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="read-time">読了目安：約4分</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="btn-font">文字サイズ切替</button>
+      <button type="button" class="btn" id="btn-copy-title">題名をコピー</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-body">note用に本文をコピー</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="paper">
+    <figure class="cover-wrap" data-copy-ignore="true">
+      <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YouTubeプレイヤー風カバー図">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#14161A"/>
+            <stop offset="100%" stop-color="#22191C"/>
+          </linearGradient>
+          <linearGradient id="redBar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#D9232E"/>
+            <stop offset="100%" stop-color="#FF0033"/>
+          </linearGradient>
+        </defs>
+        <rect width="960" height="400" fill="url(#bgGrad)"/>
+        <!-- Center Player Emblem -->
+        <g transform="translate(80,68)">
+          <rect x="0" y="0" width="800" height="236" rx="14" fill="#0E1014" stroke="#FFFFFF" stroke-opacity="0.12"/>
+          <!-- Left: Hook -->
+          <text x="36" y="54" fill="#FF4D5E" font-size="12" font-weight="700" letter-spacing="1.4">YOUTUBE STRUCTURE 2027</text>
+          <text x="36" y="98" fill="#FFFFFF" font-size="26" font-weight="700">見出しは「3200万円爆死」</text>
+          <text x="36" y="134" fill="#FFFFFF" font-size="26" font-weight="700">中身は「共同購入」</text>
+          <text x="36" y="176" fill="#A5AEBC" font-size="14">再生数バブルが終わったあと、動画市場はどう作り替えられたか</text>
+          <!-- Right: Crimson Play Button -->
+          <g transform="translate(570,54)">
+            <circle cx="96" cy="64" r="68" fill="#D9232E" fill-opacity="0.16"/>
+            <rect x="34" y="24" width="124" height="80" rx="22" fill="url(#redBar)"/>
+            <polygon points="84,46 84,82 116,64" fill="#FFFFFF"/>
+          </g>
+        </g>
+        <!-- Bottom YouTube Scrubber -->
+        <g transform="translate(80,336)">
+          <rect x="0" y="0" width="800" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.22"/>
+          <rect x="0" y="0" width="200" height="5" rx="2.5" fill="url(#redBar)"/>
+          <circle cx="200" cy="2.5" r="7" fill="#FF0033"/>
+          <rect x="202" y="0" width="3" height="5" fill="#14161A"/>
+          <rect x="402" y="0" width="3" height="5" fill="#14161A"/>
+          <rect x="602" y="0" width="3" height="5" fill="#14161A"/>
+          <polygon points="2,20 2,34 14,27" fill="#FFFFFF"/>
+          <text x="28" y="32" fill="#E5E5E0" font-size="12" font-family="monospace">00:00 / 04:00</text>
+          <text x="148" y="32" fill="#9AA3B0" font-size="11.5">01 看板代の計算 · 02 定番インフラ · 03 収益化2倍 · 04 別ゲー化する4つの急所</text>
+        </g>
+      </svg>
+    </figure>
+
+    <div class="paper-body">
+      <div class="kicker" data-copy-ignore="true">
+        <span class="kicker-pill">MEDIA &amp; BUSINESS</span>
+        <span>2027.01.01</span>
+      </div>
+
+      <h1 id="article-title">見出しは「3200万円爆死」、中身は共同購入——「おもんない」のに強いYouTubeの正体</h1>
+      <p class="lead" data-copy-ignore="true">古参トップ層のしたたかな計算と、2027年に別ゲー化した動画ビジネスのルール</p>
+
+      <nav class="chapter-bar" aria-label="チャプター" data-copy-ignore="true">
+        <a class="chapter-link" href="#sec-1"><span class="chapter-ts">01</span>看板代の計算</a>
+        <a class="chapter-link" href="#sec-2"><span class="chapter-ts">02</span>定番インフラ</a>
+        <a class="chapter-link" href="#sec-3"><span class="chapter-ts">03</span>収益化ハードル2倍</a>
+        <a class="chapter-link" href="#sec-4"><span class="chapter-ts">04</span>別ゲー化の4つの急所</a>
+      </nav>
+
+      <article id="article-body">
+<figure data-copy-ignore="true"><img src="../assets/youtube-2027-cover.jpg" alt="テレビとYouTube、チケットとヘッドホン" style="width:100%;border-radius:16px;margin:24px 0"></figure>
+
+        <p>「はじめしゃちょー、年末ジャンボ宝くじ3200万円分買ってみた！まさかの結果を2文字で報告」——2027年の元日、こんなスポーツ紙の見出しが流れてきた。画面に出た2文字は「爆死」である。</p>
+
+        <p>ところが記事を数行読むと、前提がまるで違う。買ったのは3225万7200円分だが、本人の全額自腹ではない。公式サイトで視聴者とお金を出し合った共同購入だ。しかも当選は957万8900円で回収率は約29.7パーセント。宝くじは1等を引かない限り3割前後しか戻らないのだから、確率どおりの結果であって「まさか」ですらない。</p>
+
+        <p>自腹でもない企画に「爆死」と騒ぐのを見て、「もう落ち目なのでは」「結局は再生回数稼ぎだろう」と冷めた気持ちになる人は多い。だが足元の数字をめくると、はじめしゃちょーもHIKAKINもまったく衰えていない。このズレの理由をたどると、いまのYouTubeが10年前とは別のゲームに変わったことがはっきり見えてくる。</p>
+
+        <h2 id="sec-1">「3200万円爆死」は、損をしないための看板代</h2>
+<figure data-copy-ignore="true"><img src="../assets/youtube-2027-tickets.jpg" alt="舞い落ちる金色のチケット" style="width:100%;border-radius:16px;margin:24px 0"></figure>
+
+
+        <p>昔のYouTubeなら、大金を自腹で使い切っても動画1本の広告収入で元が取れた。いま同じことをすれば赤字が確定する。長尺動画の広告収入は1再生あたり0.05円から0.7円ほどが目安で、数百万回再生されても手元に残るのは数十万円から数百万円にとどまるからだ。</p>
+
+        <p>そこで使われるのが共同購入である。視聴者と出資を分け合えば、「3200万円分」という見出しの派手さを保ったまま、本人の損失上限を抑えられる。参加するファン側も年末のお祭りに一口乗る感覚で納得しているため、トラブルにもなりにくい。</p>
+
+        <p>年末にぶつけるのも計算づくである。企業の広告予算が集まる11月から12月は、YouTubeの広告単価が約1割上がりやすい。最も単価が高い時期に大型企画を出し、元日のネットニュースに載れば、広告費ゼロで普段動画を見ない層にも名前が届く。いまの大量購入企画は、動画単体で儲ける商品ではなく、企業案件の単価や自社商品の信用を守る「看板維持の宣伝装置」として回っている。</p>
+
+        <figure class="diagram" data-copy-ignore="true">
+          <svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大量購入企画の昔と今の違い">
+            <rect width="680" height="190" rx="8" fill="#FFFFFF"/>
+            <g transform="translate(20,24)">
+              <rect width="286" height="142" rx="8" fill="#F6F5F0" stroke="#DDDCD5"/>
+              <text x="16" y="28" fill="#606060" font-size="11.5" font-weight="700">昔の大量購入</text>
+              <text x="16" y="56" fill="#0F0F0F" font-size="15" font-weight="700">自腹で使い、広告で稼ぐ</text>
+              <text x="16" y="88" fill="#333333" font-size="12.5">・費用は本人が全額負担</text>
+              <text x="16" y="114" fill="#333333" font-size="12.5">・動画1本の再生数で元を取る</text>
+            </g>
+            <g transform="translate(318,84)">
+              <line x1="0" y1="10" x2="34" y2="10" stroke="#D9232E" stroke-width="2.5"/>
+              <polygon points="32,4 44,10 32,16" fill="#D9232E"/>
+            </g>
+            <g transform="translate(374,24)">
+              <rect width="286" height="142" rx="8" fill="#FDF2F2" stroke="#E8B8BC"/>
+              <text x="16" y="28" fill="#D9232E" font-size="11.5" font-weight="700">今の大量購入</text>
+              <text x="16" y="56" fill="#0F0F0F" font-size="15" font-weight="700">出資を外出し、看板を保つ</text>
+              <text x="16" y="88" fill="#333333" font-size="12.5">・共同購入や案件でリスクを分散</text>
+              <text x="16" y="114" fill="#333333" font-size="12.5">・年末の高単価＋記事化で知名度を維持</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-badge">図1</span>動画1本で黒字にする発想から、低リスクで世間的な影響力を証明する発想へ変わった。</figcaption>
+        </figure>
+
+        <h2 id="sec-2">「おもんない」のに1本200万再生が回る理由</h2>
+<figure data-copy-ignore="true"><img src="../assets/youtube-2027-living.jpg" alt="リビングでYouTubeを見る家族" style="width:100%;border-radius:16px;margin:24px 0"></figure>
+
+
+        <p>「とはいえ、HIKAKINもはじめしゃちょーも飽きられているのでは」という感覚は自然だ。しかし2026年12月末時点の直近30日間を見ると、HikakinTVはロング動画4本で平均約291万回、はじめしゃちょーもロング動画8本で平均約208万回を稼いでいる。ショート動画を含めた30日間の総再生数はそれぞれ約2億5382万回、約7702万回にのぼる。</p>
+
+        <p>大人の会話にはほとんど上らないのに、数字だけは圧倒的なまま残っている。このねじれが起きるのは、2人がすでに「鋭い面白さ」を競う土俵から降りているからだ。</p>
+
+        <p>芸人のネタや尖ったトーク番組のように、切り口や毒気で笑わせる作りではない。親が子どもに見せても安心できる無害なバラエティと、パッと見てわかる大規模な実験。さらに言葉の壁が低いショート動画を軸に、子どもたちや海外層の流し見も拾っている。日曜朝の子ども向け番組を大人の批評眼で見ても退屈なように、古参トップ層は「面白さの競争」ではなく「リビングのテレビで安心して流せる定番インフラ」という別の市場を握り続けている。</p>
+
+        <figure class="diagram" data-copy-ignore="true">
+          <svg viewBox="0 0 680 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ロング動画平均再生数の実績">
+            <rect width="680" height="184" rx="8" fill="#FFFFFF"/>
+            <text x="20" y="28" fill="#0F0F0F" font-size="13" font-weight="700">2026年12月末・直近30日のロング動画1本あたり平均再生数</text>
+            <g transform="translate(20,52)">
+              <text x="0" y="16" fill="#0F0F0F" font-size="12.5" font-weight="700">HikakinTV（登録2,000万人）</text>
+              <rect x="0" y="26" width="440" height="18" rx="4" fill="#F0EFEA"/>
+              <rect x="0" y="26" width="400" height="18" rx="4" fill="#D9232E"/>
+              <text x="454" y="40" fill="#D9232E" font-size="13" font-weight="700">約291万回（4本）</text>
+
+              <text x="0" y="80" fill="#0F0F0F" font-size="12.5" font-weight="700">はじめしゃちょー（登録1,630万人）</text>
+              <rect x="0" y="90" width="440" height="18" rx="4" fill="#F0EFEA"/>
+              <rect x="0" y="90" width="286" height="18" rx="4" fill="#2B3A4A"/>
+              <text x="454" y="104" fill="#2B3A4A" font-size="13" font-weight="700">約208万回（8本）</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-badge">図2</span>ショート動画のブーストを除いた長尺だけでも、国内トップ級の再生規模を維持している。</figcaption>
+        </figure>
+
+        <h2 id="sec-3">2027年2月、広告だけで食う時代が終わる</h2>
+<figure data-copy-ignore="true"><img src="../assets/youtube-2027-gate.jpg" alt="階段と門、量産ロボットとクリエイター" style="width:100%;border-radius:16px;margin:24px 0"></figure>
+
+
+        <p>古参トップ層が底堅い裏で、YouTube全体の稼ぎ方は大きくきしんでいる。きっかけは縦型ショート動画の普及だった。視聴者の時間がショートへ流れた結果、広告を何本も挟める長尺動画が削られ、単価の極端に低いショートばかりが回る構造になった。かつて最大手事務所のUUUMが営業赤字へ転落した際も、この単価差が直撃した。</p>
+
+        <p>上位勢はすでに企業との長期契約や「みそきん」のような自社商品、会員課金へ軸足を移している。もっとも自社商品は在庫リスクを背負うため、外せば赤字が吹き出す。広告に代わる楽な道はない。</p>
+
+        <p>そこへ追い打ちをかけるのが、生成AIによる量産動画の氾濫と2027年2月1日のルール改定だ。YouTubeは量産型のテンプレート動画から収益を剥奪する方針を強め、さらに新規で広告収益を得るハードルを一気に2倍へ引き上げる。長尺ルートは年4000時間から8000時間へ、ショートルートは90日1000万回から2000万回へと跳ね上がる。</p>
+
+        <p>YouTube自体はテレビ視聴が1日10億時間を超えるほど伸びている。終わったのはプラットフォームではなく、「特別な専門性もチームもない一般人が、無難な動画の広告料だけで食べていける時代」だ。</p>
+
+        <figure class="diagram" data-copy-ignore="true">
+          <svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2027年2月1日の新規広告収益化条件の比較">
+            <rect width="680" height="186" rx="8" fill="#FFFFFF"/>
+            <text x="20" y="28" fill="#0F0F0F" font-size="13" font-weight="700">2027年2月1日、新規の広告収益化ハードルが2倍に</text>
+            <g transform="translate(20,52)">
+              <text x="0" y="14" fill="#606060" font-size="11.5" font-weight="700">長尺ルート（直近1年の再生時間）</text>
+              <rect x="0" y="24" width="240" height="16" rx="4" fill="#C9CDD2"/>
+              <text x="250" y="37" fill="#606060" font-size="11.5">旧：4,000時間</text>
+              <rect x="0" y="46" width="480" height="16" rx="4" fill="#D9232E"/>
+              <text x="490" y="59" fill="#D9232E" font-size="12" font-weight="700">新：8,000時間</text>
+
+              <text x="0" y="92" fill="#606060" font-size="11.5" font-weight="700">ショートルート（直近90日の有効再生数）</text>
+              <rect x="0" y="102" width="240" height="16" rx="4" fill="#C9CDD2"/>
+              <text x="250" y="115" fill="#606060" font-size="11.5">旧：1,000万回</text>
+              <rect x="0" y="124" width="480" height="16" rx="4" fill="#D9232E"/>
+              <text x="490" y="137" fill="#D9232E" font-size="12" font-weight="700">新：2,000万回</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-badge">図3</span>広告の入口は2倍に狭まる一方、ファン課金と商品タグの早期枠（登録者500人）は据え置かれた。</figcaption>
+        </figure>
+
+        <h2 id="sec-4">再生数の裏で進む「別ゲー化」の4つの急所</h2>
+<figure data-copy-ignore="true"><img src="../assets/youtube-2027-cycle.jpg" alt="地球とヘッドホン、値札と分析の循環" style="width:100%;border-radius:16px;margin:24px 0"></figure>
+
+
+        <p>さらに水面下では、外から見ているだけでは気づきにくい4つのルール変更が勢力図を塗り替えている。</p>
+
+        <p>ひとつ目は「見た目の再生数インフレ」だ。2026年8月から、動画が始まった瞬間に公開の再生回数が1回とカウントされる仕様へ変わった。一方、収益に直結するのはしっかり見られた「実質視聴」だけである。画面に並ぶ何百万回再生という数字と、実際に稼いでいる熱量のズレは以前より大きくなっている。</p>
+
+        <p>ふたつ目は「日本語という防波堤の崩壊」である。AI自動吹き替えが27言語に広がり、日本の大衆エンタメ系は、桁違いの予算を組む海外トップ勢の日本語吹き替え動画と同じおすすめ欄で戦わされ始めた。料理や実験のように映像で伝わる日本の専門チャンネルには追い風だが、言葉の壁に守られてきた国内エンタメには強烈な逆風になる。</p>
+
+        <p>みっつ目は「通販化とラジオ化」だ。動画に直接貼れる商品タグの条件が登録者500人まで下がり、数千再生でもモノを売れる小規模ニッチの勝ち筋が開いた。同時にポッドキャスト利用者が月間10億人を超え、サブスク収入も伸びている。滞在時間が長いほど報酬が寄るため、大金をかけた15分の企画より、低コストで1時間流しっぱなしにされるラジオ的な語りの方が利益率で勝つ逆転が起きている。</p>
+
+        <p>よっつ目は「子ども市場への規制と事務所の中抜き」である。オーストラリアで16歳未満のSNS利用禁止にYouTubeが含まれ、米国などではAIが視聴履歴から18歳未満を推定して広告や課金を制限し始めた。さらにYouTube自身がステマ自動検知や企業案件の後付け差し替え機能を備えたことで、大物ほど事務所に手数料を払う理由も薄れている。</p>
+
+        <figure class="diagram" data-copy-ignore="true">
+          <svg viewBox="0 0 680 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YouTubeを別ゲー化する4つのルール変更">
+            <rect width="680" height="198" rx="8" fill="#FFFFFF"/>
+            <g transform="translate(18,18)">
+              <rect width="314" height="74" rx="8" fill="#F6F5F0" stroke="#DDDCD5"/>
+              <text x="14" y="24" fill="#D9232E" font-size="11.5" font-weight="700">1. 再生数の見かけインフレ</text>
+              <text x="14" y="48" fill="#242424" font-size="12">開始即カウントへ変更。収益は実質視聴のみ</text>
+            </g>
+            <g transform="translate(348,18)">
+              <rect width="314" height="74" rx="8" fill="#F6F5F0" stroke="#DDDCD5"/>
+              <text x="14" y="24" fill="#D9232E" font-size="11.5" font-weight="700">2. AI自動吹き替え（27言語）</text>
+              <text x="14" y="48" fill="#242424" font-size="12">日本語の壁が薄れ、海外大物と直接対決</text>
+            </g>
+            <g transform="translate(18,106)">
+              <rect width="314" height="74" rx="8" fill="#F6F5F0" stroke="#DDDCD5"/>
+              <text x="14" y="24" fill="#2B3A4A" font-size="11.5" font-weight="700">3. 動画内通販 ＆ 音声ラジオ化</text>
+              <text x="14" y="48" fill="#242424" font-size="12">登録500人から商品タグ。長尺雑談が高利益</text>
+            </g>
+            <g transform="translate(348,106)">
+              <rect width="314" height="74" rx="8" fill="#F6F5F0" stroke="#DDDCD5"/>
+              <text x="14" y="24" fill="#2B3A4A" font-size="11.5" font-weight="700">4. 若年層規制 ＆ 事務所の中抜き</text>
+              <text x="14" y="48" fill="#242424" font-size="12">AI年齢推定で広告制限。案件はYouTube直結へ</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-badge">図4</span>「バズらせて広告料をもらう単線ゲーム」から、滞在・購買・多言語が絡む総合格闘技へ移行した。</figcaption>
+        </figure>
+
+        <p>元日に流れてきた「3200万円爆死」は、昔ながらの無茶な企画に見えて、実は共同購入と年末単価とニュース化を掛け合わせた冷静な経営判断だった。</p>
+
+        <p>赤い再生ボタンの奥にテレビもラジオも通販も飲み込んだYouTubeは、もう「面白い素人が体を張って笑わせる遊び場」ではない。いまホーム画面に並ぶサムネイルは、誰が一番面白いかではなく、誰が視聴者の生活時間と財布に食い込めるかをめぐる陣取り合戦の結果である。</p>
+      </article>
+
+      <footer class="article-footer" data-copy-ignore="true">
+        <div class="tags">
+          <span class="tag">#YouTube</span>
+          <span class="tag">#動画ビジネス</span>
+          <span class="tag">#クリエイターエコノミー</span>
+          <span class="tag">#メディア論</span>
+        </div>
+        <p class="colophon">軽量スタンドアロンHTML（外部CDN・Base64画像不使用）。上部の「note用に本文をコピー」から見出しと本文のみを抽出できます。</p>
+      </footer>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  const progressFill = document.getElementById('progress-fill');
+  const toastEl = document.getElementById('toast');
+  const articleBody = document.getElementById('article-body');
+  const titleEl = document.getElementById('article-title');
+  const readTimeEl = document.getElementById('read-time');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  function extractSemanticBlocks() {
+    const nodes = articleBody.querySelectorAll('h2, p');
+    const blocks = [];
+    nodes.forEach(function(node) {
+      if (node.closest('[data-copy-ignore="true"]')) return;
+      const text = node.textContent.trim();
+      if (!text) return;
+      blocks.push({ tag: node.tagName.toLowerCase(), text: text });
+    });
+    return blocks;
+  }
+
+  const initialBlocks = extractSemanticBlocks();
+  const totalChars = initialBlocks.reduce(function(sum, b) {
+    return sum + b.text.replace(/\s+/g, '').length;
+  }, 0);
+  const mins = Math.max(1, Math.round(totalChars / 500));
+  readTimeEl.textContent = '読了目安：約' + mins + '分（' + totalChars.toLocaleString('ja-JP') + '字）';
+
+  function updateProgress() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    progressFill.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  const btnFont = document.getElementById('btn-font');
+  btnFont.addEventListener('click', function() {
+    const isLarge = document.body.classList.toggle('font-large');
+    btnFont.textContent = isLarge ? '文字サイズ：大' : '文字サイズ切替';
+    showToast(isLarge ? '文字サイズを大きくしました' : '標準の文字サイズに戻しました');
+  });
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  async function copyPlainText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('btn-copy-title').addEventListener('click', async function() {
+    const ok = await copyPlainText(titleEl.textContent.trim());
+    showToast(ok ? '題名をコピーしました' : 'コピーに失敗しました');
+  });
+
+  document.getElementById('btn-copy-body').addEventListener('click', async function() {
+    const blocks = extractSemanticBlocks();
+    const htmlStr = blocks.map(function(b) {
+      return '<' + b.tag + '>' + escapeHtml(b.text) + '</' + b.tag + '>';
+    }).join('\n');
+    const plainStr = blocks.map(function(b) {
+      return b.tag === 'h2' ? '■ ' + b.text : b.text;
+    }).join('\n\n');
+
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      try {
+        const item = new ClipboardItem({
+          'text/html': new Blob([htmlStr], { type: 'text/html' }),
+          'text/plain': new Blob([plainStr], { type: 'text/plain' })
+        });
+        await navigator.clipboard.write([item]);
+        showToast('note用に本文をコピーしました（HTML＋テキスト）');
+        return;
+      } catch (e) {}
+    }
+    const ok = await copyPlainText(plainStr);
+    showToast(ok ? '本文をテキスト形式でコピーしました' : 'コピーに失敗しました');
+  });
+})();
+</script>
+</body>
+</html>
