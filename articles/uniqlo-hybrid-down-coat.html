@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「ただの無難な黒」と呼ぶ前に——ユニクロのコートに宿る、ジル・サンダーの亡霊と資本の美学</title>
+<style>
+:root {
+  --bg: #F5F3EE;
+  --paper: #FFFFFF;
+  --ink: #121214;
+  --ink-soft: #4B4A50;
+  --muted: #7B7980;
+  --navy: #141C26;
+  --crimson: #A91727;
+  --gold: #B59864;
+  --border: #E4DFD6;
+  --toolbar-bg: rgba(255, 255, 255, 0.94);
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "BIZ UDMincho", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", Meiryo, sans-serif;
+  --body-size: 17px;
+  --body-lh: 1.96;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+}
+
+.toolbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.meta-pill {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+  display: inline-block;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+  background: #FAF8F4;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.page-wrap {
+  max-width: 760px;
+  margin: 28px auto 68px;
+  padding: 0 16px;
+}
+
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 40px rgba(18, 18, 20, 0.05);
+  overflow: hidden;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.masthead-brand {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--ink);
+}
+
+.masthead-accent {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.cover-figure {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--navy);
+}
+
+.cover-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-header {
+  padding: 40px 48px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 16px;
+}
+
+h1#article-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 4vw, 33px);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.lead {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  padding-left: 16px;
+  border-left: 2px solid var(--crimson);
+}
+
+.article-content {
+  padding: 36px 48px 48px;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+}
+
+.article-content.size-sm {
+  --body-size: 15.5px;
+  --body-lh: 1.88;
+}
+
+.article-content.size-lg {
+  --body-size: 19px;
+  --body-lh: 2.02;
+}
+
+#article-body p {
+  margin: 0 0 1.55em;
+  text-align: left;
+  font-feature-settings: "palt";
+}
+
+#article-body h2 {
+  margin: 2.6em 0 1.1em;
+  padding-top: 1.15em;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.8vw, 23px);
+  line-height: 1.48;
+  font-weight: 700;
+  color: var(--ink);
+  position: relative;
+}
+
+#article-body h2::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--crimson);
+}
+
+.editorial-plate {
+  margin: 2.3em 0;
+  padding: 16px 20px 14px;
+  background: #FAF9F5;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.editorial-plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.editorial-plate figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+
+.article-footer {
+  padding: 24px 48px 36px;
+  border-top: 1px solid var(--border);
+  background: #FAF9F5;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.tag-list li {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.colophon {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .masthead { padding: 12px 20px; }
+  .article-header { padding: 28px 22px 22px; }
+  .article-content { padding: 26px 22px 36px; }
+  .article-footer { padding: 20px 22px 28px; }
+  .editorial-plate { padding: 12px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar" data-copy-ignore="true">
+  <div class="toolbar-inner">
+    <div class="meta-pill">
+      <span class="meta-dot"></span>
+      <span id="reading-time">読了目安：約6分</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="btn-font">文字サイズ切替</button>
+      <button type="button" class="btn" id="btn-copy-title">題名をコピー</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-body">note用に本文をコピー</button>
+    </div>
+  </div>
+</div>
+
+<main class="page-wrap">
+  <div class="paper">
+
+    <header class="masthead" data-copy-ignore="true">
+      <span class="masthead-brand">RUNWAY ESSAY</span>
+      <span>WINTER MONOGRAPH <span class="masthead-accent">/ 02</span></span>
+    </header>
+
+    <figure class="cover-figure" data-copy-ignore="true">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ミニマルなコートの輪郭と引き算の美学を描いたカバーアート">
+        <defs>
+          <linearGradient id="covBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0E1117"/>
+            <stop offset="60%" stop-color="#17202C"/>
+            <stop offset="100%" stop-color="#0B0E13"/>
+          </linearGradient>
+        </defs>
+        <rect width="960" height="440" fill="url(#covBg)"/>
+        <!-- Quiet luxury minimal grid -->
+        <line x1="68" y1="54" x2="892" y2="54" stroke="#B59864" stroke-opacity="0.32" stroke-width="1"/>
+        <line x1="68" y1="386" x2="892" y2="386" stroke="#B59864" stroke-opacity="0.32" stroke-width="1"/>
+        <!-- Dramatic crimson editorial ribbon -->
+        <rect x="68" y="92" width="44" height="3" fill="#A91727"/>
+        <!-- Minimalist architectural coat silhouette (stitch-free) -->
+        <g transform="translate(565, 58)">
+          <!-- Ghost silhouette of +J / Jil Sander tailored minimalism behind -->
+          <path d="M115,34 L62,64 L40,218 L74,224 L92,130 L82,324 L232,324 L222,130 L240,224 L274,218 L252,64 L199,34 Z" fill="none" stroke="#B59864" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <!-- Foreground smooth stitch-free coat -->
+          <path d="M126,28 C142,16 172,16 188,28 L196,52 L118,52 Z" fill="#0B0E13" stroke="#E8E4DC" stroke-width="1.2"/>
+          <path d="M118,52 L74,74 L56,214 L88,220 L102,134 L96,314 L218,314 L212,134 L226,220 L258,214 L240,74 L196,52 Z" fill="#131A24" stroke="#F4F1EA" stroke-width="1.6"/>
+          <!-- Concealed placket line only: zero quilt lines -->
+          <line x1="157" y1="52" x2="157" y2="314" stroke="#F4F1EA" stroke-opacity="0.85" stroke-width="1.2"/>
+          <!-- Subtle crimson atelier chalk mark -->
+          <line x1="112" y1="98" x2="202" y2="98" stroke="#A91727" stroke-width="1.6"/>
+          <circle cx="157" cy="98" r="3" fill="#A91727"/>
+        </g>
+        <!-- Editorial Display Typography -->
+        <text x="68" y="128" fill="#B59864" font-size="11.5" font-family="sans-serif" letter-spacing="4" font-weight="600">MINIMALISM &amp; MASS PRODUCTION</text>
+        <text x="68" y="196" fill="#FFFFFF" font-size="42" font-family="Georgia, serif" font-weight="700" letter-spacing="1.5">NOTHING</text>
+        <text x="68" y="248" fill="#FFFFFF" font-size="42" font-family="Georgia, serif" font-weight="700" letter-spacing="1.5">IS JUST</text>
+        <text x="68" y="300" fill="#E6D5B5" font-size="42" font-family="Georgia, serif" font-weight="700" letter-spacing="1.5">ORDINARY.</text>
+        <text x="68" y="352" fill="#B7B9C0" font-size="13" font-family="Georgia, serif" font-style="italic">The ghost of Jil Sander, the logic of capital, and the winter commute.</text>
+      </svg>
+    </figure>
+
+    <div class="article-header">
+      <span class="kicker" data-copy-ignore="true">FASHION CRITIQUE / ESSAY</span>
+      <h1 id="article-title">「ただの無難な黒」と呼ぶ前に——ユニクロのコートに宿る、ジル・サンダーの亡霊と資本の美学</h1>
+      <p class="lead" data-copy-ignore="true">「ファッションには興味がない。ただ実用的な防寒着を選んだだけ」と笑うあなたへ。ステッチを消したそのコートの静けさは、あなたの合理性が生んだものではない。</p>
+    </div>
+
+    <div class="article-content" id="content-wrapper">
+      <article id="article-body">
+
+        <p>……ああ、分かったわ。あなたは鏡の前でその黒いコートに袖を通しながら、小さく鼻で笑ったのね。</p>
+
+        <p>「ファッション業界の流行なんて馬鹿らしい。自分はブランドに踊らされず、軽くて暖かくて、スーツの上から気兼ねなく羽織れる実用着を、自分の合理性だけで選んだんだ」と。そう言って、あなたはユニクロの「ハイブリッドダウンコート」の襟を立てたわけね。</p>
+
+        <p>おかしな話。あなたが「ただの無難な黒の防寒着」だと思い込んでいるその一着が、どれほど傲慢な美意識の継承と、どれほど冷徹な資本の計算の果てにあなたの肩へ降りてきたか、少しも想像していないのね。</p>
+
+        <p>ファッションから距離を置いたつもりで手に取ったその無口なコートほど、実はファッションと産業の欲望を色濃く吸い込んだ服もないのよ。少しだけ、その裏地をめくって差し上げるわ。</p>
+
+        <figure style="margin:32px 0"><img src="../assets/hybrid-down-cover.jpg" alt="黒いコートと編集室" style="width:100%;border-radius:12px;display:block"></figure>
+<h2>1. ステッチを消した日——ジル・サンダーと「＋J」が残した引き算の美学</h2>
+
+        <p>まず、そのコートの表面をよく見なさい。ダウンが入っているのに、ダウン特有の芋虫のような段々の縫い目がないでしょう。ボタンも前立ての裏に隠され、装飾という装飾がすべて削ぎ落とされている。</p>
+
+        <p>あなたはそれを「シンプルで使いやすい」と軽く片づける。けれど、ダウンから生活感と野暮ったさを剥ぎ取り、一枚の彫刻のような無口な面へ変えてみせたのは、量販店の親切心ではないのよ。</p>
+
+        <p>その原型にあるのは、ジル・サンダーが築き上げたストイックなミニマリズムの美学、そして彼女とユニクロが組んだ「＋J」が残した衝撃よ。余計な線を一本残らず消し去り、素材の張りや肩の輪郭、わずかな余白のバランスだけで服に緊張感を与える。かつてモードの世界で「引き算の帝王」と呼ばれたその美意識が、「＋J」という伝説的な協業を通して、ハイブリッド構造のコートに宿ったの。</p>
+
+        <p>一方のルーツは、雪山の競技場にあるわ。プロスノーボーダーの平野歩夢が「一センチでも高く跳ぶための軽さ」を求めたことで、暖めたい体幹には羽毛を置き、動きの多い腕や裾には薄い機能中わたを配る部位別の発想が生まれた。</p>
+
+        <figure class="editorial-plate" data-copy-ignore="true">
+          <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="モードの引き算と雪山の合理性が交差する概念図">
+            <rect width="720" height="190" fill="#FAF9F5"/>
+            <line x1="60" y1="95" x2="660" y2="95" stroke="#D8D2C6" stroke-width="1"/>
+            <!-- Left circle: Jil Sander / +J -->
+            <circle cx="240" cy="95" r="68" fill="none" stroke="#141C26" stroke-width="1.4"/>
+            <text x="196" y="88" fill="#121214" font-size="13" font-family="Georgia, serif" font-weight="700" text-anchor="middle">JIL SANDER / +J</text>
+            <text x="196" y="108" fill="#4B4A50" font-size="11" font-family="sans-serif" text-anchor="middle">線を消す美意識</text>
+            <!-- Right circle: Alpine Function -->
+            <circle cx="480" cy="95" r="68" fill="none" stroke="#B59864" stroke-width="1.4"/>
+            <text x="524" y="88" fill="#121214" font-size="13" font-family="Georgia, serif" font-weight="700" text-anchor="middle">ALPINE LAB</text>
+            <text x="524" y="108" fill="#4B4A50" font-size="11" font-family="sans-serif" text-anchor="middle">軽さと部位別設計</text>
+            <!-- Center intersection -->
+            <circle cx="360" cy="95" r="36" fill="#A91727" fill-opacity="0.1" stroke="#A91727" stroke-width="1.5"/>
+            <text x="360" y="92" fill="#A91727" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle">HYBRID</text>
+            <text x="360" y="108" fill="#121214" font-size="10.5" font-family="sans-serif" text-anchor="middle">都市の無口な鎧</text>
+          </svg>
+          <figcaption>雪山の機能主義とモードの引き算。二つの遠い思想が、巨大SPAの工場で一着に縫い合わされた。</figcaption>
+        </figure>
+
+        <p>雪山の極限の合理性と、モード界の禁欲的な引き算。本来なら交わるはずのない二つの思想を、世界規模の素材同盟と途方もない発注量を握るファーストリテイリングが一万円台の量産品へ翻訳してしまった。あなたが「別にこれで十分」と何気なく羽織っているその静かな輪郭は、誰かが何十年もかけて削ぎ落とした美意識のおこぼれなのよ。</p>
+
+        <figure style="margin:32px 0"><img src="../assets/hybrid-down-silhouette.jpg" alt="二つのコートのシルエット" style="width:100%;border-radius:12px;display:block"></figure>
+<h2>2. 美意識が量産に降りるとき、必ず失われるもの</h2>
+
+        <p>けれど、ここで「一万円台でモードが手に入るなんて凄い」と無邪気に拍手するなら、それはあまりに浅いわ。美意識が量産の海へ降りてくるとき、そこには必ず冷酷な代償が伴うの。</p>
+
+        <p>まず、生地に手を触れてみなさい。本物のジル・サンダーのコートが纏う、ウールの深い陰影や、歩くたびに息をするような優雅な落ち感は、そこにはない。あるのは小雨を弾くためのフラットなポリエステルと、年月の経過とともに静かに劣化していく宿命を背負った樹脂加工の膜よ。クリーニング店に預けることすら許されず、数年で役目を終える前提の「工業製品」。どれだけ見た目が静かでも、一着を十年愛でる贅沢とは最初から別世界の生き物なのよ。</p>
+
+        <p>しかも、もっと皮肉な現実が背後で動いているわ。</p>
+
+        <p>そもそもダウンという素材は、鳥を羽毛のために育てて得るものではない。食肉加工の副産物であり、食の需要や為替の波に原価を容赦なく揺さぶられる、不安定な天然資源なのよ。暖めたい胴体だけに羽毛を絞り、腕や裾を化繊へ逃がしたハイブリッド構造は、動きやすさの発明であると同時に、高騰する羽毛への依存を薄める巧みな防衛策でもあったわ。</p>
+
+        <p>さらに環境規制の波が、撥水加工の化学物質すら古いやり方のままにしておくことを許さない。だからこそ、ユニクロ自身がいま静かに次へ移っているの。羽毛を一切使わず、湿度に強く、洗濯機で回せて、食肉市場の気まぐれにも縛られない次世代の中わたへ。ハイブリッドダウンコートが新作の更新を止め、一部店舗とオンラインの静かな棚へ収まりつつあるのは、その役目がすでに完成し、歴史の次章へ席を譲り始めている証なのよ。</p>
+
+        <figure style="margin:32px 0"><img src="../assets/hybrid-down-feathers.jpg" alt="羽毛と布" style="width:100%;border-radius:12px;display:block"></figure>
+<h2>3. 満員電車という、世界でいちばん過酷なランウェイ</h2>
+
+        <p>それでも、このコートが完全には消えない理由があるわ。</p>
+
+        <p>パリでもミラノでもない。この服が異常なほど精密に適応したのは、日本の冬の通勤という、世界でいちばん美しくなくて過酷な舞台よ。</p>
+
+        <p>駅のホームは凍えるほど寒いのに、一歩乗り込んだ満員電車とオフィスは暖房が効きすぎている。厚手のウールコートは重く、普通のダウンはスーツの上で膨らんで野暮ったい。だから背中に熱を逃がす仕掛けを忍ばせ、スーツの袖と喧嘩しないように腕の厚みを削ぎ、ジャケットの裾が隠れる丈に整えた。これはランウェイの幻想ではなく、日本の都市インフラが生み出した、極めてローカルで冷徹な制服なのよ。</p>
+
+        <figure class="editorial-plate" data-copy-ignore="true">
+          <svg viewBox="0 0 720 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="都市の制服としての境界線を示す概念図">
+            <rect width="720" height="156" fill="#FAF9F5"/>
+            <line x1="48" y1="78" x2="672" y2="78" stroke="#121214" stroke-width="1"/>
+            <!-- Left side -->
+            <rect x="48" y="34" width="240" height="88" fill="#FFFFFF" stroke="#141C26" stroke-width="1.2"/>
+            <text x="168" y="66" fill="#141C26" font-size="12" font-family="Georgia, serif" font-weight="700" text-anchor="middle">URBAN ARMOR</text>
+            <text x="168" y="92" fill="#4B4A50" font-size="11.5" font-family="sans-serif" text-anchor="middle">寒風と満員電車を捌く精密な道具</text>
+            <!-- Divider dot -->
+            <circle cx="360" cy="78" r="18" fill="#A91727"/>
+            <text x="360" y="82" fill="#FFFFFF" font-size="11" font-family="Georgia, serif" font-weight="700" text-anchor="middle">VS</text>
+            <!-- Right side -->
+            <rect x="432" y="34" width="240" height="88" fill="#FFFFFF" stroke="#B59864" stroke-width="1.2"/>
+            <text x="552" y="66" fill="#A91727" font-size="12" font-family="Georgia, serif" font-weight="700" text-anchor="middle">BENCH COAT TRAP</text>
+            <text x="552" y="92" fill="#4B4A50" font-size="11.5" font-family="sans-serif" text-anchor="middle">油断すれば一瞬で作業着に堕ちる脆さ</text>
+          </svg>
+          <figcaption>同じ一着が、着る者の美意識しだいで「都市の鎧」にも「休日のベンチコート」にも反転する。</figcaption>
+        </figure>
+
+        <p>だからこそ、着る側の油断をまったく許さない一面もあるわ。長いコート丈なのに下から開くファスナーはなく、ウエストに表情をつける絞りもない。座れば裾が突っ張り、自転車に跨ればもたつく。そして何より、化繊の平坦な無地コートを、よれたスウェットとスニーカーの上から無造作に羽織った瞬間、ジル・サンダーの亡霊は消え去り、そこにはただの休日のベンチコートか作業着だけが残るわ。</p>
+
+        <p>「＋J」が宿らせた緊張感は、服の側だけで完結するものではないの。着る人間の姿勢と、合わせる素材の選び方がなければ、ミニマリズムはただの「手抜き」と見分けがつかなくなるのよ。</p>
+
+        <figure style="margin:32px 0"><img src="../assets/hybrid-down-station.jpg" alt="駅のホームとコート" style="width:100%;border-radius:12px;display:block"></figure>
+<h2>4. 無関心を装うなら、せめて美しく着こなしなさい</h2>
+
+        <p>さあ、もう一度鏡を見なさい。</p>
+
+        <p>あなたが「ファッションになど興味がない」と言い張るとき、その無関心すら実は、ジル・サンダーの引き算と、雪山の開発競争と、食肉市場と化学規制と、日本の満員電車が縫い合わせた巨大なシステムの上に載っている。</p>
+
+        <p>だから結論は、あなたが思っているよりずっと自由で、ずっと厳しいわ。</p>
+
+        <p>もしあなたが、生地の重厚さや経年変化、一着を十年かけて自分の体に馴染ませる喜びを望むなら、そのコートは静かに棚へ戻しなさい。予算を足してウールのコートを選ぶか、手持ちの端正なアウターに薄いインナーダウンを忍ばせる方が、服としての寿命も佇まいもずっと豊かよ。そもそも冬のコートがすでに足りているなら、「買わない」ことこそが一番洗練された選択だわ。樹脂の宿命を思えば、値下がりに釣られて予備を買い込むほど愚かなこともない。</p>
+
+        <p>けれど——もしあなたが、このコートの出自も限界も、静かに退場しつつある過渡期の宿命もすべて見抜いたうえで、「数年で使い切る都市の装置」としてあえて一万円を投じるのなら。そのときは、下にウールのスラックスと、きちんと磨いた革靴を合わせなさい。化繊の平坦な表情を、天然素材の陰影と艶で引き締めてやるのよ。袖丈のわずかな不足にも目を配りなさい。</p>
+
+        <p>流行から自由な顔をするのは構わないわ。ただ、自分がどんな美意識と資本の系譜を肩に掛けているのかを知ったうえで着る人間だけが、一万円のコートに品格を宿らせることができるの。</p>
+
+        <p>……以上よ。</p>
+
+      <figure style="margin:32px 0"><img src="../assets/hybrid-down-street.jpg" alt="街を歩くコート姿" style="width:100%;border-radius:12px;display:block"></figure>
+</article>
+    </div>
+
+    <footer class="article-footer" data-copy-ignore="true">
+      <ul class="tag-list">
+        <li>#ユニクロ</li>
+        <li>#ハイブリッドダウンコート</li>
+        <li>#ジルサンダー</li>
+        <li>#プラスJ</li>
+        <li>#プラダを着た悪魔</li>
+      </ul>
+      <p class="colophon">※本文は公開されている製品仕様・開発背景・素材動向に基づき、カタログ的細部の羅列を避けて論考として再構成しています。</p>
+    </footer>
+
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  var bodyEl = document.getElementById('article-body');
+  var titleEl = document.getElementById('article-title');
+  var wrapperEl = document.getElementById('content-wrapper');
+  var readingEl = document.getElementById('reading-time');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastEl.classList.remove('show');
+    }, 2400);
+  }
+
+  function getCleanNodes() {
+    var nodes = bodyEl.querySelectorAll('h2, p');
+    var clean = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].closest('[data-copy-ignore="true"]')) {
+        clean.push(nodes[i]);
+      }
+    }
+    return clean;
+  }
+
+  function updateReadingTime() {
+    var nodes = getCleanNodes();
+    var text = '';
+    for (var i = 0; i < nodes.length; i++) {
+      text += nodes[i].textContent;
+    }
+    var chars = text.replace(/\s+/g, '').length;
+    var mins = Math.max(1, Math.round(chars / 550));
+    readingEl.textContent = '読了目安：約' + mins + '分（' + chars + '字）';
+  }
+
+  var sizes = ['', 'size-lg', 'size-sm'];
+  var sizeLabels = ['文字サイズ：標準', '文字サイズ：大', '文字サイズ：小'];
+  var sizeIdx = 0;
+  document.getElementById('btn-font').addEventListener('click', function() {
+    sizeIdx = (sizeIdx + 1) % sizes.length;
+    wrapperEl.classList.remove('size-lg', 'size-sm');
+    if (sizes[sizeIdx]) wrapperEl.classList.add(sizes[sizeIdx]);
+    showToast(sizeLabels[sizeIdx]);
+  });
+
+  function fallbackCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      return true;
+    } catch (e) {
+      return false;
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.getElementById('btn-copy-title').addEventListener('click', function() {
+    var t = titleEl.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function() {
+        showToast('題名をコピーしました');
+      }).catch(function() {
+        if (fallbackCopyText(t)) showToast('題名をコピーしました');
+      });
+    } else if (fallbackCopyText(t)) {
+      showToast('題名をコピーしました');
+    }
+  });
+
+  document.getElementById('btn-copy-body').addEventListener('click', function() {
+    var nodes = getCleanNodes();
+    var htmlParts = [];
+    var plainParts = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var tag = nodes[i].tagName.toLowerCase();
+      var txt = nodes[i].textContent.trim();
+      var escaped = txt
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      htmlParts.push('<' + tag + '>' + escaped + '</' + tag + '>');
+      plainParts.push(tag === 'h2' ? '\n' + txt + '\n' : txt);
+    }
+    var htmlStr = htmlParts.join('\n');
+    var plainStr = plainParts.join('\n\n').trim();
+
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      var item = new ClipboardItem({
+        'text/html': new Blob([htmlStr], { type: 'text/html' }),
+        'text/plain': new Blob([plainStr], { type: 'text/plain' })
+      });
+      navigator.clipboard.write([item]).then(function() {
+        showToast('note用に本文をコピーしました（見出し・段落）');
+      }).catch(function() {
+        if (navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(plainStr).then(function() {
+            showToast('プレーンテキストでコピーしました');
+          }).catch(function() {
+            if (fallbackCopyText(plainStr)) showToast('プレーンテキストでコピーしました');
+          });
+        } else if (fallbackCopyText(plainStr)) {
+          showToast('プレーンテキストでコピーしました');
+        }
+      });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(plainStr).then(function() {
+        showToast('プレーンテキストでコピーしました');
+      }).catch(function() {
+        if (fallbackCopyText(plainStr)) showToast('プレーンテキストでコピーしました');
+      });
+    } else if (fallbackCopyText(plainStr)) {
+      showToast('プレーンテキストでコピーしました');
+    }
+  });
+
+  updateReadingTime();
+})();
+</script>
+</body>
+</html>
